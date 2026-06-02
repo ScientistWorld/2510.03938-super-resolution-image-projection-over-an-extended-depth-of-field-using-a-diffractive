@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Packaging audit complete: download.sh has an executable public EMNIST fetch, the URL resolves, and repo paths use data/downloads without shared references."
+notes: "CPU container test: rerun split evaluators from saved outputs and refresh scoring/scores.json with held-out metrics after packaging fixes."
