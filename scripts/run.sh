@@ -20,7 +20,7 @@ PY
 
 BASELINE_KIND=free_space bash scripts/baseline.sh --epochs 8 --train-samples 4096 --val-samples 512 --test-samples 512 --quick
 
-EPOCHS=16 TRAIN_SAMPLES=8192 VAL_SAMPLES=512 TEST_SAMPLES=512 LAYERS=3 K=6 QUICK_FLAG=--quick MEAN_WEIGHT=0.75 \
+EPOCHS=24 TRAIN_SAMPLES=16384 VAL_SAMPLES=1024 TEST_SAMPLES=1024 LAYERS=3 K=6 QUICK_FLAG=--quick MEAN_WEIGHT=0.75 \
   bash scripts/method.sh
 
 python validate.py --compare
