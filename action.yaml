@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Final verification passed: gym is ready, with method-agnostic docs cleaned and scoring rubric adjusted for compression constraints."
+notes: "Validated current reproduction with python validate.py --compare. The scaled CNN phase encoder plus diffractive optical decoder beats the matched L=0 free-space baseline at k=6 and k=4 while preserving compression and multi-depth constraints."
