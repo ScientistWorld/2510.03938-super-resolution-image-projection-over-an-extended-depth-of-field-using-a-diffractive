@@ -22,12 +22,13 @@ def _read_idx_from_zip(member: str) -> torch.Tensor:
             with gzip.GzipFile(fileobj=raw) as gz:
                 data = gz.read()
     magic, count = struct.unpack(">II", data[:8])
+    writable = bytearray(data)
     if magic == 2051:
         rows, cols = struct.unpack(">II", data[8:16])
-        values = torch.frombuffer(memoryview(data), dtype=torch.uint8, offset=16)
+        values = torch.frombuffer(writable, dtype=torch.uint8, offset=16)
         return values.reshape(count, rows, cols).clone()
     if magic == 2049:
-        values = torch.frombuffer(memoryview(data), dtype=torch.uint8, offset=8)
+        values = torch.frombuffer(writable, dtype=torch.uint8, offset=8)
         return values.clone()
     raise ValueError(f"Unexpected IDX magic {magic} in {member}")
 

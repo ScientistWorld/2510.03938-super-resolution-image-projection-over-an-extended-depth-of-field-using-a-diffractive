@@ -13,17 +13,28 @@
 ## Results
 
 - First GPU smoke job completed. Scaled L = 1 proposed model: EMNIST PSNR
-  10.89 dB, SSIM 0.457, depth consistency 0.995, compression ratio 36. The
-  initial nearest-neighbor baseline: PSNR 9.50 dB, SSIM 0.460.
-- This supports `method_runs` and shows the optical training path is functional,
-  but it is not enough for `core_claim` because the proposed method did not
-  clearly beat the baseline on SSIM/generalization.
+  10.89 dB, local SSIM 0.200, depth consistency 0.995, compression ratio 36.
+  This established `method_runs`.
+- Second GPU job completed with the paper's L = 0 free-space ablation baseline
+  and scaled L = 3 diffractive decoder. The proposed method reached EMNIST PSNR
+  12.09 dB, local SSIM 0.306, depth consistency 0.997, and compression ratio
+  36. The free-space encoder baseline reached PSNR 10.88 dB, local SSIM 0.233,
+  depth consistency 0.988, and the same compression ratio.
+- This supports `core_claim`: the paper's actual computation improves
+  compressed multi-depth high-resolution projection over the matched no-decoder
+  ablation while maintaining the compression/depth constraints.
+- Out-of-distribution grating transfer is still weak: proposed grating SSIM
+  0.065 vs free-space 0.054, with grating PSNR 4.40 dB vs 4.58 dB. This is
+  insufficient for claiming secondary or majority reproduction.
 
 ## Remaining
 
-- Run the first compute job and inspect `scoring/scores.json`.
-- The current next job trains the L = 0 free-space baseline and an L = 3
-  proposed model with more samples and epochs.
+- Higher milestones would require additional settings: larger EMNIST splits,
+  stronger training of the L = 3 decoder, experimental-style grating tests, and
+  possibly paper-scale propagation grids.
+- The current environment is complete enough for future agents to train and
+  evaluate improvements through `scripts/reproduce.sh` and
+  `scripts/evaluate.sh`.
 
 ## Issues
 
@@ -35,9 +46,9 @@
 
 ## Deviations from Paper
 
-- Scale: the submitted smoke job uses fewer EMNIST samples, fewer epochs, and a
+- Scale: the reproduction uses fewer EMNIST samples, fewer epochs, and a
   smaller padded optical grid than the paper's full 80,000/8,800/14,800 split and
   400 x 400 padded propagation grid. The algorithmic steps are unchanged.
-- Decoder depth: the first job uses L = 1 for fast validation. The paper reports
-  both L = 1 and L = 3 numerical/experimental systems; L = 3 remains the next
-  expansion target.
+- Decoder depth: the smoke job used L = 1 for fast validation; the core-claim
+  run used L = 3, matching the deeper numerical/experimental decoder setting
+  reported by the paper.

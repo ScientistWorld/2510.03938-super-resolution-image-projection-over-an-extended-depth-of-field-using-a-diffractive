@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Stronger test: train paper ablation L=0 free-space baseline and scaled k=6 L=3 diffractive projector, then evaluate for core claim."
+action: done
+milestone: core_claim
+notes: "Reproduced the core scaled numerical claim with the actual diffractive decoder method, a matched free-space ablation baseline, packaged evaluation, and documented residual grating-transfer limitations."

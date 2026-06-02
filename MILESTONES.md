@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -31,5 +31,18 @@
 - Updated the next experiment to use the paper's L = 0 free-space ablation
   baseline and an L = 3 proposed decoder.
 
+### [2026-06-02 07:24] - core_claim
+- Second GPU job completed successfully with the paper's L = 0 free-space
+  ablation baseline and scaled L = 3 diffractive decoder.
+- The proposed method improved EMNIST multi-depth reconstruction over the
+  free-space encoder baseline: PSNR 12.09 dB vs 10.88 dB and SSIM 0.306 vs
+  0.233, while preserving the k = 6 phase compression ratio of 36x.
+- Depth consistency remained high for the proposed method at 0.997, supporting
+  the extended-DOF constraint in the scaled numerical setting.
+- Grating transfer remains weak and is documented as a residual limitation, so
+  no milestone above `core_claim` is claimed.
+
 ## Stop Justification
-- Not stopped. First compute validation job is being submitted.
+- Stopped at `core_claim`. The core scaled numerical claim is reproduced with a
+  reusable environment, but broader settings and stronger out-of-distribution
+  grating transfer remain for future work.
