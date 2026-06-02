@@ -3,20 +3,20 @@
     "emnist_edof_psr_scaled": {
       "results": {
         "hybrid_edof_psr": {
-          "psnr_db": 12.09306812286377,
-          "ssim": 0.3060080111026764,
-          "depth_consistency": 0.9968143701553345,
+          "psnr_db": 12.50572395324707,
+          "ssim": 0.3461405038833618,
+          "depth_consistency": 0.9962515234947205,
           "compression_ratio": 36.0,
-          "grating_psnr_db": 4.403326034545898,
-          "grating_ssim": 0.06488079577684402
+          "grating_psnr_db": 4.486095428466797,
+          "grating_ssim": 0.062360357493162155
         },
         "free_space_encoder": {
-          "psnr_db": 10.883321762084961,
-          "ssim": 0.23348505795001984,
-          "depth_consistency": 0.9884649515151978,
+          "psnr_db": 10.847535133361816,
+          "ssim": 0.2282538115978241,
+          "depth_consistency": 0.9886195659637451,
           "compression_ratio": 36.0,
-          "grating_psnr_db": 4.58065128326416,
-          "grating_ssim": 0.053923916071653366
+          "grating_psnr_db": 4.597195625305176,
+          "grating_ssim": 0.056481391191482544
         }
       }
     }
