@@ -25,6 +25,7 @@ def main() -> None:
         epochs=args.epochs,
         train_samples=args.train_samples,
         val_samples=args.val_samples,
+        val_offset=args.train_samples,
         batch_size=args.batch_size,
         lr=2e-3,
         weight_decay=1e-4,

@@ -29,3 +29,6 @@ Run `scripts/evaluate.sh` after a method has written artifacts under
 `outputs/proposed` and, optionally, a baseline has written artifacts under
 `outputs/baseline`. The script writes `scoring/scores.json` using the same
 experiment and metric keys as `scoring/reference.json`.
+
+Training jobs should reserve validation samples from the EMNIST training split.
+The EMNIST test split is used only for saved scoring artifacts.

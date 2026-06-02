@@ -12,6 +12,8 @@
 - Continuation audit verified that `eval/` does not import from `method/`, that
   `scoring/scores.json` is generated from saved artifacts, and that
   `python validate.py --compare` passes.
+- Fixed checkpoint selection to use held-out EMNIST training samples for
+  validation instead of the scored test split.
 
 ## Results
 
@@ -60,6 +62,10 @@
   `scripts/baseline.sh` now point the absent counterpart to an intentionally
   missing directory, and `scripts/run.sh` performs explicit paired evaluation
   for archived k = 6 and k = 4 artifacts.
+- Continuation audit also found that `method/train.py` selected best
+  checkpoints using EMNIST test samples. This has been fixed; a new submitted
+  job regenerates scores with validation drawn from a non-overlapping training
+  split slice.
 
 ## Deviations from Paper
 

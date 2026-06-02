@@ -17,8 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def train(args: argparse.Namespace) -> Path:
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    train_set = split_subset("train", args.train_samples)
-    val_set = split_subset("test", args.val_samples)
+    train_count = args.train_samples if args.train_samples is not None else 80000
+    val_offset = args.val_offset if args.val_offset is not None else train_count
+    train_set = split_subset("train", train_count, offset=0)
+    val_set = split_subset("train", args.val_samples, offset=val_offset)
     train_loader = DataLoader(train_set, batch_size=args.batch_size, shuffle=True, num_workers=args.workers)
     val_loader = DataLoader(val_set, batch_size=args.batch_size, shuffle=False, num_workers=args.workers)
     model = make_model(args.k, args.layers, quick=args.quick).to(device)
@@ -66,6 +68,7 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--train-samples", type=int, default=4096)
     parser.add_argument("--val-samples", type=int, default=512)
+    parser.add_argument("--val-offset", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--lr", type=float, default=2e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
