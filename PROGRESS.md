@@ -37,16 +37,19 @@
   12.30 dB and SSIM 0.330 for the proposed L = 3 decoder, compared with PSNR
   10.62 dB and SSIM 0.194 for the matched L = 0 free-space baseline. This
   supports `core_claim_plus` across two compression settings.
-- Leakage-free rerun after the validation split fix restored
+- Leakage-free held-out scoring after the validation split fix restored
   `core_claim_plus`. For k = 6, the proposed L = 3 decoder reached EMNIST PSNR
-  12.68 dB and SSIM 0.371, compared with PSNR 9.66 dB and SSIM 0.165 for the
+  12.63 dB and SSIM 0.368, compared with PSNR 9.66 dB and SSIM 0.165 for the
   matched L = 0 free-space baseline. For k = 4, the proposed L = 3 decoder
-  reached PSNR 13.80 dB and SSIM 0.449, compared with PSNR 10.75 dB and SSIM
-  0.265 for the matched free-space baseline.
+  reached PSNR 13.77 dB and SSIM 0.447, compared with PSNR 10.76 dB and SSIM
+  0.266 for the matched free-space baseline.
+- The canonical `scoring/scores.json` now mirrors the held-out test-slice
+  evaluation and includes all declared constraint metrics: worst-depth SSIM,
+  output invalid fraction, depth consistency, and compression ratio.
 - Out-of-distribution grating transfer remains mixed. At k = 6, the proposed
-  method scored grating PSNR 4.69 dB and SSIM 0.127 versus free-space 5.36 dB
-  and 0.136. At k = 4, it scored grating PSNR 5.05 dB and SSIM 0.172 versus
-  free-space 4.54 dB and 0.066. This is insufficient for claiming secondary or
+  method scored grating PSNR 4.89 dB and SSIM 0.169 versus free-space 5.43 dB
+  and 0.150. At k = 4, it scored grating PSNR 5.03 dB and SSIM 0.180 versus
+  free-space 4.54 dB and 0.059. This is insufficient for claiming secondary or
   majority reproduction.
 
 ## Remaining
@@ -77,6 +80,10 @@
   checkpoints using EMNIST test samples. This has been fixed and the completed
   rerun now selects checkpoints using validation samples drawn from a
   non-overlapping training split slice.
+- Packaging audit fixed the public scoring path so `scripts/run.sh` refreshes
+  `scoring/scores.json` from held-out test metrics, `scripts/evaluate.sh`
+  reports the complete metric set, and `scripts/reproduce.sh` defaults to the
+  paper-aligned L = 3 reproduction settings.
 
 ## Deviations from Paper
 

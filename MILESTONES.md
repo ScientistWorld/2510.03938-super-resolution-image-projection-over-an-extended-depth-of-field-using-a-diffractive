@@ -25,6 +25,6 @@
 
 ### [2026-06-02 08:59] - core_claim_plus
 - Leakage-free rerun completed after fixing checkpoint selection.
-- At k = 6, the L = 3 diffractive decoder reached EMNIST PSNR 12.68 dB and SSIM 0.371 versus the matched L = 0 free-space baseline at 9.66 dB and 0.165, while preserving 36x compression and multi-depth consistency.
-- At k = 4, the L = 3 diffractive decoder reached EMNIST PSNR 13.80 dB and SSIM 0.449 versus the matched L = 0 free-space baseline at 10.75 dB and 0.265, while preserving 16x compression and multi-depth consistency.
+- At k = 6, the L = 3 diffractive decoder reached held-out EMNIST PSNR 12.63 dB and SSIM 0.368 versus the matched L = 0 free-space baseline at 9.66 dB and 0.165, while preserving 36x compression and multi-depth consistency.
+- At k = 4, the L = 3 diffractive decoder reached held-out EMNIST PSNR 13.77 dB and SSIM 0.447 versus the matched L = 0 free-space baseline at 10.76 dB and 0.266, while preserving 16x compression and multi-depth consistency.
 - Grating transfer remains mixed, so secondary claims and majority reproduction are not claimed.

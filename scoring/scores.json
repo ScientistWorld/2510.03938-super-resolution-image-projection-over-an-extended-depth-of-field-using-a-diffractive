@@ -1,42 +1,57 @@
 {
+  "slice": "test",
   "experiments": {
-    "emnist_edof_psr_scaled": {
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "test",
       "results": {
-        "hybrid_edof_psr": {
-          "psnr_db": 12.680032730102539,
-          "ssim": 0.370653361082077,
-          "depth_consistency": 0.9984856247901917,
-          "compression_ratio": 36.0,
-          "grating_psnr_db": 4.693338871002197,
-          "grating_ssim": 0.126931294798851
-        },
         "free_space_encoder": {
-          "psnr_db": 9.658588409423828,
-          "ssim": 0.16514435410499573,
-          "depth_consistency": 0.9907700419425964,
-          "compression_ratio": 36.0,
-          "grating_psnr_db": 5.358194351196289,
-          "grating_ssim": 0.13575312495231628
+          "psnr_db": 10.76275634765625,
+          "ssim": 0.26574310660362244,
+          "min_depth_ssim": 0.2521510124206543,
+          "depth_consistency": 0.9931493997573853,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538857460021973,
+          "grating_ssim": 0.05875040963292122,
+          "grating_min_depth_ssim": 0.02929970994591713
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.772668838500977,
+          "ssim": 0.44724640250205994,
+          "min_depth_ssim": 0.4390000104904175,
+          "depth_consistency": 0.9981396198272705,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.033881187438965,
+          "grating_ssim": 0.18040886521339417,
+          "grating_min_depth_ssim": 0.1497502326965332
         }
       }
     },
-    "emnist_edof_psr_k4_scaled": {
+    "emnist_edof_psr_scaled": {
+      "slice": "test",
       "results": {
-        "hybrid_edof_psr": {
-          "psnr_db": 13.799139022827148,
-          "ssim": 0.4486335217952728,
-          "depth_consistency": 0.9981523752212524,
-          "compression_ratio": 16.0,
-          "grating_psnr_db": 5.054191589355469,
-          "grating_ssim": 0.17203618586063385
-        },
         "free_space_encoder": {
-          "psnr_db": 10.753777503967285,
-          "ssim": 0.26510584354400635,
-          "depth_consistency": 0.9930905103683472,
-          "compression_ratio": 16.0,
-          "grating_psnr_db": 4.538477897644043,
-          "grating_ssim": 0.06601745635271072
+          "psnr_db": 9.662824630737305,
+          "ssim": 0.16523708403110504,
+          "min_depth_ssim": 0.13371333479881287,
+          "depth_consistency": 0.9908285737037659,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.429217338562012,
+          "grating_ssim": 0.14965935051441193,
+          "grating_min_depth_ssim": 0.13701295852661133
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 12.628582954406738,
+          "ssim": 0.3681129515171051,
+          "min_depth_ssim": 0.3645220100879669,
+          "depth_consistency": 0.9984577894210815,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.893060684204102,
+          "grating_ssim": 0.16872453689575195,
+          "grating_min_depth_ssim": 0.1648818850517273
         }
       }
     }
