@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Evaluation-only rerun to fix merged scores for k=6 and k=4 using the correct paired output directories after the k4 job completed."
+action: done
+milestone: core_claim_plus
+notes: "Core claim reproduced across k=6 and k=4 compression settings with matched L=0 baselines; grating secondary claim remains weak, so stopping at core_claim_plus."

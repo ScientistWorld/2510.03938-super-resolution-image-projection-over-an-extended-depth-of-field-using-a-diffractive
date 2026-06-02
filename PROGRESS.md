@@ -29,6 +29,10 @@
 - This supports `core_claim`: the paper's actual computation improves
   compressed multi-depth high-resolution projection over the matched no-decoder
   ablation while maintaining the compression/depth constraints.
+- Corrected paired evaluation for the k = 4 follow-up produced EMNIST PSNR
+  12.30 dB and SSIM 0.330 for the proposed L = 3 decoder, compared with PSNR
+  10.62 dB and SSIM 0.194 for the matched L = 0 free-space baseline. This
+  supports `core_claim_plus` across two compression settings.
 - Out-of-distribution grating transfer is still weak: proposed grating SSIM
   0.065 vs free-space 0.054, with grating PSNR 4.40 dB vs 4.58 dB. This is
   insufficient for claiming secondary or majority reproduction.
@@ -38,12 +42,6 @@
 - Higher milestones would require additional settings: larger EMNIST splits,
   stronger training of the L = 3 decoder, experimental-style grating tests, and
   possibly paper-scale propagation grids.
-- The next submitted job adds a k = 4 setting using the same L = 3 diffractive
-  decoder and matched L = 0 baseline to pursue `core_claim_plus`.
-- The k = 4 training job completed, but its first merged `scores.json` mixed
-  default k = 6 counterpart directories into the k = 4 experiment. A follow-up
-  evaluation-only job is submitted to rewrite the scores from the correct saved
-  k = 4 artifacts.
 - The current environment is complete enough for future agents to train and
   evaluate improvements through `scripts/reproduce.sh` and
   `scripts/evaluate.sh`.
