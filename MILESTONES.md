@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,3 +22,9 @@
 - Continuation audit found that checkpoint selection used the EMNIST test split for validation.
 - Fixed training to validate on a held-out training split slice instead, preserving test samples for scoring only.
 - Regenerating k = 6 and k = 4 proposed/baseline artifacts before restoring `core_claim_plus`.
+
+### [2026-06-02 08:59] - core_claim_plus
+- Leakage-free rerun completed after fixing checkpoint selection.
+- At k = 6, the L = 3 diffractive decoder reached EMNIST PSNR 12.68 dB and SSIM 0.371 versus the matched L = 0 free-space baseline at 9.66 dB and 0.165, while preserving 36x compression and multi-depth consistency.
+- At k = 4, the L = 3 diffractive decoder reached EMNIST PSNR 13.80 dB and SSIM 0.449 versus the matched L = 0 free-space baseline at 10.75 dB and 0.265, while preserving 16x compression and multi-depth consistency.
+- Grating transfer remains mixed, so secondary claims and majority reproduction are not claimed.

@@ -24,6 +24,7 @@ retaining the paper's compression constraint.
   improvement over the input projector in its grating experiments.
 - The main numerical setting evaluates EMNIST Letters over an extended depth of
   about 267 wavelengths.
-- The reproduction reached the core claim at reduced scale by beating the
-  matched no-decoder baseline on EMNIST fidelity at k = 6 compression. A
-  leakage-free k = 4 rerun is pending before restoring `core_claim_plus`.
+- The leakage-free reproduction reaches `core_claim_plus` at reduced scale: the
+  L = 3 diffractive decoder beats the matched no-decoder baseline on EMNIST
+  fidelity at k = 6 and k = 4 compression while preserving compression and
+  multi-depth consistency constraints.

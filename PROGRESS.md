@@ -14,6 +14,8 @@
   `python validate.py --compare` passes.
 - Fixed checkpoint selection to use held-out EMNIST training samples for
   validation instead of the scored test split.
+- Completed a leakage-free rerun for both scored compression settings and
+  regenerated `scoring/scores.json` from saved method and baseline artifacts.
 
 ## Results
 
@@ -35,15 +37,24 @@
   12.30 dB and SSIM 0.330 for the proposed L = 3 decoder, compared with PSNR
   10.62 dB and SSIM 0.194 for the matched L = 0 free-space baseline. This
   supports `core_claim_plus` across two compression settings.
-- Out-of-distribution grating transfer is still weak: proposed grating SSIM
-  0.065 vs free-space 0.054, with grating PSNR 4.40 dB vs 4.58 dB. This is
-  insufficient for claiming secondary or majority reproduction.
+- Leakage-free rerun after the validation split fix restored
+  `core_claim_plus`. For k = 6, the proposed L = 3 decoder reached EMNIST PSNR
+  12.68 dB and SSIM 0.371, compared with PSNR 9.66 dB and SSIM 0.165 for the
+  matched L = 0 free-space baseline. For k = 4, the proposed L = 3 decoder
+  reached PSNR 13.80 dB and SSIM 0.449, compared with PSNR 10.75 dB and SSIM
+  0.265 for the matched free-space baseline.
+- Out-of-distribution grating transfer remains mixed. At k = 6, the proposed
+  method scored grating PSNR 4.69 dB and SSIM 0.127 versus free-space 5.36 dB
+  and 0.136. At k = 4, it scored grating PSNR 5.05 dB and SSIM 0.172 versus
+  free-space 4.54 dB and 0.066. This is insufficient for claiming secondary or
+  majority reproduction.
 
 ## Remaining
 
 - Higher milestones would require additional settings: larger EMNIST splits,
-  stronger training of the L = 3 decoder, experimental-style grating tests, and
-  possibly paper-scale propagation grids.
+  stronger training of the L = 3 decoder, reliable external/grating
+  generalization, k = 8 or decoder-depth sweeps, and possibly paper-scale
+  propagation grids.
 - The current environment is complete enough for future agents to train and
   evaluate improvements through `scripts/reproduce.sh` and
   `scripts/evaluate.sh`.
@@ -63,9 +74,9 @@
   missing directory, and `scripts/run.sh` performs explicit paired evaluation
   for archived k = 6 and k = 4 artifacts.
 - Continuation audit also found that `method/train.py` selected best
-  checkpoints using EMNIST test samples. This has been fixed; a new submitted
-  job regenerates scores with validation drawn from a non-overlapping training
-  split slice.
+  checkpoints using EMNIST test samples. This has been fixed and the completed
+  rerun now selects checkpoints using validation samples drawn from a
+  non-overlapping training split slice.
 
 ## Deviations from Paper
 
