@@ -19,6 +19,7 @@ cd /home/user
 
 BASELINE_KIND="${BASELINE_KIND:-free_space}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/baseline}"
+PROPOSED_DIR="${PROPOSED_DIR:-outputs/__no_proposed_for_baseline_only__}"
 EXPERIMENT="${EXPERIMENT:-emnist_edof_psr_scaled}"
 EVAL_MERGE_FLAG="${EVAL_MERGE_FLAG:-}"
 
@@ -27,4 +28,4 @@ if [ "$BASELINE_KIND" = "nearest" ]; then
 else
   python -m baseline.free_space --output-dir "$OUTPUT_DIR" "$@"
 fi
-bash scripts/evaluate.sh --baseline-dir "$OUTPUT_DIR" --experiment "$EXPERIMENT" $EVAL_MERGE_FLAG
+bash scripts/evaluate.sh --proposed-dir "$PROPOSED_DIR" --baseline-dir "$OUTPUT_DIR" --experiment "$EXPERIMENT" $EVAL_MERGE_FLAG

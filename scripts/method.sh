@@ -18,6 +18,7 @@ LAYERS="${LAYERS:-1}"
 K="${K:-6}"
 QUICK_FLAG="${QUICK_FLAG:-}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/proposed}"
+BASELINE_DIR="${BASELINE_DIR:-outputs/__no_baseline_for_method_only__}"
 EXPERIMENT="${EXPERIMENT:-emnist_edof_psr_scaled}"
 EVAL_MERGE_FLAG="${EVAL_MERGE_FLAG:-}"
 
@@ -36,4 +37,4 @@ python -m method.predict \
   --output-dir "$OUTPUT_DIR" \
   --test-samples "$TEST_SAMPLES"
 
-bash scripts/evaluate.sh --proposed-dir "$OUTPUT_DIR" --experiment "$EXPERIMENT" $EVAL_MERGE_FLAG
+bash scripts/evaluate.sh --proposed-dir "$OUTPUT_DIR" --baseline-dir "$BASELINE_DIR" --experiment "$EXPERIMENT" $EVAL_MERGE_FLAG

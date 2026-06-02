@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
-test: false
+gpus: 0
+test: true
 milestone: core_claim
-notes: "Add a second k=4 L=3 diffractive decoder setting with matched L=0 baseline and merged scoring to pursue core_claim_plus."
+notes: "Evaluation-only rerun to fix merged scores for k=6 and k=4 using the correct paired output directories after the k4 job completed."

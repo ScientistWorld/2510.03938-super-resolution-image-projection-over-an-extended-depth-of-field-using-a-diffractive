@@ -40,6 +40,10 @@
   possibly paper-scale propagation grids.
 - The next submitted job adds a k = 4 setting using the same L = 3 diffractive
   decoder and matched L = 0 baseline to pursue `core_claim_plus`.
+- The k = 4 training job completed, but its first merged `scores.json` mixed
+  default k = 6 counterpart directories into the k = 4 experiment. A follow-up
+  evaluation-only job is submitted to rewrite the scores from the correct saved
+  k = 4 artifacts.
 - The current environment is complete enough for future agents to train and
   evaluate improvements through `scripts/reproduce.sh` and
   `scripts/evaluate.sh`.
@@ -53,6 +57,11 @@
   exact textual structural claims where available.
 - Continuation audit found stale template text in briefing and scoring guidance
   files; this was removed without changing the working method or evaluator.
+- Evaluation scripts initially used default counterpart output directories when
+  only a method or only a baseline was scored. `scripts/method.sh` and
+  `scripts/baseline.sh` now point the absent counterpart to an intentionally
+  missing directory, and `scripts/run.sh` performs explicit paired evaluation
+  for archived k = 6 and k = 4 artifacts.
 
 ## Deviations from Paper
 
