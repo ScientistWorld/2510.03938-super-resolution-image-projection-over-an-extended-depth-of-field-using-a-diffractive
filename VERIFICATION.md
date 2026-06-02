@@ -2,53 +2,47 @@
 
 ## Initial Assessment
 
-The workspace entered final verification at `core_claim_plus`. The claimed
-milestone is justified: the implemented method runs end-to-end, produces saved
-artifacts, and improves the held-out EMNIST reconstruction metrics over the
-matched compressed baseline for both k = 6 and k = 4 settings.
+The workspace entered final verification at `core_claim_plus`, and that
+milestone is justified. The implementation is a scaled version of the paper's
+actual computation, the saved artifacts show the reconstructed method beating a
+matched compressed baseline on held-out EMNIST at both k = 6 and k = 4, and the
+scores include compression and multi-depth constraint metrics.
 
-`python validate.py --compare` passed before and after the final edits. The
-evaluation code reads saved artifacts, `eval/` and `data/` do not import from
-`method/`, train/test score files have matching method keys, and the test split
-is lightweight.
+`python validate.py --compare` passes. The method-agnostic evaluation and data
+code do not import from `method/`; the evaluator reads saved artifacts rather
+than regenerating method outputs; train/test score files have matching method
+keys and comparable metric ranges; and the verified EMNIST download URL returns
+HTTP 200 with the expected zip file.
 
 ## Issues Found
 
-- Minor: Some method-agnostic guidance files used implementation-flavored
-  language such as free-space/no-decoder baselines and specific internal
-  component names.
-- Minor: `reference.json` did not explain that several reference values are
-  approximate scaled-benchmark targets because the paper reports much of the
-  quantitative fidelity evidence as plots and qualitative panels.
-- Minor: `compression_ratio` was tracked but had zero scoring coefficient,
-  which left a weak incentive against improving fidelity by increasing the
-  encoded input size.
-- Cosmetic: Generated `__pycache__` folders were present under source
-  directories.
+- Minor: Generated CUDA cache files, job logs, and trajectory logs were tracked
+  in git even though they are machine-specific artifacts.
+- Minor: Top-level `eval/metrics.py` only handled fixed proposed/baseline
+  output directories, while future gym users may produce arbitrary run
+  directories under `outputs/`.
+- Minor: The login-node Python environment does not have `torch`, so
+  `scripts/evaluate.sh` cannot be executed directly outside the configured
+  container. The container setup script installs `torch`, and the current scores
+  were produced by completed jobs.
 
 ## Fixes Applied
 
-- Rephrased `briefing/problem.md`, `briefing/evaluation.md`, and
-  `scoring/EXPERIMENTS.md` to describe the task, metrics, and comparisons
-  without leaking the paper's internal method.
-- Rephrased `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and
-  `scoring/DIRECTION.md` to keep the allowed research scope high-level and
-  method-safe.
-- Added notes to `scoring/reference.json` documenting the scaled/approximate
-  nature of the reference values.
-- Set `compression_ratio` to a nonzero positive coefficient and made
-  `output_invalid_fraction` a tracked validity metric with zero ranking
-  coefficient, avoiding relative-score instability around an expected value of
-  zero.
-- Removed generated `__pycache__` directories.
+- Added `.nv/` to `.gitignore` and removed `.nv/`, `jobs/`, and `trajectory/`
+  generated files from version control.
+- Updated `eval/metrics.py` to discover arbitrary output directories under
+  `outputs/`, infer experiment names from metadata/path names, and allow an
+  explicit `--method-name` for single-run evaluation, while preserving the
+  existing proposed/baseline interface.
+- Re-ran `python validate.py --compare` and syntax-checked the edited Python
+  files with `ast.parse`.
 
 ## Final Judgment
 
 The workspace is ready to serve as a research gym. Improve-mode agents can use
-the existing method, baseline, artifacts, and split evaluators. From-scratch
-agents can understand the compressed multi-depth reconstruction task from the
-method-agnostic files, use the data loader, and produce compatible saved
-artifacts for `scripts/evaluate.sh`.
+the existing method, baselines, artifacts, and split evaluators. From-scratch
+agents can use the method-agnostic problem/evaluation documents, data loader,
+and artifact format without seeing the paper's implementation.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
