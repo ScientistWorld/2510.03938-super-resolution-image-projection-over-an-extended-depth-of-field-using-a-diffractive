@@ -20,7 +20,7 @@ invalidates comparison with the reported scores.
 
 ## Resource Scaling
 
-Larger training splits, longer training, higher optical grid resolution, and
+Larger training splits, longer training, higher internal spatial resolution, and
 stronger implementations of the same compressed multi-depth projection problem
 are allowed. Extra labeled datasets, pretrained image generators, or external
 test-set supervision are not allowed for the reported benchmark scores.

@@ -19,8 +19,8 @@ Metrics are computed over all samples and depth planes:
 ## Baselines and Targets
 
 The central comparison is a compressed multi-depth reconstruction system versus
-a matched free-space baseline using the same 4 x 4 encoded input size. The
-target method should improve `ssim` and `psnr_db` without reducing
+a matched compressed baseline using the same 4 x 4 encoded input size. A
+successful method should improve `ssim` and `psnr_db` without reducing
 `compression_ratio` or collapsing the depth evaluation to a single plane.
 
 ## Evaluation Protocol

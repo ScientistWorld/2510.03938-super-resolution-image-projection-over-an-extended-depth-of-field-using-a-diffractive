@@ -6,12 +6,11 @@ while preserving image quality across multiple axial planes.
 
 ## Core Contribution Scope
 
-Valid work should improve the compressed representation, propagation-aware
-decoder, multi-depth training objective, optical sampling strategy, or related
-regularization. The method may change training schedules, optical grid
-resolution, depth sampling, diffractive layer count, encoder capacity, or
-optimization details as long as it remains a compressed multi-depth projection
-system.
+Valid work should improve the compact representation, multi-depth reconstruction
+quality, spatial sampling strategy, or related regularization. The method may
+change training schedules, internal spatial resolution, depth sampling, model
+capacity, or optimization details as long as it remains a compressed
+multi-depth projection system.
 
 ## Out Of Bounds
 

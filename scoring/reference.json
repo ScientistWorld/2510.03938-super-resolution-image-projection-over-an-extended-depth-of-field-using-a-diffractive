@@ -1,7 +1,8 @@
 {
   "experiments": {
     "emnist_edof_psr_scaled": {
-      "description": "Core numerical EDOF pixel-super-resolution projection on EMNIST Letters, scaled for compute but preserving the paper's k=6 phase compression, diffractive decoder, and multi-depth evaluation.",
+      "description": "Core compressed extended-depth projection on EMNIST Letters at k=6, scaled for compute while preserving the benchmark input size and multi-depth evaluation.",
+      "notes": "The paper reports image quality mainly as plotted SSIM curves and qualitative panels. These reference values are approximate targets for the scaled benchmark, not exact table entries from the full 80,000/8,800/14,800-sample setup.",
       "weight": 0.7,
       "primary_metric": "ssim",
       "metrics": {
@@ -9,8 +10,8 @@
         "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Average pixel-level reconstruction fidelity on EMNIST targets, reported in decibels."},
         "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.45, "description": "Worst-depth EMNIST structural similarity, catching methods that optimize only one focal plane."},
         "depth_consistency": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity of reconstructed images across the evaluated output depths."},
-        "compression_ratio": {"higher_is_better": true, "coefficient": 0.0, "description": "Fixed target compression ratio for this experiment, reported as the compression constraint but not used for ranking because it is constant within the split."},
-        "output_invalid_fraction": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of raw prediction values that are non-finite or outside the valid [0, 1] image range."},
+        "compression_ratio": {"higher_is_better": true, "coefficient": 0.25, "description": "Compression ratio between target pixels and encoded input pixels; this discourages improving fidelity by using a larger encoded input."},
+        "output_invalid_fraction": {"higher_is_better": false, "coefficient": 0.0, "description": "Fraction of raw prediction values that are non-finite or outside the valid [0, 1] image range; tracked as a validity check rather than a relative ranking metric because the expected value is zero."},
         "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "Average structural similarity on held-out grating patterns outside the EMNIST letter distribution."},
         "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "Pixel-level reconstruction fidelity on held-out grating patterns, reported in decibels."},
         "grating_min_depth_ssim": {"higher_is_better": true, "coefficient": 0.25, "description": "Worst-depth structural similarity on held-out grating patterns."}
@@ -46,7 +47,8 @@
       }
     },
     "emnist_edof_psr_k4_scaled": {
-      "description": "Additional numerical EDOF pixel-super-resolution setting on EMNIST Letters with k=4 compression and L=3 diffractive decoding, matching the paper's multi-k comparison axis.",
+      "description": "Additional compressed extended-depth projection setting on EMNIST Letters at k=4, matching the benchmark's second compression axis.",
+      "notes": "The paper presents this setting in visual comparisons rather than a complete numeric table. Values here are approximate scaled-benchmark targets used to define the gym rubric.",
       "weight": 0.3,
       "primary_metric": "ssim",
       "metrics": {
@@ -54,8 +56,8 @@
         "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Average pixel-level reconstruction fidelity on EMNIST targets, reported in decibels."},
         "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.45, "description": "Worst-depth EMNIST structural similarity, catching methods that optimize only one focal plane."},
         "depth_consistency": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity of reconstructed images across the evaluated output depths."},
-        "compression_ratio": {"higher_is_better": true, "coefficient": 0.0, "description": "Fixed target compression ratio for this experiment, reported as the compression constraint but not used for ranking because it is constant within the split."},
-        "output_invalid_fraction": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of raw prediction values that are non-finite or outside the valid [0, 1] image range."},
+        "compression_ratio": {"higher_is_better": true, "coefficient": 0.25, "description": "Compression ratio between target pixels and encoded input pixels; this discourages improving fidelity by using a larger encoded input."},
+        "output_invalid_fraction": {"higher_is_better": false, "coefficient": 0.0, "description": "Fraction of raw prediction values that are non-finite or outside the valid [0, 1] image range; tracked as a validity check rather than a relative ranking metric because the expected value is zero."},
         "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "Average structural similarity on held-out grating patterns outside the EMNIST letter distribution."},
         "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "Pixel-level reconstruction fidelity on held-out grating patterns, reported in decibels."},
         "grating_min_depth_ssim": {"higher_is_better": true, "coefficient": 0.25, "description": "Worst-depth structural similarity on held-out grating patterns."}
