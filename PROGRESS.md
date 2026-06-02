@@ -7,21 +7,23 @@
   intensity reconstruction, and joint training.
 - Added EMNIST Letters IDX loading from the canonical NIST zip and a
   method-independent evaluator that reads saved output artifacts.
-- Added a nearest-neighbor low-resolution baseline with the same k = 6 encoded
-  size.
+- Added the paper's encoder-only/free-space baseline with the same k = 6 encoded
+  phase size.
 
 ## Results
 
-- No reproduced numbers yet. The next action submits a GPU test job that trains
-  a scaled L = 1, k = 6 model, writes `outputs/`, and computes
-  `scoring/scores.json`.
+- First GPU smoke job completed. Scaled L = 1 proposed model: EMNIST PSNR
+  10.89 dB, SSIM 0.457, depth consistency 0.995, compression ratio 36. The
+  initial nearest-neighbor baseline: PSNR 9.50 dB, SSIM 0.460.
+- This supports `method_runs` and shows the optical training path is functional,
+  but it is not enough for `core_claim` because the proposed method did not
+  clearly beat the baseline on SSIM/generalization.
 
 ## Remaining
 
 - Run the first compute job and inspect `scoring/scores.json`.
-- If the method beats the low-resolution baseline on EMNIST fidelity while
-  maintaining depth consistency and compression, update to `core_claim`.
-- If the first scaled job is weak, increase epochs/samples or move to L = 3.
+- The current next job trains the L = 0 free-space baseline and an L = 3
+  proposed model with more samples and epochs.
 
 ## Issues
 

@@ -17,5 +17,11 @@ set -euo pipefail
 
 cd /home/user
 
-python -m baseline.downsample --output-dir outputs/baseline "$@"
+BASELINE_KIND="${BASELINE_KIND:-free_space}"
+
+if [ "$BASELINE_KIND" = "nearest" ]; then
+  python -m baseline.downsample --output-dir outputs/baseline "$@"
+else
+  python -m baseline.free_space "$@"
+fi
 bash scripts/evaluate.sh

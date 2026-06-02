@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system torch tqdm
+uv pip install --system torch tqdm numpy

@@ -31,4 +31,5 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test: train scaled k=6 L=1 diffractive projector on EMNIST, run baseline and evaluator, write scores.json."
+milestone: method_runs
+notes: "Stronger test: train paper ablation L=0 free-space baseline and scaled k=6 L=3 diffractive projector, then evaluate for core claim."

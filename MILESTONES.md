@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -21,6 +21,15 @@
 - Implemented the method, data loader, baseline, evaluator, scripts, and initial
   scoring metadata.
 - Downloaded the verified NIST EMNIST zip into `data/downloads/`.
+
+### [2026-06-02 07:15] - method_runs
+- First GPU job completed successfully with the actual method: CNN phase encoder,
+  learned diffractive phase mask, FFT propagation, and multi-depth reconstruction.
+- The scaled L = 1 smoke run improved EMNIST PSNR over the first low-resolution
+  baseline but did not yet clearly beat it on all fidelity/generalization
+  metrics, so `core_claim` is not claimed.
+- Updated the next experiment to use the paper's L = 0 free-space ablation
+  baseline and an L = 3 proposed decoder.
 
 ## Stop Justification
 - Not stopped. First compute validation job is being submitted.

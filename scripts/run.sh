@@ -18,9 +18,9 @@ import torch
 print("torch", torch.__version__, "cuda", torch.cuda.is_available())
 PY
 
-bash scripts/baseline.sh --test-samples 512
+BASELINE_KIND=free_space bash scripts/baseline.sh --epochs 8 --train-samples 4096 --val-samples 512 --test-samples 512 --quick
 
-EPOCHS=4 TRAIN_SAMPLES=2048 VAL_SAMPLES=256 TEST_SAMPLES=512 LAYERS=1 K=6 QUICK_FLAG=--quick \
+EPOCHS=16 TRAIN_SAMPLES=8192 VAL_SAMPLES=512 TEST_SAMPLES=512 LAYERS=3 K=6 QUICK_FLAG=--quick MEAN_WEIGHT=0.75 \
   bash scripts/method.sh
 
 python validate.py --compare

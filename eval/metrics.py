@@ -1,6 +1,5 @@
 import argparse
 import json
-import math
 from pathlib import Path
 
 import torch
@@ -18,12 +17,17 @@ def psnr(pred: torch.Tensor, target: torch.Tensor) -> float:
 
 def ssim_simple(pred: torch.Tensor, target: torch.Tensor) -> float:
     target = target[:, None].expand_as(pred)
-    x = pred.flatten(2)
-    y = target.flatten(2)
-    mux, muy = x.mean(-1), y.mean(-1)
-    vx = ((x - mux[..., None]) ** 2).mean(-1)
-    vy = ((y - muy[..., None]) ** 2).mean(-1)
-    cov = ((x - mux[..., None]) * (y - muy[..., None])).mean(-1)
+    flat_pred = pred.flatten(0, 1)
+    flat_target = target.flatten(0, 1)
+    kernel = torch.ones(1, 1, 7, 7, dtype=flat_pred.dtype) / 49.0
+    mux = F.conv2d(flat_pred, kernel, padding=3)
+    muy = F.conv2d(flat_target, kernel, padding=3)
+    ex2 = F.conv2d(flat_pred * flat_pred, kernel, padding=3)
+    ey2 = F.conv2d(flat_target * flat_target, kernel, padding=3)
+    exy = F.conv2d(flat_pred * flat_target, kernel, padding=3)
+    vx = ex2 - mux.square()
+    vy = ey2 - muy.square()
+    cov = exy - mux * muy
     c1, c2 = 0.01**2, 0.03**2
     score = ((2 * mux * muy + c1) * (2 * cov + c2)) / ((mux**2 + muy**2 + c1) * (vx + vy + c2))
     return float(score.mean().item())
@@ -60,7 +64,7 @@ def main() -> None:
     if Path(args.proposed_dir, "emnist.pt").exists():
         results["hybrid_edof_psr"] = evaluate_run(Path(args.proposed_dir))
     if Path(args.baseline_dir, "emnist.pt").exists():
-        results["nearest_low_resolution"] = evaluate_run(Path(args.baseline_dir))
+        results["free_space_encoder"] = evaluate_run(Path(args.baseline_dir))
     payload = {"experiments": {"emnist_edof_psr_scaled": {"results": results}}}
     Path(args.output).write_text(json.dumps(payload, indent=2))
     print(json.dumps(payload, indent=2))

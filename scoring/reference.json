@@ -22,6 +22,15 @@
           "grating_ssim": 0.35,
           "grating_psnr_db": 12.0
         },
+        "free_space_encoder": {
+          "type": "baseline",
+          "ssim": 0.18,
+          "psnr_db": 8.0,
+          "depth_consistency": 1.0,
+          "compression_ratio": 36.0,
+          "grating_ssim": 0.20,
+          "grating_psnr_db": 8.0
+        },
         "nearest_low_resolution": {
           "type": "baseline",
           "ssim": 0.18,

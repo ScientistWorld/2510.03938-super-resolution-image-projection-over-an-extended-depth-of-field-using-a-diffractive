@@ -17,8 +17,9 @@ Metrics are computed over all samples and depth planes:
   phase-pixel count.
 - `grating_ssim` and `grating_psnr_db`: external generalization metrics.
 
-The central comparison is between the compressed projection system and a
-nearest-neighbor low-resolution baseline using the same 4 x 4 encoded size.
+The central comparison is between the compressed projection system with learned
+passive diffractive layers and an encoder-only free-space projection baseline
+using the same 4 x 4 encoded phase size.
 How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
 
 ## Metrics

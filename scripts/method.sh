@@ -25,6 +25,7 @@ python -m method.train \
   --train-samples "$TRAIN_SAMPLES" \
   --val-samples "$VAL_SAMPLES" \
   --batch-size 64 \
+  --mean-weight "${MEAN_WEIGHT:-0.5}" \
   $QUICK_FLAG
 
 python -m method.predict \
