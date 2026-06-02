@@ -198,4 +198,7 @@ experiment and metric keys as `scoring/reference.json`.
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
