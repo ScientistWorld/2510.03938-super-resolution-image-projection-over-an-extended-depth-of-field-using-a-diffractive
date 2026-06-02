@@ -1,63 +1,69 @@
 # Overview
-# Overview
 
-This paper introduces an extended-depth-of-field pixel-super-resolution image
-projection system. A digital CNN compresses each target image into a small
-phase-only pattern, and a passive diffractive optical decoder reconstructs a
-higher-resolution intensity image over a range of propagation depths.
-
-The reusable benchmark evaluates whether a method can reconstruct 24 x 24 EMNIST
-Letters from compressed phase inputs while preserving quality across depth and
-retaining the paper's compression constraint.
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2510.03938
+- **Title:** Super-resolution image projection over an extended depth of field
+  using a diffractive decoder
+- **Domain:** Computational imaging / diffractive optics
+- **TL;DR:** A CNN compresses target images into small phase patterns, and a
+  passive diffractive decoder reconstructs higher-resolution images across an
+  extended depth range.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper introduces an extended-depth-of-field pixel-super-resolution image
+projection system. A digital CNN compresses each target image into a small
+phase-only pattern, and a passive diffractive optical decoder reconstructs a
+higher-resolution intensity image over a range of propagation depths. The
+reusable benchmark evaluates whether a method can reconstruct 24 x 24 EMNIST
+Letters from compressed inputs while preserving quality across depth and
+retaining the paper's compression constraint.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- The paper demonstrates approximately 16-fold space-bandwidth-product
+  improvement over the input projector in its grating experiments.
+- The main numerical setting evaluates EMNIST Letters over an extended depth of
+  about 267 wavelengths.
+- The reproduction reaches the core claim at reduced scale by beating the
+  matched no-decoder baseline on EMNIST fidelity while preserving k = 6
+  compression.
 
 ---
 
 # Problem Definition
-# Problem Definition
 
-The task is to project a high-resolution grayscale target image from a much
-smaller phase-only representation while maintaining image quality over multiple
+The task is to reconstruct a high-resolution grayscale target image from a much
+smaller encoded representation while maintaining image quality over multiple
 axial output planes. Inputs are EMNIST Letters images resized to 24 x 24 pixels.
-For the core benchmark, each target must be represented by a 4 x 4 phase pattern
-for k = 6 compression, then reconstructed as 24 x 24 intensity images at several
+For the core benchmark, each target is constrained to a 4 x 4 encoded input for
+k = 6 compression, then reconstructed as 24 x 24 intensity images at several
 depths.
 
 A successful system should recover recognizable letter structure at every tested
 depth, preserve similar quality across the depth range, and retain the compact
-phase representation. Generalization is also tested on simple horizontal and
-vertical grating patterns that are not part of EMNIST.
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+representation. Generalization is also tested on simple horizontal and vertical
+grating patterns that are not part of EMNIST.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a compact image representation support high-fidelity projection of a larger
+image over an extended depth range?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Projection systems for displays, metrology, and microscopy need high spatial
+detail and depth tolerance without increasing the data bandwidth of the input
+modulator.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Success means higher image fidelity than a matched compressed free-space
+baseline, stable quality across output depths, and no relaxation of the encoded
+pixel-count constraint.
 
 ---
 
 # Paper's Method
-# Method
 
 The paper proposes a hybrid digital-optical projection system. A CNN encoder
 maps each 24 x 24 grayscale target into a compact phase-only array of size
@@ -75,26 +81,21 @@ This reproduction implements the same computational steps:
 - joint AdamW optimization against the target image at every output depth;
 - evaluation on EMNIST Letters and unseen grating patterns.
 
-The first submitted experiment uses k = 6 and L = 1 on a reduced optical grid
-and sample count to smoke-test the end-to-end method. The code supports larger
-grids and additional layers for later runs.
-How the paper approaches the problem, i.e. the paper's core contributions.
-
 ## Key Contribution
 
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
+The core contribution is a jointly optimized electronic encoder and passive
+diffractive optical decoder that reconstructs super-resolved images over an
+extended depth of field from a compressed phase pattern.
 
 ## Main Claims
 
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The primary claim is improved multi-depth reconstruction fidelity compared with
+an equivalent free-space/no-decoder system while preserving the compressed input
+representation. Secondary claims include external generalization to unseen
+grating patterns and scalability across different decoder configurations.
 
 ---
 
-# Evaluation
 # Evaluation
 
 The evaluator reads saved reconstruction artifacts from `outputs/<run>/` and
@@ -110,25 +111,22 @@ Metrics are computed over all samples and depth planes:
 - `psnr_db`: peak signal-to-noise ratio for EMNIST reconstructions.
 - `depth_consistency`: one minus average variance across depth planes.
 - `compression_ratio`: ratio between 24 x 24 target pixels and the encoded
-  phase-pixel count.
+  pixel count.
 - `grating_ssim` and `grating_psnr_db`: external generalization metrics.
-
-The central comparison is between the compressed projection system with learned
-passive diffractive layers and an encoder-only free-space projection baseline
-using the same 4 x 4 encoded phase size.
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The central comparison is a compressed multi-depth reconstruction system versus
+a matched free-space baseline using the same 4 x 4 encoded input size. The
+target method should improve `ssim` and `psnr_db` without reducing
+`compression_ratio` or collapsing the depth evaluation to a single plane.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/evaluate.sh` after a method has written artifacts under
+`outputs/proposed` and, optionally, a baseline has written artifacts under
+`outputs/baseline`. The script writes `scoring/scores.json` using the same
+experiment and metric keys as `scoring/reference.json`.
 
 ---
 
@@ -171,12 +169,33 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.1h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 00:00] - method_runs
+- Implemented the paper's hybrid CNN phase encoder, phase-only diffractive decoder layers, and wave-propagation reconstruction pipeline.
+- Verified end-to-end training and prediction on a reduced EMNIST Letters setting.
+
+### [2026-06-02 00:00] - core_claim
+- Ran the matched L = 0 free-space encoder baseline and L = 3 diffractive decoder method at k = 6 compression.
+- The proposed diffractive decoder improved EMNIST PSNR/SSIM over the matched no-decoder ablation while preserving multi-depth projection and 36x encoded-pixel compression.
+- A stronger follow-up k = 6 run improved EMNIST SSIM from 0.306 to 0.346 and PSNR from 12.09 dB to 12.51 dB.
+
+### [2026-06-02 00:00] - core_claim_plus
+- Added a second paper-aligned compression setting, k = 4 with L = 3 diffractive decoding.
+- Corrected merged evaluation to score each setting against its matched baseline artifacts.
+- The proposed method outperformed the matched free-space baseline on EMNIST fidelity for both k = 6 and k = 4 while preserving the compression and multi-depth constraints.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
-
-## Stop Justification
-- Completed at milestone `method_runs`.
+**Current: core_claim_plus**
