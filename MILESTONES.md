@@ -43,6 +43,4 @@
   no milestone above `core_claim` is claimed.
 
 ## Stop Justification
-- Stopped at `core_claim`. The core scaled numerical claim is reproduced with a
-  reusable environment, but broader settings and stronger out-of-distribution
-  grating transfer remain for future work.
+- Completed at milestone `core_claim`.
