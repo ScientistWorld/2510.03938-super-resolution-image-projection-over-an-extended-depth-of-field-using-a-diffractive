@@ -24,9 +24,10 @@ retaining the paper's compression constraint.
   improvement over the input projector in its grating experiments.
 - The main numerical setting evaluates EMNIST Letters over an extended depth of
   about 267 wavelengths.
-- The reproduction reaches the core claim at reduced scale by beating the
-  matched no-decoder baseline on EMNIST fidelity while preserving k = 6
-  compression.
+- The leakage-free reproduction reaches `core_claim_plus` at reduced scale: the
+  L = 3 diffractive decoder beats the matched no-decoder baseline on EMNIST
+  fidelity at k = 6 and k = 4 compression while preserving compression and
+  multi-depth consistency constraints.
 
 ---
 
@@ -128,6 +129,9 @@ Run `scripts/evaluate.sh` after a method has written artifacts under
 `outputs/baseline`. The script writes `scoring/scores.json` using the same
 experiment and metric keys as `scoring/reference.json`.
 
+Training jobs should reserve validation samples from the EMNIST training split.
+The EMNIST test split is used only for saved scoring artifacts.
+
 ---
 
 # Reproduction Log
@@ -193,12 +197,44 @@ experiment and metric keys as `scoring/reference.json`.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.1h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 07:20] - method_runs
+- Implemented the paper's hybrid CNN phase encoder, phase-only diffractive decoder layers, and wave-propagation reconstruction pipeline.
+- Verified end-to-end training and prediction on a reduced EMNIST Letters setting.
+
+### [2026-06-02 07:33] - core_claim
+- Ran the matched L = 0 free-space encoder baseline and L = 3 diffractive decoder method at k = 6 compression.
+- The proposed diffractive decoder improved EMNIST PSNR/SSIM over the matched no-decoder ablation while preserving multi-depth projection and 36x encoded-pixel compression.
+- A stronger follow-up k = 6 run improved EMNIST SSIM from 0.306 to 0.346 and PSNR from 12.09 dB to 12.51 dB.
+
+### [2026-06-02 07:41] - core_claim_plus
+- Added a second paper-aligned compression setting, k = 4 with L = 3 diffractive decoding.
+- Corrected merged evaluation to score each setting against its matched baseline artifacts.
+- The proposed method outperformed the matched free-space baseline on EMNIST fidelity for both k = 6 and k = 4 while preserving the compression and multi-depth constraints.
+
+### [2026-06-02 08:05] - core_claim
+- Continuation audit found that checkpoint selection used the EMNIST test split for validation.
+- Fixed training to validate on a held-out training split slice instead, preserving test samples for scoring only.
+- Regenerating k = 6 and k = 4 proposed/baseline artifacts before restoring `core_claim_plus`.
+
+### [2026-06-02 08:59] - core_claim_plus
+- Leakage-free rerun completed after fixing checkpoint selection.
+- At k = 6, the L = 3 diffractive decoder reached EMNIST PSNR 12.68 dB and SSIM 0.371 versus the matched L = 0 free-space baseline at 9.66 dB and 0.165, while preserving 36x compression and multi-depth consistency.
+- At k = 4, the L = 3 diffractive decoder reached EMNIST PSNR 13.80 dB and SSIM 0.449 versus the matched L = 0 free-space baseline at 10.75 dB and 0.265, while preserving 16x compression and multi-depth consistency.
+- Grating transfer remains mixed, so secondary claims and majority reproduction are not claimed.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
