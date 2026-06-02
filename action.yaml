@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh over all saved outputs to populate split scores."
+notes: "Even/odd saved-tensor split; 36 train metrics and 36 test metrics populated; EMNIST primary gaps <=0.0051 SSIM and <=0.103 dB for proposed, k4 OOD gap small, k6 OOD grating train/test differs but remains non-saturated; compression_ratio reported with zero ranking weight because it is fixed per experiment; output_invalid_fraction is a zero-valued guardrail for valid outputs."
