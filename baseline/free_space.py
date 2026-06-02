@@ -17,6 +17,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--k", type=int, default=6)
     parser.add_argument("--quick", action="store_true")
+    parser.add_argument("--output-dir", default="/home/user/outputs/baseline")
     args = parser.parse_args()
     train_args = argparse.Namespace(
         k=args.k,
@@ -36,7 +37,7 @@ def main() -> None:
     ckpt = train(train_args)
     pred_args = argparse.Namespace(
         checkpoint=str(ckpt),
-        output_dir="/home/user/outputs/baseline",
+        output_dir=args.output_dir,
         test_samples=args.test_samples,
         batch_size=args.batch_size,
     )

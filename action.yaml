@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Strengthen the core k=6 L=3 diffractive decoder reproduction with more EMNIST samples/epochs and re-evaluate against the matched L=0 free-space baseline."
+notes: "Add a second k=4 L=3 diffractive decoder setting with matched L=0 baseline and merged scoring to pursue core_claim_plus."

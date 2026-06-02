@@ -14,3 +14,9 @@ retaining the low-resolution encoded representation.
 Tests whether the learned projection system transfers to simple non-letter
 patterns outside the training distribution.
 - **Metrics**: `grating_ssim` and `grating_psnr_db` (higher is better)
+
+## Additional Setting: emnist_edof_psr_k4_scaled
+Tests the same compressed multi-depth reconstruction problem at k = 4, a second
+compression factor studied by the paper.
+- **Metrics**: `ssim`, `psnr_db`, `depth_consistency`, `compression_ratio`,
+  `grating_ssim`, and `grating_psnr_db`

@@ -17,6 +17,9 @@ TEST_SAMPLES="${TEST_SAMPLES:-512}"
 LAYERS="${LAYERS:-1}"
 K="${K:-6}"
 QUICK_FLAG="${QUICK_FLAG:-}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/proposed}"
+EXPERIMENT="${EXPERIMENT:-emnist_edof_psr_scaled}"
+EVAL_MERGE_FLAG="${EVAL_MERGE_FLAG:-}"
 
 python -m method.train \
   --k "$K" \
@@ -30,7 +33,7 @@ python -m method.train \
 
 python -m method.predict \
   --checkpoint "checkpoints/edof_psr_k${K}_L${LAYERS}.pt" \
-  --output-dir outputs/proposed \
+  --output-dir "$OUTPUT_DIR" \
   --test-samples "$TEST_SAMPLES"
 
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh --proposed-dir "$OUTPUT_DIR" --experiment "$EXPERIMENT" $EVAL_MERGE_FLAG

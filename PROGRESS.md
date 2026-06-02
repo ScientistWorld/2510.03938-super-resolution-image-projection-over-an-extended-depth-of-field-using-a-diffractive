@@ -23,6 +23,9 @@
   12.09 dB, local SSIM 0.306, depth consistency 0.997, and compression ratio
   36. The free-space encoder baseline reached PSNR 10.88 dB, local SSIM 0.233,
   depth consistency 0.988, and the same compression ratio.
+- Third GPU job completed with a stronger k = 6, L = 3 diffractive decoder
+  run. The proposed method improved to EMNIST PSNR 12.51 dB and local SSIM
+  0.346, with depth consistency 0.996 and compression ratio 36.
 - This supports `core_claim`: the paper's actual computation improves
   compressed multi-depth high-resolution projection over the matched no-decoder
   ablation while maintaining the compression/depth constraints.
@@ -35,6 +38,8 @@
 - Higher milestones would require additional settings: larger EMNIST splits,
   stronger training of the L = 3 decoder, experimental-style grating tests, and
   possibly paper-scale propagation grids.
+- The next submitted job adds a k = 4 setting using the same L = 3 diffractive
+  decoder and matched L = 0 baseline to pursue `core_claim_plus`.
 - The current environment is complete enough for future agents to train and
   evaluate improvements through `scripts/reproduce.sh` and
   `scripts/evaluate.sh`.

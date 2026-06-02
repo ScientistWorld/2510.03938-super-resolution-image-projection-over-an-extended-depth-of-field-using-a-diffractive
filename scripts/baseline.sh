@@ -18,10 +18,13 @@ set -euo pipefail
 cd /home/user
 
 BASELINE_KIND="${BASELINE_KIND:-free_space}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/baseline}"
+EXPERIMENT="${EXPERIMENT:-emnist_edof_psr_scaled}"
+EVAL_MERGE_FLAG="${EVAL_MERGE_FLAG:-}"
 
 if [ "$BASELINE_KIND" = "nearest" ]; then
-  python -m baseline.downsample --output-dir outputs/baseline "$@"
+  python -m baseline.downsample --output-dir "$OUTPUT_DIR" "$@"
 else
-  python -m baseline.free_space "$@"
+  python -m baseline.free_space --output-dir "$OUTPUT_DIR" "$@"
 fi
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh --baseline-dir "$OUTPUT_DIR" --experiment "$EXPERIMENT" $EVAL_MERGE_FLAG

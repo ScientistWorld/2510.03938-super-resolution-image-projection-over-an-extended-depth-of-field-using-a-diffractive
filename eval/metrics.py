@@ -40,6 +40,13 @@ def depth_consistency(pred: torch.Tensor) -> float:
 def evaluate_run(path: Path) -> dict[str, float]:
     emnist = torch.load(path / "emnist.pt", map_location="cpu")
     gratings = torch.load(path / "gratings.pt", map_location="cpu")
+    compression_ratio = 36.0
+    metadata_path = path / "metadata.json"
+    if metadata_path.exists():
+        metadata = json.loads(metadata_path.read_text())
+        k = metadata.get("config", {}).get("k")
+        if k:
+            compression_ratio = float((24 * 24) / ((24 // int(k)) ** 2))
     pred = emnist["predictions"].float().clamp(0, 1)
     target = emnist["targets"].float().clamp(0, 1)
     gpred = gratings["predictions"].float().clamp(0, 1)
@@ -48,7 +55,7 @@ def evaluate_run(path: Path) -> dict[str, float]:
         "psnr_db": psnr(pred, target),
         "ssim": ssim_simple(pred, target),
         "depth_consistency": depth_consistency(pred),
-        "compression_ratio": 36.0,
+        "compression_ratio": compression_ratio,
         "grating_psnr_db": psnr(gpred, gtarget),
         "grating_ssim": ssim_simple(gpred, gtarget),
     }
@@ -59,14 +66,21 @@ def main() -> None:
     parser.add_argument("--proposed-dir", default=str(ROOT / "outputs" / "proposed"))
     parser.add_argument("--baseline-dir", default=str(ROOT / "outputs" / "baseline"))
     parser.add_argument("--output", default=str(ROOT / "scoring" / "scores.json"))
+    parser.add_argument("--experiment", default="emnist_edof_psr_scaled")
+    parser.add_argument("--merge", action="store_true")
     args = parser.parse_args()
     results = {}
     if Path(args.proposed_dir, "emnist.pt").exists():
         results["hybrid_edof_psr"] = evaluate_run(Path(args.proposed_dir))
     if Path(args.baseline_dir, "emnist.pt").exists():
         results["free_space_encoder"] = evaluate_run(Path(args.baseline_dir))
-    payload = {"experiments": {"emnist_edof_psr_scaled": {"results": results}}}
-    Path(args.output).write_text(json.dumps(payload, indent=2))
+    output_path = Path(args.output)
+    if args.merge and output_path.exists():
+        payload = json.loads(output_path.read_text())
+    else:
+        payload = {"experiments": {}}
+    payload.setdefault("experiments", {})[args.experiment] = {"results": results}
+    output_path.write_text(json.dumps(payload, indent=2))
     print(json.dumps(payload, indent=2))
 
 
