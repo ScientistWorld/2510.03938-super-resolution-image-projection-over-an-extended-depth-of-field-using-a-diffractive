@@ -9,6 +9,9 @@
   method-independent evaluator that reads saved output artifacts.
 - Added the paper's encoder-only/free-space baseline with the same k = 6 encoded
   phase size.
+- Continuation audit verified that `eval/` does not import from `method/`, that
+  `scoring/scores.json` is generated from saved artifacts, and that
+  `python validate.py --compare` passes.
 
 ## Results
 
@@ -43,6 +46,8 @@
 - The paper reports most numerical fidelity results as plotted SSIM curves rather
   than tables. `reference.json` uses approximate values read from Figure 4 and
   exact textual structural claims where available.
+- Continuation audit found stale template text in briefing and scoring guidance
+  files; this was removed without changing the working method or evaluator.
 
 ## Deviations from Paper
 

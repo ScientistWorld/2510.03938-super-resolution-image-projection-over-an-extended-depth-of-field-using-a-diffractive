@@ -1,5 +1,4 @@
 # Evaluation
-# Evaluation
 
 The evaluator reads saved reconstruction artifacts from `outputs/<run>/` and
 does not import or run code from `method/`. Each run must provide:
@@ -14,22 +13,19 @@ Metrics are computed over all samples and depth planes:
 - `psnr_db`: peak signal-to-noise ratio for EMNIST reconstructions.
 - `depth_consistency`: one minus average variance across depth planes.
 - `compression_ratio`: ratio between 24 x 24 target pixels and the encoded
-  phase-pixel count.
+  pixel count.
 - `grating_ssim` and `grating_psnr_db`: external generalization metrics.
-
-The central comparison is between the compressed projection system with learned
-passive diffractive layers and an encoder-only free-space projection baseline
-using the same 4 x 4 encoded phase size.
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The central comparison is a compressed multi-depth reconstruction system versus
+a matched free-space baseline using the same 4 x 4 encoded input size. The
+target method should improve `ssim` and `psnr_db` without reducing
+`compression_ratio` or collapsing the depth evaluation to a single plane.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/evaluate.sh` after a method has written artifacts under
+`outputs/proposed` and, optionally, a baseline has written artifacts under
+`outputs/baseline`. The script writes `scoring/scores.json` using the same
+experiment and metric keys as `scoring/reference.json`.
