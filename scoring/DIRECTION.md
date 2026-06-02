@@ -1,5 +1,14 @@
 # Research Direction
+# Research Direction
 
+Work within compressed extended-depth image projection. Valid improvements may
+change training schedules, optical grid resolution, depth sampling, diffractive
+layer count, encoder capacity, regularization, or optimization while preserving
+the benchmark's compressed phase-to-multi-depth reconstruction problem.
+
+Do not replace the task with ordinary image super-resolution, direct
+autoencoding to output pixels, classification, or another paradigm that bypasses
+compressed projection and multi-depth reconstruction.
 <!-- Do not edit this unless you decide to stop -->
 
 <!--

@@ -6,9 +6,30 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+EPOCHS="${EPOCHS:-6}"
+TRAIN_SAMPLES="${TRAIN_SAMPLES:-4096}"
+VAL_SAMPLES="${VAL_SAMPLES:-512}"
+TEST_SAMPLES="${TEST_SAMPLES:-512}"
+LAYERS="${LAYERS:-1}"
+K="${K:-6}"
+QUICK_FLAG="${QUICK_FLAG:-}"
+
+python -m method.train \
+  --k "$K" \
+  --layers "$LAYERS" \
+  --epochs "$EPOCHS" \
+  --train-samples "$TRAIN_SAMPLES" \
+  --val-samples "$VAL_SAMPLES" \
+  --batch-size 64 \
+  $QUICK_FLAG
+
+python -m method.predict \
+  --checkpoint "checkpoints/edof_psr_k${K}_L${LAYERS}.pt" \
+  --output-dir outputs/proposed \
+  --test-samples "$TEST_SAMPLES"
+
+bash scripts/evaluate.sh

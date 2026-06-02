@@ -15,7 +15,12 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 07:10] - none
+- Read the paper and identified the core algorithm: CNN phase encoder plus
+  passive diffractive decoder trained through wave propagation.
+- Implemented the method, data loader, baseline, evaluator, scripts, and initial
+  scoring metadata.
+- Downloaded the verified NIST EMNIST zip into `data/downloads/`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. First compute validation job is being submitted.

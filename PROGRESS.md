@@ -2,36 +2,40 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented the paper's computational pipeline: CNN phase encoder, learned
+  diffractive phase masks, FFT angular-spectrum propagation, multi-depth
+  intensity reconstruction, and joint training.
+- Added EMNIST Letters IDX loading from the canonical NIST zip and a
+  method-independent evaluator that reads saved output artifacts.
+- Added a nearest-neighbor low-resolution baseline with the same k = 6 encoded
+  size.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced numbers yet. The next action submits a GPU test job that trains
+  a scaled L = 1, k = 6 model, writes `outputs/`, and computes
+  `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first compute job and inspect `scoring/scores.json`.
+- If the method beats the low-resolution baseline on EMNIST fidelity while
+  maintaining depth consistency and compression, update to `core_claim`.
+- If the first scaled job is weak, increase epochs/samples or move to L = 3.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- `/home/user/shared/datasets` is read-only in this session, so the verified
+  EMNIST zip was downloaded directly into `data/downloads/`.
+- The paper reports most numerical fidelity results as plotted SSIM curves rather
+  than tables. `reference.json` uses approximate values read from Figure 4 and
+  exact textual structural claims where available.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Scale: the submitted smoke job uses fewer EMNIST samples, fewer epochs, and a
+  smaller padded optical grid than the paper's full 80,000/8,800/14,800 split and
+  400 x 400 padded propagation grid. The algorithmic steps are unchanged.
+- Decoder depth: the first job uses L = 1 for fast validation. The paper reports
+  both L = 1 and L = 3 numerical/experimental systems; L = 3 remains the next
+  expansion target.

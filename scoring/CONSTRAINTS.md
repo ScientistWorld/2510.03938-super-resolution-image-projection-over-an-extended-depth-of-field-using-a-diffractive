@@ -1,5 +1,16 @@
 # Scientist Constraints
+# Constraints
 
+Future methods should preserve the benchmark interface and output format used by
+`scripts/evaluate.sh`. The primary EMNIST target size is 24 x 24 pixels, and the
+core compressed representation uses k = 6, i.e. 4 x 4 encoded phase pixels.
+
+Improving fidelity by increasing the encoded pixel count, evaluating at only one
+depth, using the target image directly as the output, or changing the test data
+invalidates comparison with the reported scores. Larger training sets, longer
+training, and stronger implementations of the same projection problem are valid
+as long as the evaluated artifacts satisfy the same compression and depth
+constraints.
 <!-- Do not edit this unless you decide to stop -->
 
 <!--

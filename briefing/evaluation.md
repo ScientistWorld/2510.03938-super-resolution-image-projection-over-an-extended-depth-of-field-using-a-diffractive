@@ -1,5 +1,24 @@
 # Evaluation
+# Evaluation
 
+The evaluator reads saved reconstruction artifacts from `outputs/<run>/` and
+does not import or run code from `method/`. Each run must provide:
+
+- `emnist.pt`: a dictionary with `predictions` shaped as
+  `N x D x 1 x 24 x 24` and `targets` shaped as `N x 1 x 24 x 24`.
+- `gratings.pt`: the same format for held-out grating patterns.
+
+Metrics are computed over all samples and depth planes:
+
+- `ssim`: structural similarity proxy for EMNIST reconstructions.
+- `psnr_db`: peak signal-to-noise ratio for EMNIST reconstructions.
+- `depth_consistency`: one minus average variance across depth planes.
+- `compression_ratio`: ratio between 24 x 24 target pixels and the encoded
+  phase-pixel count.
+- `grating_ssim` and `grating_psnr_db`: external generalization metrics.
+
+The central comparison is between the compressed projection system and a
+nearest-neighbor low-resolution baseline using the same 4 x 4 encoded size.
 How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
 
 ## Metrics

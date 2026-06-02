@@ -1,0 +1,37 @@
+{
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "description": "Core numerical EDOF pixel-super-resolution projection on EMNIST Letters, scaled for compute but preserving the paper's k=6 phase compression, diffractive decoder, and multi-depth evaluation.",
+      "weight": 1.0,
+      "primary_metric": "ssim",
+      "metrics": {
+        "ssim": {"higher_is_better": true, "coefficient": 1.0},
+        "psnr_db": {"higher_is_better": true, "coefficient": 0.5},
+        "depth_consistency": {"higher_is_better": true, "coefficient": 0.4},
+        "compression_ratio": {"higher_is_better": true, "coefficient": 0.25},
+        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4},
+        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2}
+      },
+      "results": {
+        "hybrid_edof_psr": {
+          "type": "proposed",
+          "ssim": 0.38,
+          "psnr_db": 14.0,
+          "depth_consistency": 0.99,
+          "compression_ratio": 36.0,
+          "grating_ssim": 0.35,
+          "grating_psnr_db": 12.0
+        },
+        "nearest_low_resolution": {
+          "type": "baseline",
+          "ssim": 0.18,
+          "psnr_db": 8.0,
+          "depth_consistency": 1.0,
+          "compression_ratio": 36.0,
+          "grating_ssim": 0.20,
+          "grating_psnr_db": 8.0
+        }
+      }
+    }
+  }
+}

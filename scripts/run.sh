@@ -9,12 +9,18 @@
 # Make sure all data, code, and dependencies are already in the
 # workspace or baked into the container before submitting.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python - <<'PY'
+import torch
+print("torch", torch.__version__, "cuda", torch.cuda.is_available())
+PY
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/baseline.sh --test-samples 512
+
+EPOCHS=4 TRAIN_SAMPLES=2048 VAL_SAMPLES=256 TEST_SAMPLES=512 LAYERS=1 K=6 QUICK_FLAG=--quick \
+  bash scripts/method.sh
+
+python validate.py --compare
