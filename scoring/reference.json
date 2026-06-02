@@ -5,12 +5,15 @@
       "weight": 0.7,
       "primary_metric": "ssim",
       "metrics": {
-        "ssim": {"higher_is_better": true, "coefficient": 1.0},
-        "psnr_db": {"higher_is_better": true, "coefficient": 0.5},
-        "depth_consistency": {"higher_is_better": true, "coefficient": 0.4},
-        "compression_ratio": {"higher_is_better": true, "coefficient": 0.25},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4},
-        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2}
+        "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Average structural similarity between reconstructed and target EMNIST images across evaluated depths."},
+        "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Average pixel-level reconstruction fidelity on EMNIST targets, reported in decibels."},
+        "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.45, "description": "Worst-depth EMNIST structural similarity, catching methods that optimize only one focal plane."},
+        "depth_consistency": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity of reconstructed images across the evaluated output depths."},
+        "compression_ratio": {"higher_is_better": true, "coefficient": 0.15, "description": "Fixed target compression ratio for this experiment, included as the compression constraint being evaluated."},
+        "output_invalid_fraction": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of raw prediction values that are non-finite or outside the valid [0, 1] image range."},
+        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "Average structural similarity on held-out grating patterns outside the EMNIST letter distribution."},
+        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "Pixel-level reconstruction fidelity on held-out grating patterns, reported in decibels."},
+        "grating_min_depth_ssim": {"higher_is_better": true, "coefficient": 0.25, "description": "Worst-depth structural similarity on held-out grating patterns."}
       },
       "results": {
         "hybrid_edof_psr": {
@@ -47,12 +50,15 @@
       "weight": 0.3,
       "primary_metric": "ssim",
       "metrics": {
-        "ssim": {"higher_is_better": true, "coefficient": 1.0},
-        "psnr_db": {"higher_is_better": true, "coefficient": 0.5},
-        "depth_consistency": {"higher_is_better": true, "coefficient": 0.4},
-        "compression_ratio": {"higher_is_better": true, "coefficient": 0.25},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4},
-        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2}
+        "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Average structural similarity between reconstructed and target EMNIST images across evaluated depths."},
+        "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Average pixel-level reconstruction fidelity on EMNIST targets, reported in decibels."},
+        "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.45, "description": "Worst-depth EMNIST structural similarity, catching methods that optimize only one focal plane."},
+        "depth_consistency": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity of reconstructed images across the evaluated output depths."},
+        "compression_ratio": {"higher_is_better": true, "coefficient": 0.15, "description": "Fixed target compression ratio for this experiment, included as the compression constraint being evaluated."},
+        "output_invalid_fraction": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of raw prediction values that are non-finite or outside the valid [0, 1] image range."},
+        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "Average structural similarity on held-out grating patterns outside the EMNIST letter distribution."},
+        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "Pixel-level reconstruction fidelity on held-out grating patterns, reported in decibels."},
+        "grating_min_depth_ssim": {"higher_is_better": true, "coefficient": 0.25, "description": "Worst-depth structural similarity on held-out grating patterns."}
       },
       "results": {
         "hybrid_edof_psr": {

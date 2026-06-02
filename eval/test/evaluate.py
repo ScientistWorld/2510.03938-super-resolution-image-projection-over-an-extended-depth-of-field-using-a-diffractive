@@ -53,8 +53,41 @@ def ssim_simple(pred: torch.Tensor, target: torch.Tensor) -> float:
     return float(score.mean().item())
 
 
+def ssim_by_depth(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    target = target[:, None].expand_as(pred)
+    flat_pred = pred.flatten(0, 1)
+    flat_target = target.flatten(0, 1)
+    kernel = torch.ones(1, 1, 7, 7, dtype=flat_pred.dtype) / 49.0
+    mux = F.conv2d(flat_pred, kernel, padding=3)
+    muy = F.conv2d(flat_target, kernel, padding=3)
+    ex2 = F.conv2d(flat_pred * flat_pred, kernel, padding=3)
+    ey2 = F.conv2d(flat_target * flat_target, kernel, padding=3)
+    exy = F.conv2d(flat_pred * flat_target, kernel, padding=3)
+    vx = ex2 - mux.square()
+    vy = ey2 - muy.square()
+    cov = exy - mux * muy
+    c1, c2 = 0.01**2, 0.03**2
+    score = ((2 * mux * muy + c1) * (2 * cov + c2)) / ((mux**2 + muy**2 + c1) * (vx + vy + c2))
+    return score.reshape(pred.shape[0], pred.shape[1], -1).mean(dim=(0, 2))
+
+
+def min_depth_ssim(pred: torch.Tensor, target: torch.Tensor) -> float:
+    return float(ssim_by_depth(pred, target).min().item())
+
+
 def depth_consistency(pred: torch.Tensor) -> float:
     return float((1.0 - pred.var(dim=1).mean()).item())
+
+
+def invalid_fraction(*values: torch.Tensor) -> float:
+    invalid = []
+    for value in values:
+        invalid.append((~torch.isfinite(value)) | (value < 0) | (value > 1))
+    return float(torch.cat([item.flatten() for item in invalid]).float().mean().item())
+
+
+def clean_prediction(value: torch.Tensor) -> torch.Tensor:
+    return torch.nan_to_num(value.float(), nan=0.0, posinf=1.0, neginf=0.0).clamp(0, 1)
 
 
 def slice_tensor(value: torch.Tensor) -> torch.Tensor:
@@ -71,30 +104,31 @@ def load_metadata(path: Path) -> dict:
     return {}
 
 
-def compression_ratio(path: Path) -> float:
-    metadata = load_metadata(path)
-    k = metadata.get("config", {}).get("k")
-    if k:
-        return float((24 * 24) / ((24 // int(k)) ** 2))
-    if "k4" in path.name:
+def compression_ratio(experiment: str) -> float:
+    if experiment == "emnist_edof_psr_k4_scaled":
         return 16.0
     return 36.0
 
 
-def evaluate_run(path: Path) -> dict[str, float]:
+def evaluate_run(path: Path, experiment: str) -> dict[str, float]:
     emnist = torch.load(path / "emnist.pt", map_location="cpu")
     gratings = torch.load(path / "gratings.pt", map_location="cpu")
-    pred = slice_tensor(emnist["predictions"].float().clamp(0, 1))
-    target = slice_tensor(emnist["targets"].float().clamp(0, 1))
-    gpred = slice_tensor(gratings["predictions"].float().clamp(0, 1))
-    gtarget = slice_tensor(gratings["targets"].float().clamp(0, 1))
+    pred_raw = slice_tensor(emnist["predictions"].float())
+    gpred_raw = slice_tensor(gratings["predictions"].float())
+    pred = clean_prediction(pred_raw)
+    target = clean_prediction(slice_tensor(emnist["targets"].float()))
+    gpred = clean_prediction(gpred_raw)
+    gtarget = clean_prediction(slice_tensor(gratings["targets"].float()))
     return {
         "psnr_db": psnr(pred, target),
         "ssim": ssim_simple(pred, target),
+        "min_depth_ssim": min_depth_ssim(pred, target),
         "depth_consistency": depth_consistency(pred),
-        "compression_ratio": compression_ratio(path),
+        "compression_ratio": compression_ratio(experiment),
+        "output_invalid_fraction": invalid_fraction(pred_raw, gpred_raw),
         "grating_psnr_db": psnr(gpred, gtarget),
         "grating_ssim": ssim_simple(gpred, gtarget),
+        "grating_min_depth_ssim": min_depth_ssim(gpred, gtarget),
     }
 
 
@@ -223,7 +257,7 @@ def main() -> None:
     payload.setdefault("experiments", {})
 
     for run in select_runs(args):
-        metrics = evaluate_run(run.path)
+        metrics = evaluate_run(run.path, run.experiment)
         exp_payload = payload["experiments"].setdefault(run.experiment, {"slice": SLICE, "results": {}})
         exp_payload["slice"] = SLICE
         exp_payload.setdefault("results", {})[run.method] = metrics
