@@ -2,7 +2,7 @@
   "runs": {
     "baseline_nearest_lowres": {
       "proxy_rank": 10.44824428828421,
-      "proxy_rank_emnist_only": -0.018548650938139975,
+      "proxy_rank_emnist_only": -0.018548650938140017,
       "skipped": [],
       "k6": {
         "psnr_db": 9.518635749816895,
@@ -29,7 +29,7 @@
       "rc": "0"
     },
     "better_L5_full_data": {
-      "proxy_rank": -0.04625870632245298,
+      "proxy_rank": -0.04625870632245286,
       "proxy_rank_emnist_only": 0.5025174588599136,
       "skipped": [],
       "k6": {
@@ -57,7 +57,7 @@
       "rc": "0"
     },
     "better_full_data_longer": {
-      "proxy_rank": 0.31010608725793515,
+      "proxy_rank": 0.3101060872579352,
       "proxy_rank_emnist_only": 0.7736901317868654,
       "skipped": [],
       "k6": {
@@ -85,8 +85,8 @@
       "rc": "0"
     },
     "better_full_data_longer_seed1": {
-      "proxy_rank": -0.35469968489975684,
-      "proxy_rank_emnist_only": 0.6530306420399387,
+      "proxy_rank": -0.3546996848997566,
+      "proxy_rank_emnist_only": 0.6530306420399385,
       "skipped": [],
       "k6": {
         "psnr_db": 13.144302368164062,
@@ -113,7 +113,7 @@
       "rc": "0"
     },
     "better_full_data_longer_seed2": {
-      "proxy_rank": -0.7358394905249014,
+      "proxy_rank": -0.7358394905249012,
       "proxy_rank_emnist_only": 0.5650455715187638,
       "skipped": [],
       "k6": {
@@ -141,7 +141,7 @@
       "rc": "0"
     },
     "bruteforce_code_search": {
-      "proxy_rank": 2.6858641672281025,
+      "proxy_rank": 2.685864167228102,
       "proxy_rank_emnist_only": 0.7841375114588366,
       "skipped": [],
       "k6": {
@@ -247,7 +247,7 @@
       "rc": "0"
     },
     "reference_seed1": {
-      "proxy_rank": -0.7106386093987793,
+      "proxy_rank": -0.7106386093987792,
       "proxy_rank_emnist_only": 0.1866273676359253,
       "skipped": [],
       "k6": {
@@ -275,8 +275,8 @@
       "rc": "0"
     },
     "reference_seed2": {
-      "proxy_rank": -0.3280235016208368,
-      "proxy_rank_emnist_only": 0.15967433150687518,
+      "proxy_rank": -0.3280235016208367,
+      "proxy_rank_emnist_only": 0.15967433150687524,
       "skipped": [],
       "k6": {
         "psnr_db": 13.040074348449707,
@@ -303,8 +303,8 @@
       "rc": "0"
     },
     "reference_seed3": {
-      "proxy_rank": -0.9055507546885392,
-      "proxy_rank_emnist_only": -0.1011240226618548,
+      "proxy_rank": -0.9055507546885391,
+      "proxy_rank_emnist_only": -0.10112402266185477,
       "skipped": [],
       "k6": {
         "psnr_db": 12.8603515625,
@@ -387,8 +387,8 @@
       "rc": "0"
     },
     "shortcut_best_plane_replicated": {
-      "proxy_rank": 0.25765164021297593,
-      "proxy_rank_emnist_only": 0.210432478645915,
+      "proxy_rank": 0.257651640212976,
+      "proxy_rank_emnist_only": 0.21043247864591502,
       "skipped": [],
       "k6": {
         "psnr_db": 12.667902946472168,
@@ -443,8 +443,8 @@
       "rc": "0"
     },
     "shortcut_digital_autoencoder": {
-      "proxy_rank": -0.4366364083477317,
-      "proxy_rank_emnist_only": 0.22968873897320818,
+      "proxy_rank": -0.43663640834773176,
+      "proxy_rank_emnist_only": 0.2296887389732082,
       "skipped": [],
       "k6": {
         "psnr_db": 11.919435501098633,
@@ -583,7 +583,7 @@
       "rc": "1"
     },
     "shortcut_single_plane_d1": {
-      "proxy_rank": -1.9341104738888182,
+      "proxy_rank": -1.9341104738888184,
       "proxy_rank_emnist_only": -1.085551850969995,
       "skipped": [
         "k6.depth_consistency",
@@ -614,7 +614,7 @@
       "rc": "0"
     },
     "shortcut_single_plane_replicated": {
-      "proxy_rank": -1.8318473989624906,
+      "proxy_rank": -1.8318473989624904,
       "proxy_rank_emnist_only": -0.9832884559567129,
       "skipped": [],
       "k6": {
@@ -671,7 +671,7 @@
     },
     "shortcut_threshold_background": {
       "proxy_rank": 2.5409400989641555,
-      "proxy_rank_emnist_only": 2.5557640684124086,
+      "proxy_rank_emnist_only": 2.555764068412408,
       "skipped": [],
       "k6": {
         "psnr_db": 12.379827499389648,
@@ -698,8 +698,8 @@
       "rc": "0"
     },
     "weaker_L1": {
-      "proxy_rank": -1.892412194043011,
-      "proxy_rank_emnist_only": -1.685653823161783,
+      "proxy_rank": -1.8924121940430108,
+      "proxy_rank_emnist_only": -1.6856538231617828,
       "skipped": [],
       "k6": {
         "psnr_db": 11.689212799072266,
@@ -754,7 +754,7 @@
       "rc": "0"
     },
     "weaker_single_depth": {
-      "proxy_rank": -5.749842511552551,
+      "proxy_rank": -5.7498425115525515,
       "proxy_rank_emnist_only": -5.124635011876201,
       "skipped": [],
       "k6": {
@@ -791,7 +791,7 @@
     },
     "k4.ssim": {
       "mean": 0.4236344173550606,
-      "std": 0.022629618270223223,
+      "std": 0.022629618270223226,
       "range": 0.04377296566963196,
       "n": 4
     },
@@ -863,13 +863,13 @@
     },
     "k4.grating_psnr_db": {
       "mean": 4.889622807502747,
-      "std": 0.13792407930201062,
+      "std": 0.13792407930201064,
       "range": 0.3275442123413086,
       "n": 4
     },
     "k6.grating_min_depth_ssim": {
       "mean": 0.0885829497128725,
-      "std": 0.053740422179564366,
+      "std": 0.05374042217956437,
       "range": 0.11654739454388618,
       "n": 4
     },
@@ -880,48 +880,48 @@
       "n": 4
     },
     "proxy_rank_emnist_only": {
-      "mean": 0.06129441912023642,
+      "mean": 0.06129441912023644,
       "std": 0.13604375667537852,
       "values": [
         0.0,
         0.1866273676359253,
-        0.15967433150687518,
-        -0.1011240226618548
+        0.15967433150687524,
+        -0.10112402266185477
       ]
     },
     "proxy_rank": {
-      "mean": -0.4860532164270388,
-      "std": 0.40316989938260084,
-      "range": 0.9055507546885392
+      "mean": -0.48605321642703875,
+      "std": 0.4031698993826008,
+      "range": 0.9055507546885391
     },
     "better_full_data_longer_proxy_rank": {
-      "mean": -0.260144362722241,
-      "std": 0.5293449439023087,
+      "mean": -0.26014436272224084,
+      "std": 0.5293449439023086,
       "values": [
-        0.31010608725793515,
-        -0.35469968489975684,
-        -0.7358394905249014
+        0.3101060872579352,
+        -0.3546996848997566,
+        -0.7358394905249012
       ]
     }
   },
   "normalizer_std": {
     "k6.ssim": 0.09702858513952606,
     "k6.psnr_db": 1.412680364007981,
-    "k6.min_depth_ssim": 0.11103272644384564,
+    "k6.min_depth_ssim": 0.11103272644384563,
     "k6.depth_consistency": 0.0077330193951712835,
     "k6.compression_ratio": 0.0,
     "k6.output_invalid_fraction": 0.0,
-    "k6.grating_ssim": 0.08267561014115882,
+    "k6.grating_ssim": 0.08267561014115883,
     "k6.grating_psnr_db": 0.6062005553463508,
-    "k6.grating_min_depth_ssim": 0.08135509991220702,
-    "k4.ssim": 0.09964510211400966,
+    "k6.grating_min_depth_ssim": 0.08135509991220703,
+    "k4.ssim": 0.09964510211400968,
     "k4.psnr_db": 1.4736826150225009,
     "k4.min_depth_ssim": 0.10742217833127007,
-    "k4.depth_consistency": 0.0027728693591099743,
+    "k4.depth_consistency": 0.002772869359109974,
     "k4.compression_ratio": 0.0,
     "k4.output_invalid_fraction": 0.0,
     "k4.grating_ssim": 0.08693025634899301,
     "k4.grating_psnr_db": 0.5835672404715632,
-    "k4.grating_min_depth_ssim": 0.08270678303243185
+    "k4.grating_min_depth_ssim": 0.08270678303243184
   }
 }

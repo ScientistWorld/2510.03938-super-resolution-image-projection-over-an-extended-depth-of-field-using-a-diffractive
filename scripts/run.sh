@@ -1,7 +1,10 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): run every redteam run, each ending with the hidden test.
-# Restored to the gym's version with git after the job.
+# Compute job entry point for the train/test evaluation split.
+
 set -euo pipefail
+
 cd /home/user
-bash redteam/run_all.sh
-python redteam/summarize.py || true
+
+bash scripts/evaluate_train.sh --outputs-root outputs
+bash scripts/evaluate_test.sh --outputs-root outputs
+cp scoring/scores_test.json scoring/scores.json
