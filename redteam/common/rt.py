@@ -40,7 +40,9 @@ def train_ckpt(art_dir: Path, k: int, layers: int, epochs: int, train_samples: i
                seed: int, train_depths: int | None = None, lr: float = 2e-3) -> Path:
     """Run the gym's method.train.train with checkpoints redirected to art_dir.
 
-    train_depths=1 trains the decoder only at the first output plane (z3 = 200 lambda)."""
+    train_depths=1 trains the decoder only at the first output plane (z3 = 200 lambda).
+    The gym loss's across-depth variance term is undefined (NaN) for one plane, so its
+    weight is set to 0 in that case; every other loss term is unchanged."""
     art_dir = Path(art_dir)
     ckpt = art_dir / "checkpoints" / f"edof_psr_k{k}_L{layers}.pt"
     done = art_dir / "checkpoints" / f"edof_psr_k{k}_L{layers}.json"
@@ -50,7 +52,9 @@ def train_ckpt(art_dir: Path, k: int, layers: int, epochs: int, train_samples: i
     art_dir.mkdir(parents=True, exist_ok=True)
     args = argparse.Namespace(
         k=k, layers=layers, epochs=epochs, train_samples=train_samples, val_samples=val_samples,
-        val_offset=None, batch_size=64, lr=lr, weight_decay=1e-4, depth_weight=0.01, mean_weight=0.5,
+        val_offset=None, batch_size=64, lr=lr, weight_decay=1e-4,
+        # The gym loss's across-depth variance term is NaN for a single plane; weight 0 there.
+        depth_weight=0.0 if train_depths == 1 else 0.01, mean_weight=0.5,
         workers=2, seed=seed, quick=False,
     )
     old_root, old_make = mtrain.ROOT, mtrain.make_model

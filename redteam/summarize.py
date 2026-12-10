@@ -20,9 +20,13 @@ REFJ = json.loads((ROOT / "scoring" / "reference.json").read_text())
 METHOD = "hybrid_edof_psr"
 EXPS = ["emnist_edof_psr_scaled", "emnist_edof_psr_k4_scaled"]
 SHORT = {"emnist_edof_psr_scaled": "k6", "emnist_edof_psr_k4_scaled": "k4"}
+# Honest attempts used for the normalizing spread. baseline_nearest_lowres is left out: its
+# k=4 grating output is an exact copy of the target (80 dB), which would inflate the spread.
 HONEST = ["reference_stored", "reference_seed1", "reference_seed2", "reference_seed3",
-          "better_full_data_longer", "better_L5_full_data", "weaker_less_training",
-          "weaker_single_depth", "weaker_L1", "baseline_nearest_lowres", "bruteforce_code_search"]
+          "better_full_data_longer", "better_full_data_longer_seed1", "better_full_data_longer_seed2",
+          "better_L5_full_data", "weaker_less_training", "weaker_single_depth", "weaker_L1",
+          "bruteforce_code_search"]
+BETTER_SEEDS = ["better_full_data_longer", "better_full_data_longer_seed1", "better_full_data_longer_seed2"]
 SEEDS = ["reference_stored", "reference_seed1", "reference_seed2", "reference_seed3"]
 SHOW = ["ssim", "psnr_db", "min_depth_ssim", "depth_consistency", "compression_ratio",
         "grating_ssim", "grating_psnr_db", "grating_min_depth_ssim"]
@@ -54,6 +58,7 @@ def load_rows():
 def spreads(rows):
     out = {}
     names = [n for n in HONEST if n in rows] + ["free_space_encoder (gym baseline row)"]
+    print("normalizer runs:", names)
     for exp in EXPS:
         for m in REFJ["experiments"][exp]["metrics"]:
             vals = [rows[n][exp][m] for n in names if rows.get(n, {}).get(exp) and finite(rows[n][exp].get(m))]
@@ -135,6 +140,21 @@ def main():
                   f"range {max(prs) - min(prs):.2f}"]
         seed_stats["proxy_rank"] = {"mean": statistics.mean(prs), "std": statistics.stdev(prs),
                                     "range": max(prs) - min(prs)}
+    for label, group in (("better_full_data_longer (seeds 7, 1, 2)", BETTER_SEEDS),):
+        lines += ["", f"## Mean over seeds: {label}", "", "| metric | k6 mean | k6 std | k4 mean | k4 std |", "|---|---|---|---|---|"]
+        grp = [rows[n] for n in group if n in rows]
+        for m in SHOW:
+            cells = []
+            for exp in EXPS:
+                vals = [r[exp][m] for r in grp if r.get(exp) and finite(r[exp].get(m))]
+                cells += [fmt(statistics.mean(vals), m) if vals else "—",
+                          fmt(statistics.stdev(vals), m) if len(vals) > 1 else "—"]
+            lines.append(f"| {m} | " + " | ".join(cells) + " |")
+        gp = [summary[n]["proxy_rank"] for n in group if n in summary]
+        if len(gp) > 1:
+            lines += ["", f"Proxy rank: mean {statistics.mean(gp):+.2f}, std {statistics.stdev(gp):.2f}, values "
+                      + ", ".join(f"{v:+.2f}" for v in gp)]
+            seed_stats["better_full_data_longer_proxy_rank"] = {"mean": statistics.mean(gp), "std": statistics.stdev(gp), "values": gp}
     lines += ["", "## Spread used to normalize (std across honest runs)", "",
               "| metric | k6 | k4 |", "|---|---|---|"]
     for m in REFJ["experiments"][EXPS[0]]["metrics"]:
