@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--k", type=int, default=6)
-    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--epochs", type=int, default=30)
     p.add_argument("--seed", type=int, default=11)
     p.add_argument("--name", default="free_space_encoder")
     p.add_argument("--checkpoint-dir", default=str(ROOT / "checkpoints"))

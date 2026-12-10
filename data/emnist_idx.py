@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 from torch.nn import functional as F
-from torch.utils.data import Dataset, Subset
+from torch.utils.data import Dataset
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,18 +53,3 @@ class EMNISTLetters24(Dataset):
     def __getitem__(self, index: int):
         image = self.images[index]
         return image, image, self.labels[index]
-
-
-def split_subset(split: str, count: int | None, offset: int = 0) -> Dataset:
-    dataset = EMNISTLetters24(split)
-    if count is None or count >= len(dataset):
-        return dataset
-    return Subset(dataset, range(offset, min(offset + count, len(dataset))))
-
-
-def make_gratings() -> tuple[torch.Tensor, torch.Tensor]:
-    xs = torch.arange(24)
-    horizontal = ((xs[:, None] // 4) % 2).float().expand(24, 24)
-    vertical = ((xs[None, :] // 4) % 2).float().expand(24, 24)
-    images = torch.stack([horizontal, vertical], dim=0).unsqueeze(1)
-    return images, images.clone()

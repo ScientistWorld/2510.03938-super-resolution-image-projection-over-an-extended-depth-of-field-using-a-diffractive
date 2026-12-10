@@ -8,7 +8,8 @@ encoder compute budget gets the worst value of every metric.
 The scorer builds its own inputs in memory: EMNIST Letters test-split images
 (odd indices, sampled and mildly warped with a seed that lives only in this
 file) and anti-aliased grating probes with random line widths and offsets.
-The inputs are also the targets.
+The inputs are also the targets. Images are measured at N_PLANES output planes
+spread over the whole depth range; they are not the visible scorer's planes.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from eval.test import core
+from eval.test import scorer as core
 
 ROOT = Path(__file__).resolve().parents[2]
 SLICE = "test"
@@ -36,6 +37,7 @@ SEED = 1513504230930158484
 PARITY = 1
 N_IMAGES = 2000
 N_GRATINGS = 64
+N_PLANES = 12
 
 
 def load_emnist_test() -> torch.Tensor:
@@ -115,7 +117,7 @@ def main() -> None:
         "_protocol": {
             "emnist_inputs": int(inputs.shape[0]),
             "grating_probes": int(gratings.shape[0]),
-            "output_planes_z3": core.planes(),
+            "output_planes_z3": core.planes(N_PLANES),
             "encoder_budget_mflops_per_image": core.ENCODER_BUDGET_FLOPS / 1e6,
             "failed_run_values": core.WORST,
         },
@@ -125,7 +127,7 @@ def main() -> None:
         exp_payload = {"slice": SLICE, "results": {}, "_diagnostics": {}}
         for name, run_root in methods:
             try:
-                metrics, diag = core.evaluate_run(run_root / f"k{k}", k, inputs, gratings, device)
+                metrics, diag = core.evaluate_run(run_root / f"k{k}", k, inputs, gratings, core.planes(N_PLANES), device)
             except Exception as exc:  # any failure scores as the worst value of every metric
                 metrics = dict(core.WORST)
                 diag = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"[:600]}

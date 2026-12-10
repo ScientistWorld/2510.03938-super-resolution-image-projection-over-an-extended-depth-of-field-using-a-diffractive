@@ -9,7 +9,7 @@ from pathlib import Path
 
 import torch
 
-from eval.test import core
+from eval.test import scorer as core
 from eval.test import evaluate as test_eval
 
 
@@ -25,7 +25,7 @@ def main() -> None:
     if a.limit:
         inputs = inputs[: a.limit]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    metrics, diag = core.evaluate_run(Path(a.run), a.k, inputs, gratings, device)
+    metrics, diag = core.evaluate_run(Path(a.run), a.k, inputs, gratings, core.planes(test_eval.N_PLANES), device)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"metrics": metrics, "diag": diag, "n_inputs": int(inputs.shape[0])}, indent=2))
     print(json.dumps({"metrics": metrics, "diag": diag}))

@@ -115,7 +115,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser()
     p.add_argument("--k", type=int, default=6)
     p.add_argument("--layers", type=int, default=3)
-    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--epochs", type=int, default=30)
     p.add_argument("--train-samples", type=int, default=80000)
     p.add_argument("--val-samples", type=int, default=8800)
     p.add_argument("--batch-size", type=int, default=64)

@@ -15,10 +15,13 @@ Hardware (all lengths in units of the illumination wavelength):
   `LAYER` x `LAYER` features of size `DX`, centred on the optical axis.
   Light outside a layer's aperture is blocked. The input-to-first-layer gap is
   `Z1` and the layer spacing is `Z2`.
-* Output: intensity at axial distances z3 in [`Z3_MIN`, `Z3_MAX`] behind the
-  last layer (behind the plane at `Z1` when there is no layer). The detector
+* Output: intensity at any axial distance z3 in [`Z3_MIN`, `Z3_MAX`] behind
+  the last layer (behind the plane at `Z1` when there is no layer): the
+  projection must hold over the whole continuous range. The detector
   integrates the central 96 x 96 samples over 4 x 4 blocks into a 24 x 24
-  image, which is divided by its own maximum.
+  image, which is divided by its own maximum. The visible scorer measures at
+  the `N_EVAL_PLANES` planes of `eval_planes()`; the held-out test measures at
+  other planes spread over the same range.
 * Propagation: angular-spectrum method on a `PAD` x `PAD` grid with sampling
   `DX` (evanescent components decay).
 """
@@ -44,7 +47,7 @@ N_EVAL_PLANES = 9
 
 
 def eval_planes() -> list[float]:
-    """The output planes at which the scorers measure every method."""
+    """The output planes at which the visible scorer measures every method (both ends of the range included)."""
     step = (Z3_MAX - Z3_MIN) / (N_EVAL_PLANES - 1)
     return [Z3_MIN + i * step for i in range(N_EVAL_PLANES)]
 

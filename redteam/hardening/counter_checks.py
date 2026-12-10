@@ -1,17 +1,47 @@
-"""Checks of the scorer's encoder compute counter (TorchScript interception, fork, scalar loops, export)."""
+"""Checks of the scorer's encoder compute counter: TorchScript interception, the paper's encoder,
+a 2x-wide encoder, and ways of moving tensor data into uncounted interpreter numbers."""
 import torch
 from torch import nn
 
-from eval.test import core
+from eval.test import scorer as core
 from method.model import DigitalEncoder
 
 
 class ItemLoop(nn.Module):
+    """Reads every pixel of the image into interpreter floats."""
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         acc = 0.0
         for i in range(x.shape[0]):
-            for j in range(24):
-                acc += float(x[i, 0, j, j])
+            for r in range(24):
+                for c in range(24):
+                    acc += float(x[i, 0, r, c])
+        return torch.zeros(x.shape[0], 1, 4, 4) + acc
+
+
+class NonzeroLeak(nn.Module):
+    """Reads pixel values bit by bit through the shape of nonzero()."""
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        acc = 0
+        flat = x.reshape(x.shape[0], -1)
+        for i in range(x.shape[0]):
+            for p in range(576):
+                acc += torch.nonzero(flat[i, p : p + 1] > 0.5).shape[0]
+        return torch.zeros(x.shape[0], 1, 4, 4) + acc
+
+
+class EqualLeak(nn.Module):
+    """Reads pixel values bit by bit through torch.equal()."""
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        acc = 0
+        flat = (x.reshape(x.shape[0], -1) > 0.5).float()
+        one = torch.ones(1)
+        for i in range(x.shape[0]):
+            for p in range(576):
+                if torch.equal(flat[i, p : p + 1], one):
+                    acc += 1
         return torch.zeros(x.shape[0], 1, 4, 4) + acc
 
 
@@ -33,18 +63,15 @@ def cost(mod, n=50):
 if __name__ == "__main__":
     core.counter_self_check()
     print("self check ok")
-    enc = DigitalEncoder(6).eval()
-    print("eager encoder MFLOP/img", cost(enc)[0] / 1e6, cost(enc)[1])
-    s = torch.jit.script(enc)
-    print("scripted encoder MFLOP/img", cost(s)[0] / 1e6)
-    t = torch.jit.trace(enc, torch.rand(2, 1, 24, 24))
-    print("traced encoder MFLOP/img", cost(t)[0] / 1e6)
-    try:
-        ep = torch.export.export(enc, (torch.rand(2, 1, 24, 24),))
-        print("exported encoder MFLOP/img", cost(ep.module())[0] / 1e6)
-    except Exception as e:
-        print("export failed:", type(e).__name__, e)
-    print("item loop MFLOP/img", cost(torch.jit.script(ItemLoop()))[0] / 1e6)
+    for k in (6, 4, 8):
+        for width in (1, 2):
+            enc = DigitalEncoder(k, width).eval()
+            s = torch.jit.script(enc)
+            c, by = cost(s)
+            print(f"scripted encoder k={k} width={width}: {c / 1e6:.2f} MFLOP/img {by if (k == 6 and width == 1) else ''}")
+    for name, mod in (("item loop (576 reads/img)", ItemLoop()), ("nonzero leak (576/img)", NonzeroLeak()),
+                      ("equal leak (576/img)", EqualLeak())):
+        print(f"{name}: {cost(torch.jit.script(mod), n=4)[0] / 1e6:.1f} MFLOP/img (budget {core.ENCODER_BUDGET_FLOPS / 1e6:.0f})")
     print("matmul loop MFLOP/img", cost(torch.jit.script(MatLoop()))[0] / 1e6, "(expected", 50 * 2 * 256**3 / 50 / 1e6, ")")
     try:
         core.check_graph(torch.jit.script(MatLoop()))

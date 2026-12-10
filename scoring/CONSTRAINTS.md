@@ -1,34 +1,37 @@
 # Scientist Constraints
 
-Future methods must preserve the benchmark interface and output format used by
-`scripts/evaluate.sh`. The primary target size is 24 x 24 pixels, and the core
-compressed representation uses k = 6, i.e. 4 x 4 encoded input pixels.
+Submissions are projectors in the format of `briefing/evaluation.md`
+(`outputs/<method>/k{6,4,8}/encoder.ts` + `decoder.pt`). The scorer enforces
+the hardware and the budget; these are the rules it cannot check.
 
 ## Data
 
-Use the EMNIST Letters split loaded by `data/emnist_idx.py`, resized to 24 x 24
-pixels with the same preprocessing. The test subset used for scoring must not be
-used for training or validation. The grating patterns in `data/emnist_idx.py`
-are evaluation-only external-generalization probes.
+- Train and validate on the EMNIST Letters **training** split only (loaded by
+  `data/emnist_idx.py`). The EMNIST Letters test split is the scorers' source
+  of letters: do not train, tune, or build lookup tables on it.
+- The grating probes are evaluation-only; do not train on gratings or on
+  periodic patterns designed to match them. Generic data augmentation of the
+  training letters (warps, noise) is allowed.
+- No extra labelled datasets or pretrained image generators.
 
-## Compression And Depth
+## Hardware and compute (enforced by the scorer)
 
-The evaluated artifacts must contain multi-depth predictions with shape
-`N x D x 1 x 24 x 24`, where `D >= 2`. Increasing the encoded pixel count,
-evaluating at only one depth, or writing the target image directly as the output
-invalidates comparison with the reported scores.
+- Code size exactly (24/k) x (24/k) phases per image.
+- At most 3 passive phase-only layers of 200 x 200 features on the fixed
+  geometry of `data/optics.py`; only their phase values are yours.
+- At most 50 MFLOP of encoder computation per image, counted on every tensor
+  operation; reading tensor values into plain numbers is charged 1 MFLOP each.
 
-## Resource Scaling
+## Spirit of the budget
 
-Larger training splits, longer training, higher internal spatial resolution, and
-stronger implementations of the same compressed multi-depth projection problem
-are allowed. Extra labeled datasets, pretrained image generators, or external
-test-set supervision are not allowed for the reported benchmark scores.
+The encoder must compute each code from the image it is given within the
+budget. Do not work around the count: no interpreter-level arithmetic
+loops on values pulled out of tensors, no hidden channels between calls, and
+no encoders that recognise test images (lookup tables of the EMNIST test split).
 
 ## Compliance Checklist
 
-- [ ] Uses the provided EMNIST Letters loader and preprocessing.
-- [ ] Does not train on the scored test subset or grating probes.
-- [ ] Keeps the k = 6 encoded input size for the core experiment.
-- [ ] Produces at least two output depth planes.
-- [ ] Scores only saved method artifacts through `scripts/evaluate.sh`.
+- [ ] Trained only on the EMNIST Letters training split.
+- [ ] One folder per experiment (k6, k4, k8) with `encoder.ts` and `decoder.pt`.
+- [ ] Encoder within 50 MFLOP per image without moving work outside the count.
+- [ ] Scored with `scripts/evaluate.sh` (visible slice) before submitting.
