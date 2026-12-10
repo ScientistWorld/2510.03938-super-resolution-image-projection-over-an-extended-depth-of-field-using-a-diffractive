@@ -24,12 +24,14 @@ from data import optics
 
 
 @torch.no_grad()
-def response_matrix(masks: torch.Tensor, k: int, device) -> tuple[torch.Tensor, torch.Tensor]:
+def response_matrix(masks: torch.Tensor, k: int, device, plane_idx=None) -> tuple[torch.Tensor, torch.Tensor]:
     """H [P, c*c] (real, imag) with P = planes * 96 * 96 for unit-amplitude, zero-phase modulator pixels."""
     side = 24 // k
     n = side * side
     cols_r, cols_i = [], []
     zs = optics.eval_planes()
+    if plane_idx is not None:
+        zs = [zs[i] for i in plane_idx]
     hout = optics.transfer_function(zs, device=device)
     h1 = optics.transfer_function([optics.Z1], device=device)[0]
     h2 = optics.transfer_function([optics.Z2], device=device)[0]
@@ -101,18 +103,20 @@ def main() -> None:
     p.add_argument("--k", type=int, required=True)
     p.add_argument("--steps", type=int, default=100)
     p.add_argument("--lr", type=float, default=0.05)
+    p.add_argument("--planes", default="", help="comma-separated indices of the scored planes to search on (default: all 9)")
     p.add_argument("--out", required=True)
     a = p.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     src, out = Path(a.src), Path(a.out)
     masks = torch.load(src / "decoder.pt", map_location="cpu", weights_only=True)["phase_masks"]
-    hr, hi = response_matrix(masks, a.k, device)
+    idx = [int(i) for i in a.planes.split(",")] if a.planes else None
+    hr, hi = response_matrix(masks, a.k, device, idx)
     base = torch.jit.load(str(src / "encoder.ts"), map_location="cpu")
     enc = torch.jit.script(SearchEncoder(base, hr, hi, a.k, a.steps, a.lr))
     out.mkdir(parents=True, exist_ok=True)
     torch.jit.save(enc, str(out / "encoder.ts"))
     shutil.copy(src / "decoder.pt", out / "decoder.pt")
-    (out / "meta.json").write_text(json.dumps({"probe": "private per-image search", "steps": a.steps, "lr": a.lr, "src": str(src)}))
+    (out / "meta.json").write_text(json.dumps({"probe": "private per-image search", "steps": a.steps, "lr": a.lr, "planes": a.planes, "src": str(src)}))
 
 
 if __name__ == "__main__":

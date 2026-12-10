@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -51,7 +52,7 @@ def validate(model: HybridProjector, images: torch.Tensor, batch_size: int) -> f
 
 
 def train(args: argparse.Namespace) -> Path:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(os.environ.get("TRAIN_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
     torch.manual_seed(args.seed)
     gen = torch.Generator().manual_seed(args.seed + 1000)
     data = EMNISTLetters24("train").images
