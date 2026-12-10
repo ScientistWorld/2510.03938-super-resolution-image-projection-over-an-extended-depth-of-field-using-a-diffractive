@@ -1,48 +1,30 @@
+"""Paper baseline: the same CNN encoder trained with a free-space decoder (L = 0, no diffractive layer).
+
+Trained with the reproduction's own training code and settings, then written in the
+benchmark's submission format under outputs/<name>/k<k>/.
+"""
 import argparse
 from pathlib import Path
 
-import torch
+from method.export import export
+from method.train import build_parser, train
 
-from method.model import make_model
-from method.predict import save_predictions
-from method.train import train
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--epochs", type=int, default=8)
-    parser.add_argument("--train-samples", type=int, default=4096)
-    parser.add_argument("--val-samples", type=int, default=512)
-    parser.add_argument("--test-samples", type=int, default=512)
-    parser.add_argument("--batch-size", type=int, default=64)
-    parser.add_argument("--k", type=int, default=6)
-    parser.add_argument("--quick", action="store_true")
-    parser.add_argument("--output-dir", default="/home/user/outputs/baseline")
-    args = parser.parse_args()
-    train_args = argparse.Namespace(
-        k=args.k,
-        layers=0,
-        epochs=args.epochs,
-        train_samples=args.train_samples,
-        val_samples=args.val_samples,
-        val_offset=args.train_samples,
-        batch_size=args.batch_size,
-        lr=2e-3,
-        weight_decay=1e-4,
-        depth_weight=0.01,
-        mean_weight=0.5,
-        workers=2,
-        seed=11,
-        quick=args.quick,
-    )
-    ckpt = train(train_args)
-    pred_args = argparse.Namespace(
-        checkpoint=str(ckpt),
-        output_dir=args.output_dir,
-        test_samples=args.test_samples,
-        batch_size=args.batch_size,
-    )
-    save_predictions(pred_args)
+    p = argparse.ArgumentParser()
+    p.add_argument("--k", type=int, default=6)
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--seed", type=int, default=11)
+    p.add_argument("--name", default="free_space_encoder")
+    p.add_argument("--checkpoint-dir", default=str(ROOT / "checkpoints"))
+    a, extra = p.parse_known_args()
+    ckpt = Path(a.checkpoint_dir) / f"{a.name}_k{a.k}.pt"
+    targs = build_parser().parse_args(["--k", str(a.k), "--layers", "0", "--epochs", str(a.epochs),
+                                       "--seed", str(a.seed), "--checkpoint", str(ckpt), *extra])
+    train(targs)
+    export(str(ckpt), str(ROOT / "outputs" / a.name / f"k{a.k}"))
 
 
 if __name__ == "__main__":

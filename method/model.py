@@ -1,111 +1,89 @@
+"""Hybrid digital-encoder / diffractive-decoder projector (paper 2510.03938).
+
+The digital encoder is the paper's CNN (convolution + instance normalisation +
+PReLU blocks with max pooling down to a 3 x 3 x 128 feature map, then a fully
+connected layer with a sigmoid) that maps a 24 x 24 image to a
+(24/k) x (24/k) phase pattern. The decoder is a stack of passive phase-only
+diffractive layers; light is propagated with the angular-spectrum method of
+`data/optics.py`, the benchmark's hardware specification.
+"""
 from __future__ import annotations
 
 import math
 
 import torch
 from torch import nn
-from torch.nn import functional as F
 
-
-def fft_propagate(field: torch.Tensor, distance_lam: float, dx_lam: float) -> torch.Tensor:
-    """Angular-spectrum propagation with distances measured in wavelengths."""
-    if abs(distance_lam) < 1e-9:
-        return field
-    n = field.shape[-1]
-    freq = torch.fft.fftfreq(n, d=dx_lam, device=field.device)
-    fy, fx = torch.meshgrid(freq, freq, indexing="ij")
-    root = (1.0 - fx.square() - fy.square()).to(torch.complex64).sqrt()
-    transfer = torch.exp(1j * 2.0 * math.pi * distance_lam * root)
-    return torch.fft.ifft2(torch.fft.fft2(field) * transfer)
+from data import optics
 
 
 class DigitalEncoder(nn.Module):
-    def __init__(self, k: int):
+    def __init__(self, k: int, width: int = 1):
         super().__init__()
         if 24 % k:
             raise ValueError("k must divide 24")
         self.k = k
+        self.side = 24 // k
+        c1, c2, c3 = 32 * width, 64 * width, 128 * width
         self.net = nn.Sequential(
-            nn.Conv2d(1, 32, 3, padding=1),
-            nn.InstanceNorm2d(32),
+            nn.Conv2d(1, c1, 3, padding=1),
+            nn.InstanceNorm2d(c1),
             nn.PReLU(),
             nn.MaxPool2d(2),
-            nn.Conv2d(32, 64, 3, padding=1),
-            nn.InstanceNorm2d(64),
+            nn.Conv2d(c1, c2, 3, padding=1),
+            nn.InstanceNorm2d(c2),
             nn.PReLU(),
             nn.MaxPool2d(2),
-            nn.Conv2d(64, 128, 3, padding=1),
-            nn.InstanceNorm2d(128),
+            nn.Conv2d(c2, c3, 3, padding=1),
+            nn.InstanceNorm2d(c3),
             nn.PReLU(),
             nn.MaxPool2d(2),
         )
-        self.fc = nn.Linear(3 * 3 * 128, (24 // k) * (24 // k))
+        self.fc = nn.Linear(3 * 3 * c3, self.side * self.side)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         phase01 = torch.sigmoid(self.fc(self.net(x).flatten(1)))
-        return phase01.reshape(x.shape[0], 1, 24 // self.k, 24 // self.k) * (2.0 * math.pi)
+        return phase01.reshape(x.shape[0], 1, self.side, self.side) * (2.0 * math.pi)
 
 
-class DiffractiveProjector(nn.Module):
-    def __init__(
-        self,
-        k: int = 6,
-        layers: int = 1,
-        grid: int = 96,
-        padded_grid: int = 128,
-        dx_lam: float = 0.667,
-        z1_lam: float = 13.0,
-        z2_lam: float = 66.0,
-        z3_lam: tuple[float, ...] = (200.0, 233.0, 267.0),
-    ):
+class HybridProjector(nn.Module):
+    def __init__(self, k: int = 6, layers: int = 3, width: int = 1, pad: int = optics.PAD):
         super().__init__()
+        if not 0 <= layers <= optics.MAX_LAYERS:
+            raise ValueError(f"layers must be in [0, {optics.MAX_LAYERS}]")
         self.k = k
         self.layers = layers
-        self.grid = grid
-        self.padded_grid = padded_grid
-        self.dx_lam = dx_lam
-        self.z1_lam = z1_lam
-        self.z2_lam = z2_lam
-        self.z3_lam = tuple(float(z) for z in z3_lam)
-        self.encoder = DigitalEncoder(k)
+        self.pad = pad
+        self.encoder = DigitalEncoder(k, width)
         if layers:
-            self.layer_logits = nn.Parameter(torch.zeros(layers, padded_grid, padded_grid))
+            # Paper: phase coefficients initialised to zero; phase = pi * tanh(logit) spans (-pi, pi).
+            self.layer_logits = nn.Parameter(torch.zeros(layers, optics.LAYER, optics.LAYER))
         else:
             self.register_parameter("layer_logits", None)
+        self.register_buffer("h1", optics.transfer_function([optics.Z1], pad)[0], persistent=False)
+        self.register_buffer("h2", optics.transfer_function([optics.Z2], pad)[0], persistent=False)
 
-    def encoded_phase(self, x: torch.Tensor) -> torch.Tensor:
-        return self.encoder(x)
+    def phase_masks(self) -> torch.Tensor:
+        if self.layer_logits is None:
+            return torch.zeros(0, optics.LAYER, optics.LAYER, device=self.h1.device)
+        return math.pi * torch.tanh(self.layer_logits)
 
-    def _input_field(self, phase: torch.Tensor) -> torch.Tensor:
-        phase_up = F.interpolate(phase, size=(self.grid, self.grid), mode="nearest").squeeze(1)
-        up = torch.exp(1j * phase_up.to(torch.complex64))
-        pad = (self.padded_grid - self.grid) // 2
-        return F.pad(up, (pad, self.padded_grid - self.grid - pad, pad, self.padded_grid - self.grid - pad))
-
-    def _crop_intensity(self, field: torch.Tensor) -> torch.Tensor:
-        intensity = field.abs().square()
-        pad = (self.padded_grid - self.grid) // 2
-        crop = intensity[:, pad : pad + self.grid, pad : pad + self.grid]
-        image = F.avg_pool2d(crop[:, None], kernel_size=self.grid // 24).squeeze(1)
-        image = image / (image.amax(dim=(-2, -1), keepdim=True) + 1e-6)
-        return image[:, None]
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        field = self._input_field(self.encoded_phase(x))
-        field = fft_propagate(field, self.z1_lam, self.dx_lam)
-        for idx in range(self.layers):
-            phase = math.pi * torch.tanh(self.layer_logits[idx])
-            field = field * torch.exp(1j * phase.to(torch.complex64))
-            if idx != self.layers - 1:
-                field = fft_propagate(field, self.z2_lam, self.dx_lam)
-        outputs = []
-        for z in self.z3_lam:
-            outputs.append(self._crop_intensity(fft_propagate(field, z, self.dx_lam)))
-        return torch.stack(outputs, dim=1)
+    def forward(self, x: torch.Tensor, zs) -> torch.Tensor:
+        """x: [N, 1, 24, 24] targets; zs: output distances -> images [N, D, 24, 24]."""
+        field = optics.input_field(self.encoder(x), self.k, self.pad)
+        field = optics.propagate(field, self.h1)
+        if self.layers:
+            trans = optics.layer_transmission(self.phase_masks(), self.pad)
+            for idx in range(self.layers):
+                field = field * trans[idx]
+                if idx != self.layers - 1:
+                    field = optics.propagate(field, self.h2)
+        h_out = optics.transfer_function(zs, self.pad, device=self.h1.device)
+        return optics.detector_images(torch.fft.fft2(field), h_out, self.pad)
 
 
-def make_model(k: int, layers: int, quick: bool = False, z3_count: int | None = None) -> DiffractiveProjector:
-    grid = 48 if quick else 96
-    padded = 64 if quick else 128
-    z3 = (200.0, 233.0, 267.0) if z3_count is None else (200.0, 267.0)[:z3_count]
-    return DiffractiveProjector(k=k, layers=layers, grid=grid, padded_grid=padded, z3_lam=z3)
+def sample_planes(count: int, generator: torch.Generator) -> list[float]:
+    """Stratified random output distances covering [Z3_MIN, Z3_MAX] (one per stratum)."""
+    width = (optics.Z3_MAX - optics.Z3_MIN) / count
+    u = torch.rand(count, generator=generator, dtype=torch.float64)
+    return [optics.Z3_MIN + (i + float(u[i])) * width for i in range(count)]

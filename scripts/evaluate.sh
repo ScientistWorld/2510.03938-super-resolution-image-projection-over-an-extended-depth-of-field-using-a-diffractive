@@ -1,30 +1,12 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point: scores every method folder under outputs/ on the
+# visible slice (eval/train/) and writes scoring/scores_train.json and scoring/scores.json.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   bash scripts/evaluate.sh
-#   bash scripts/evaluate.sh --outputs-root outputs
-#   bash scripts/evaluate.sh --proposed-dir outputs/my_run --method-name my_run
-#
-# Called from run.sh after training, or independently.
-
+# Submission format (one folder per method, one sub-folder per experiment):
+#   outputs/<method>/k6/encoder.ts   TorchScript: [N,1,24,24] in [0,1] -> [N,1,4,4] phases (radians)
+#   outputs/<method>/k6/decoder.pt   {"phase_masks": FloatTensor [L<=3, 200, 200]} (radians)
+#   outputs/<method>/k4/...          same for k = 4 (6 x 6 phases)
 set -euo pipefail
-
 cd /home/user
-
-mkdir -p scoring
-
-python -m eval.metrics "$@"
+bash scripts/evaluate_train.sh "$@"
+cp scoring/scores_train.json scoring/scores.json

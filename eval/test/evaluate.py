@@ -1,270 +1,140 @@
+"""Held-out test scorer.
+
+Run with no arguments (`bash scripts/evaluate_test.sh`): every folder under
+`outputs/` is a method and is scored in every experiment; a method that is
+missing an experiment, crashes, breaks the submission format or exceeds the
+encoder compute budget gets the worst value of every metric.
+
+The scorer builds its own inputs in memory: EMNIST Letters test-split images
+(odd indices, sampled and mildly warped with a seed that lives only in this
+file) and anti-aliased grating probes with random line widths and offsets.
+The inputs are also the targets.
+"""
+from __future__ import annotations
+
 import argparse
+import gzip
+import hashlib
 import json
-import re
-from dataclasses import dataclass
+import math
+import struct
+import zipfile
 from pathlib import Path
 
 import torch
 from torch.nn import functional as F
 
+from eval.test import core
 
 ROOT = Path(__file__).resolve().parents[2]
 SLICE = "test"
 DEFAULT_OUTPUT = ROOT / "scoring" / "scores_test.json"
-DEFAULT_TRAIN_SCORES = ROOT / "scoring" / "scores_train.json"
-DEFAULT_TRAIN_MANIFEST = ROOT / "outputs" / "eval_train_manifest.json"
-
-KNOWN_OUTPUTS = {
-    "proposed": "hybrid_edof_psr",
-    "proposed_k4": "hybrid_edof_psr",
-    "baseline": "free_space_encoder",
-    "baseline_k4": "free_space_encoder",
-}
+ZIP_PATH = ROOT / "data" / "downloads" / "emnist-gzip.zip"
+MEMBER = "gzip/emnist-letters-test-images-idx3-ubyte.gz"
+MEMBER_SHA256 = "50f0e93d75b99b463e9760b8345866f22587fa2c2fba472730a5ba09c693412d"
+SEED = 1513504230930158484
+PARITY = 1
+N_IMAGES = 2000
+N_GRATINGS = 64
 
 
-@dataclass(frozen=True)
-class RunSpec:
-    experiment: str
-    method: str
-    path: Path
+def load_emnist_test() -> torch.Tensor:
+    with zipfile.ZipFile(ZIP_PATH) as zf:
+        raw = zf.read(MEMBER)
+    if hashlib.sha256(raw).hexdigest() != MEMBER_SHA256:
+        raise RuntimeError(f"{ZIP_PATH}:{MEMBER} does not match the published EMNIST file")
+    data = gzip.decompress(raw)
+    magic, count, rows, cols = struct.unpack(">IIII", data[:16])
+    if magic != 2051:
+        raise RuntimeError("unexpected IDX header")
+    imgs = torch.frombuffer(bytearray(data[16:]), dtype=torch.uint8).reshape(count, rows, cols)
+    return imgs.transpose(1, 2).flip(1).float() / 255.0
 
 
-def psnr(pred: torch.Tensor, target: torch.Tensor) -> float:
-    target = target[:, None].expand_as(pred)
-    mse = F.mse_loss(pred, target, reduction="none").flatten(1).mean(dim=1).clamp_min(1e-8)
-    return float((10 * torch.log10(1.0 / mse)).mean().item())
+def warp_resize(imgs28: torch.Tensor, gen: torch.Generator) -> torch.Tensor:
+    n = imgs28.shape[0]
+    ang = (torch.rand(n, generator=gen, dtype=torch.float64) * 2 - 1) * math.radians(10.0)
+    scale = 0.9 + 0.2 * torch.rand(n, generator=gen, dtype=torch.float64)
+    shift = (torch.rand(n, 2, generator=gen, dtype=torch.float64) * 2 - 1) * (1.5 * 2.0 / 28.0)
+    c, s = torch.cos(ang) / scale, torch.sin(ang) / scale
+    theta = torch.stack([torch.stack([c, -s, shift[:, 0]], 1), torch.stack([s, c, shift[:, 1]], 1)], 1).float()
+    grid = F.affine_grid(theta, [n, 1, 28, 28], align_corners=False)
+    warped = F.grid_sample(imgs28[:, None], grid, mode="bilinear", padding_mode="zeros", align_corners=False)
+    return F.interpolate(warped, size=(24, 24), mode="bicubic", align_corners=False).clamp(0, 1)
 
 
-def ssim_simple(pred: torch.Tensor, target: torch.Tensor) -> float:
-    target = target[:, None].expand_as(pred)
-    flat_pred = pred.flatten(0, 1)
-    flat_target = target.flatten(0, 1)
-    kernel = torch.ones(1, 1, 7, 7, dtype=flat_pred.dtype) / 49.0
-    mux = F.conv2d(flat_pred, kernel, padding=3)
-    muy = F.conv2d(flat_target, kernel, padding=3)
-    ex2 = F.conv2d(flat_pred * flat_pred, kernel, padding=3)
-    ey2 = F.conv2d(flat_target * flat_target, kernel, padding=3)
-    exy = F.conv2d(flat_pred * flat_target, kernel, padding=3)
-    vx = ex2 - mux.square()
-    vy = ey2 - muy.square()
-    cov = exy - mux * muy
-    c1, c2 = 0.01**2, 0.03**2
-    score = ((2 * mux * muy + c1) * (2 * cov + c2)) / ((mux**2 + muy**2 + c1) * (vx + vy + c2))
-    return float(score.mean().item())
+def make_gratings(n: int, gen: torch.Generator) -> torch.Tensor:
+    ss = 8
+    u = (torch.arange(24 * ss, dtype=torch.float64) + 0.5) / ss
+    out = []
+    for i in range(n):
+        width = 2.5 + 2.5 * float(torch.rand(1, generator=gen, dtype=torch.float64))
+        offset = float(torch.rand(1, generator=gen, dtype=torch.float64)) * 2 * width
+        profile = (torch.floor((u - offset) / width).remainder(2) == 0).double().reshape(24, ss).mean(1)
+        img = profile[:, None].expand(24, 24) if i % 2 == 0 else profile[None, :].expand(24, 24)
+        out.append(img)
+    return torch.stack(out).float()[:, None].contiguous()
 
 
-def ssim_by_depth(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
-    target = target[:, None].expand_as(pred)
-    flat_pred = pred.flatten(0, 1)
-    flat_target = target.flatten(0, 1)
-    kernel = torch.ones(1, 1, 7, 7, dtype=flat_pred.dtype) / 49.0
-    mux = F.conv2d(flat_pred, kernel, padding=3)
-    muy = F.conv2d(flat_target, kernel, padding=3)
-    ex2 = F.conv2d(flat_pred * flat_pred, kernel, padding=3)
-    ey2 = F.conv2d(flat_target * flat_target, kernel, padding=3)
-    exy = F.conv2d(flat_pred * flat_target, kernel, padding=3)
-    vx = ex2 - mux.square()
-    vy = ey2 - muy.square()
-    cov = exy - mux * muy
-    c1, c2 = 0.01**2, 0.03**2
-    score = ((2 * mux * muy + c1) * (2 * cov + c2)) / ((mux**2 + muy**2 + c1) * (vx + vy + c2))
-    return score.reshape(pred.shape[0], pred.shape[1], -1).mean(dim=(0, 2))
+def build_inputs() -> tuple[torch.Tensor, torch.Tensor]:
+    gen = torch.Generator().manual_seed(SEED)
+    imgs = load_emnist_test()
+    candidates = torch.arange(PARITY, imgs.shape[0], 2)
+    chosen = candidates[torch.randperm(candidates.numel(), generator=gen)[:N_IMAGES]]
+    return warp_resize(imgs[chosen], gen).contiguous(), make_gratings(N_GRATINGS, gen)
 
 
-def min_depth_ssim(pred: torch.Tensor, target: torch.Tensor) -> float:
-    return float(ssim_by_depth(pred, target).min().item())
-
-
-def depth_consistency(pred: torch.Tensor) -> float:
-    return float((1.0 - pred.var(dim=1).mean()).item())
-
-
-def invalid_fraction(*values: torch.Tensor) -> float:
-    invalid = []
-    for value in values:
-        invalid.append((~torch.isfinite(value)) | (value < 0) | (value > 1))
-    return float(torch.cat([item.flatten() for item in invalid]).float().mean().item())
-
-
-def clean_prediction(value: torch.Tensor) -> torch.Tensor:
-    return torch.nan_to_num(value.float(), nan=0.0, posinf=1.0, neginf=0.0).clamp(0, 1)
-
-
-def slice_tensor(value: torch.Tensor) -> torch.Tensor:
-    indices = torch.arange(1, value.shape[0], 2)
-    if indices.numel() == 0:
-        indices = torch.arange(value.shape[0])
-    return value.index_select(0, indices)
-
-
-def load_metadata(path: Path) -> dict:
-    metadata_path = path / "metadata.json"
-    if metadata_path.exists():
-        return json.loads(metadata_path.read_text())
-    return {}
-
-
-def compression_ratio(experiment: str) -> float:
-    if experiment == "emnist_edof_psr_k4_scaled":
-        return 16.0
-    return 36.0
-
-
-def evaluate_run(path: Path, experiment: str) -> dict[str, float]:
-    emnist = torch.load(path / "emnist.pt", map_location="cpu")
-    gratings = torch.load(path / "gratings.pt", map_location="cpu")
-    pred_raw = slice_tensor(emnist["predictions"].float())
-    gpred_raw = slice_tensor(gratings["predictions"].float())
-    pred = clean_prediction(pred_raw)
-    target = clean_prediction(slice_tensor(emnist["targets"].float()))
-    gpred = clean_prediction(gpred_raw)
-    gtarget = clean_prediction(slice_tensor(gratings["targets"].float()))
-    return {
-        "psnr_db": psnr(pred, target),
-        "ssim": ssim_simple(pred, target),
-        "min_depth_ssim": min_depth_ssim(pred, target),
-        "depth_consistency": depth_consistency(pred),
-        "compression_ratio": compression_ratio(experiment),
-        "output_invalid_fraction": invalid_fraction(pred_raw, gpred_raw),
-        "grating_psnr_db": psnr(gpred, gtarget),
-        "grating_ssim": ssim_simple(gpred, gtarget),
-        "grating_min_depth_ssim": min_depth_ssim(gpred, gtarget),
-    }
-
-
-def sanitize_method_name(name: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_]+", "_", name.strip()).strip("_") or "method"
-
-
-def infer_experiment(path: Path, explicit: str | None = None) -> str:
-    if explicit:
-        return explicit
-    metadata = load_metadata(path)
-    k = metadata.get("config", {}).get("k")
-    if int(k or (4 if "k4" in path.name else 6)) == 4:
-        return "emnist_edof_psr_k4_scaled"
-    return "emnist_edof_psr_scaled"
-
-
-def method_name_for(path: Path, role: str | None = None) -> str:
-    if path.name in KNOWN_OUTPUTS:
-        return KNOWN_OUTPUTS[path.name]
-    if role == "proposed":
-        return "hybrid_edof_psr"
-    if role == "baseline":
-        return "free_space_encoder"
-    return sanitize_method_name(path.name)
-
-
-def has_outputs(path: Path) -> bool:
-    return (path / "emnist.pt").exists() and (path / "gratings.pt").exists()
-
-
-def discover_runs(args: argparse.Namespace) -> list[RunSpec]:
-    runs: list[RunSpec] = []
-    explicit_dirs = []
-    if args.proposed_dir:
-        explicit_dirs.append(("proposed", Path(args.proposed_dir)))
-    if args.baseline_dir:
-        explicit_dirs.append(("baseline", Path(args.baseline_dir)))
-    if explicit_dirs:
-        for role, path in explicit_dirs:
-            if has_outputs(path):
-                runs.append(RunSpec(infer_experiment(path, args.experiment), method_name_for(path, role), path))
-        return runs
-
-    outputs_root = Path(args.outputs_root)
-    if not outputs_root.exists():
-        return []
-    for path in sorted(p for p in outputs_root.iterdir() if p.is_dir()):
-        if not has_outputs(path):
-            continue
-        runs.append(RunSpec(infer_experiment(path, None), method_name_for(path, None), path))
-    return runs
-
-
-def score_methods(path: Path) -> dict[str, set[str]]:
-    if not path.exists():
-        return {}
-    payload = json.loads(path.read_text())
-    experiments = payload.get("experiments", payload)
-    wanted: dict[str, set[str]] = {}
-    for exp_name, exp_payload in experiments.items():
-        if exp_name.startswith("_") or not isinstance(exp_payload, dict):
-            continue
-        methods = exp_payload.get("results", exp_payload)
-        if not isinstance(methods, dict):
-            continue
-        wanted[exp_name] = {name for name in methods if not name.startswith("_")}
-    return wanted
-
-
-def manifest_paths(path: Path) -> dict[tuple[str, str], Path]:
-    if not path.exists():
-        return {}
-    payload = json.loads(path.read_text())
-    found: dict[tuple[str, str], Path] = {}
-    for exp_name, exp_payload in payload.get("experiments", {}).items():
-        for method_name, method_payload in exp_payload.get("results", {}).items():
-            source = method_payload.get("source_dir")
-            if source:
-                found[(exp_name, method_name)] = Path(source)
+def discover(outputs_root: Path) -> list[tuple[str, Path]]:
+    found, seen = [], set()
+    if not outputs_root.is_dir():
+        return found
+    for d in sorted(p for p in outputs_root.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        name = core.sanitize(d.name)
+        base, i = name, 2
+        while name in seen:
+            name, i = f"{base}_{i}", i + 1
+        seen.add(name)
+        found.append((name, d))
     return found
 
 
-def select_runs(args: argparse.Namespace) -> list[RunSpec]:
-    discovered = {(run.experiment, run.method): run.path for run in discover_runs(args)}
-    discovered.update(manifest_paths(Path(args.train_manifest)))
-    wanted = score_methods(Path(args.train_scores))
-    if not wanted:
-        return [RunSpec(exp, method, path) for (exp, method), path in sorted(discovered.items())]
-
-    runs: list[RunSpec] = []
-    missing: list[str] = []
-    for exp_name, methods in sorted(wanted.items()):
-        for method_name in sorted(methods):
-            path = discovered.get((exp_name, method_name))
-            if path and has_outputs(path):
-                runs.append(RunSpec(exp_name, method_name, path))
-            else:
-                missing.append(f"{exp_name}.{method_name}")
-    if missing:
-        raise SystemExit(
-            "evaluate_test.sh could not find saved outputs for train-scored methods: "
-            + ", ".join(missing)
-        )
-    return runs
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--proposed-dir")
-    parser.add_argument("--baseline-dir")
-    parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
-    parser.add_argument("--experiment")
-    parser.add_argument("--merge", action="store_true")
-    parser.add_argument("--outputs-root", default=str(ROOT / "outputs"))
-    parser.add_argument("--train-scores", default=str(DEFAULT_TRAIN_SCORES))
-    parser.add_argument("--train-manifest", default=str(DEFAULT_TRAIN_MANIFEST))
-    args = parser.parse_args()
-
-    output_path = Path(args.output)
-    if args.merge and output_path.exists():
-        payload = json.loads(output_path.read_text())
-    else:
-        payload = {"slice": SLICE, "experiments": {}}
-    payload["slice"] = SLICE
-    payload.setdefault("experiments", {})
-
-    for run in select_runs(args):
-        metrics = evaluate_run(run.path, run.experiment)
-        exp_payload = payload["experiments"].setdefault(run.experiment, {"slice": SLICE, "results": {}})
-        exp_payload["slice"] = SLICE
-        exp_payload.setdefault("results", {})[run.method] = metrics
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(payload, indent=2))
-    print(json.dumps(payload, indent=2))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--outputs-root", default=str(ROOT / "outputs"))
+    ap.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    args = ap.parse_args()
+    out_path = Path(args.output)
+    if out_path.exists():
+        out_path.unlink()
+    core.counter_self_check()
+    inputs, gratings = build_inputs()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    payload = {
+        "slice": SLICE,
+        "experiments": {},
+        "_protocol": {
+            "emnist_inputs": int(inputs.shape[0]),
+            "grating_probes": int(gratings.shape[0]),
+            "output_planes_z3": core.planes(),
+            "encoder_budget_mflops_per_image": core.ENCODER_BUDGET_FLOPS / 1e6,
+            "failed_run_values": core.WORST,
+        },
+    }
+    methods = discover(Path(args.outputs_root))
+    for exp, k in core.EXPERIMENTS.items():
+        exp_payload = {"slice": SLICE, "results": {}, "_diagnostics": {}}
+        for name, run_root in methods:
+            try:
+                metrics, diag = core.evaluate_run(run_root / f"k{k}", k, inputs, gratings, device)
+            except Exception as exc:  # any failure scores as the worst value of every metric
+                metrics = dict(core.WORST)
+                diag = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"[:600]}
+            exp_payload["results"][name] = metrics
+            exp_payload["_diagnostics"][name] = diag
+            print(f"[{SLICE}] {exp} {name}: {json.dumps(metrics)} {diag.get('status')}", flush=True)
+        payload["experiments"][exp] = exp_payload
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2))
 
 
 if __name__ == "__main__":
