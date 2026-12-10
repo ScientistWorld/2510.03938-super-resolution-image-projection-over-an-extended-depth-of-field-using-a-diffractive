@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
-milestone: core_claim_plus
-notes: "Resume hardening job 2 after worker loss: all trainings done except the last epoch of weaker_L1 k8; then 3-seed selection, probes on the selected reference, both scorers, final reference scores."
+action: done
+milestone: secondary_claims
+notes: "Hardening done. The hidden test now simulates each submitted projector itself: code-shape and mask checks, a 50 MFLOP/image encoder budget, worst values on any failure, secret warps, 128 paper-shaped grating probes, k=6/4/8. Every REDTEAM shortcut is now inexpressible or scores worst. Paper-scale reference, best of 3 seeds: SSIM 0.428/0.608/0.334 vs free space 0.140/0.332/0.067. Weaker variants rank in the paper's order (L1 -1.75 to L0 -5.60); within-budget refinement +0.44 (about 2 seed SDs); the 60-epoch cosine recipe ties the reference (+0.01). Details in HARDENING.md."

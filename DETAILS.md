@@ -563,14 +563,13 @@ bash scripts/evaluate_test.sh     # held-out slice -> scoring/scores_test.json (
 
 </details>
 
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 23m | **GPU**: 4.4h
+- **Jobs**: 15 total (14 completed, 0 failed)
 
----
-
-# Reproduction Milestones
-
-**Current: secondary_claims**
-
-## Progress Log
+<details>
+<summary>Progress Log</summary>
 
 ### [2026-06-02 07:20] - method_runs
 - Implemented the paper's hybrid CNN phase encoder, phase-only diffractive decoder layers, and wave-propagation reconstruction pipeline.
@@ -601,3 +600,12 @@ bash scripts/evaluate_test.sh     # held-out slice -> scoring/scores_test.json (
 - Hardening iteration: the hidden test now runs each submitted projector itself (encoder program + at most 3 phase masks), simulates the optics at 12 hidden planes, and enforces the code size and a 50 MFLOP-per-image encoder budget. Every failure scores the worst value. See `HARDENING.md`.
 - Reference retrained at the paper's data scale (80,000 / 8,800), 30 epochs, best of 3 seeds by validation PSNR. Hidden-test letter SSIM 0.428 / 0.608 / 0.334 at k = 6 / 4 / 8, against 0.140 / 0.332 / 0.067 for the matched free-space (L = 0) baseline (paper: 0.14 for free space at k = 6).
 - Secondary claims reproduced in the paper's direction: generalization to unseen bar gratings (grating SSIM 0.328 / 0.542 / 0.234 against free space 0.131 / 0.263 / 0.034); scaling across k = 4, 6 and 8; L = 1 below L = 3 at every k; a single-plane decoder fails across the extended depth range (k = 6 worst-plane SSIM 0.12 against 0.39).
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: secondary_claims**
