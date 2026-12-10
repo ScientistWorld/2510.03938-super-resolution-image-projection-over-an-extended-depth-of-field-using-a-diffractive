@@ -79,8 +79,8 @@ def train(args: argparse.Namespace) -> Path:
             model.load_state_dict(state["model"])
             opt.load_state_dict(state["opt"])
             sched.load_state_dict(state["sched"])
-            gen.set_state(state["gen"])
-            torch.set_rng_state(state["rng"])
+            gen.set_state(state["gen"].cpu())
+            torch.set_rng_state(state["rng"].cpu())
             start_epoch, best, history = state["epoch"], state["best"], state["history"]
             print(f"resumed from epoch {start_epoch}")
 

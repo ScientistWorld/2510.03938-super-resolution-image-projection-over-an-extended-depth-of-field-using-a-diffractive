@@ -52,12 +52,26 @@
   free-space 4.54 dB and 0.059. This is insufficient for claiming secondary or
   majority reproduction.
 
+- Hardening iteration (2026-12-10, see `HARDENING.md`). The evaluator now
+  simulates each submitted projector itself. With the reference retrained at
+  the paper's data scale, the hidden test gives the following. The paper reports
+  0.14 for free space at k = 6.
+
+  | k | L = 3 SSIM | L = 3 PSNR | free space SSIM | free space PSNR | L = 3 grating SSIM | free space grating SSIM |
+  |---|---|---|---|---|---|---|
+  | 6 | 0.428 | 13.88 dB | 0.140 | 10.53 dB | 0.328 | 0.131 |
+  | 4 | 0.608 | 16.32 dB | 0.332 | 12.65 dB | 0.542 | 0.263 |
+  | 8 | 0.334 | 12.94 dB | 0.067 | 10.04 dB | 0.234 | 0.034 |
+
+  The earlier "mixed grating transfer" came from a single full-field grating
+  probe. On paper-shaped bar probes the L = 3 decoder clearly beats free space
+  at every k. This supports `secondary_claims`.
+
 ## Remaining
 
-- Higher milestones would require additional settings: larger EMNIST splits,
-  stronger training of the L = 3 decoder, reliable external/grating
-  generalization, k = 8 or decoder-depth sweeps, and possibly paper-scale
-  propagation grids.
+- Not reproduced: the paper's physical (experimental) demonstration, and its
+  full sweeps over decoder depth and depth range. Those would be needed beyond
+  `secondary_claims`.
 - The current environment is complete enough for future agents to train and
   evaluate improvements through `scripts/reproduce.sh` and
   `scripts/evaluate.sh`.
@@ -87,9 +101,15 @@
 
 ## Deviations from Paper
 
-- Scale: the reproduction uses fewer EMNIST samples, fewer epochs, and a
-  smaller padded optical grid than the paper's full 80,000/8,800/14,800 split and
-  400 x 400 padded propagation grid. The algorithmic steps are unchanged.
-- Decoder depth: the smoke job used L = 1 for fast validation; the core-claim
-  run used L = 3, matching the deeper numerical/experimental decoder setting
-  reported by the paper.
+- Scale: training now uses the paper's 80,000 / 8,800 training / validation
+  split and the 400 x 400 padded propagation grid. Each configuration is trained
+  for 30 epochs with 3 seeds, keeping the best validation PSNR. Scoring uses
+  2,000 hidden (odd-index) and 1,000 visible (even-index) EMNIST test letters
+  rather than the paper's 14,800. Both sets get small random warps (the hidden
+  set with a secret seed) and are sampled at 12 / 9 planes across z3 = 200-467
+  wavelengths.
+- Grating probes are random 2-3-bar patterns shaped like the paper's Fig. 3
+  (128 hidden, 64 visible). Line widths and positions are drawn at random, not
+  limited to the few line widths the paper shows.
+- The early smoke job used L = 1. All scored reference runs use L = 3, and
+  L = 1 is kept as an ablation.

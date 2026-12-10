@@ -2,20 +2,47 @@
   "experiments": {
     "emnist_edof_psr_scaled": {
       "description": "Compressed extended-depth projection of EMNIST Letters at k = 6: a 4 x 4 phase code per 24 x 24 image, decoded by passive phase-only optics, measured over the paper's 267-wavelength depth range (z3 = 200 to 467 wavelengths) on held-out letters and grating probes.",
-      "notes": "Paper's own configuration (Fig. 4a, red curve: k = 6, L = 3, trained and tested over 150-350 mm = 200-467 wavelengths) at the paper's optics grid (200 x 200 features of 0.667 wavelengths, 400 x 400 propagation grid) and data split (80,000 / 8,800 training / validation images). Scaled: the held-out test scores 2,000 EMNIST test letters (with mild hidden warps) instead of 14,800, and measures 12 planes of the continuous range. The paper's numbers are read off the Fig. 4a curves: the depth-averaged SSIM of the L = 3 curve is about 0.36 (peak 0.378 near 250 mm), its worst plane about 0.31 (at 150 mm); the L = 0 (free-space) curve averages about 0.14 with its worst plane about 0.08. The paper reports no PSNR or grating numbers.",
+      "notes": "Paper's own configuration (Fig. 4a, red curve: k = 6, L = 3, trained and tested over 150-350 mm = 200-467 wavelengths) at the paper's optics grid (200 x 200 features of 0.667 wavelengths, 400 x 400 propagation grid) and data split (80,000 / 8,800 training / validation images). Scaled: the held-out test scores 2,000 EMNIST test letters (with mild hidden warps) instead of 14,800 and 128 bar-grating probes shaped like Fig. 3, and measures 12 planes of the continuous range. The reference is the best of three training seeds by validation PSNR. The paper's numbers are read off the Fig. 4a curves: the depth-averaged SSIM of the L = 3 curve is about 0.36 (peak 0.378 near 250 mm), its worst plane about 0.31 (at 150 mm); the L = 0 (free-space) curve averages about 0.14 with its worst plane about 0.08. The paper reports no PSNR or grating numbers.",
       "weight": 0.5,
       "primary_metric": "ssim",
       "_paper_numbers": {
         "source": "Fig. 4a, curves read by eye",
-        "hybrid_edof_psr": {"ssim_depth_average": 0.36, "ssim_peak_over_depth": 0.378, "ssim_worst_depth": 0.31},
-        "free_space_encoder": {"ssim_depth_average": 0.14, "ssim_worst_depth": 0.08}
+        "hybrid_edof_psr": {
+          "ssim_depth_average": 0.36,
+          "ssim_peak_over_depth": 0.378,
+          "ssim_worst_depth": 0.31
+        },
+        "free_space_encoder": {
+          "ssim_depth_average": 0.14,
+          "ssim_worst_depth": 0.08
+        }
       },
       "metrics": {
-        "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Structural similarity (standard 11 x 11 Gaussian SSIM) between the projected and the target letter, averaged over letters and over output planes spanning the whole depth range."},
-        "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."},
-        "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.5, "description": "Letter SSIM at the worst output plane: the extended-depth constraint (quality must hold at every depth, not only on average)."},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 horizontal or vertical bars, line widths of 8-13.3 wavelengths, random length and position; never seen in training), averaged over probes and planes."},
-        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "PSNR on the held-out grating probes, averaged over probes and planes."}
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Structural similarity (standard 11 x 11 Gaussian SSIM) between the projected and the target letter, averaged over letters and over output planes spanning the whole depth range."
+        },
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."
+        },
+        "min_depth_ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Letter SSIM at the worst output plane: the extended-depth constraint (quality must hold at every depth, not only on average)."
+        },
+        "grating_ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 horizontal or vertical bars, line widths of 8-13.3 wavelengths, random length and position; never seen in training), averaged over probes and planes."
+        },
+        "grating_psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "PSNR on the held-out grating probes, averaged over probes and planes."
+        }
       },
       "results": {
         "hybrid_edof_psr": {
@@ -35,20 +62,40 @@
     },
     "emnist_edof_psr_k4_scaled": {
       "description": "The same compressed extended-depth projection at k = 4 (a 6 x 6 phase code per 24 x 24 image).",
-      "notes": "Paper's configuration (k = 4, L = 3, 267-wavelength depth range) at the paper's optics grid and data split; the paper shows k = 4 only qualitatively (Fig. 2, Fig. 3), so it reports no number for it. The proposed row's ssim (0.42) is an earlier iteration's estimate kept for the file format, not a paper number and not a target.",
+      "notes": "Paper's configuration (k = 4, L = 3, 267-wavelength depth range) at the paper's optics grid and data split; the paper shows k = 4 only qualitatively (Fig. 2, Fig. 3), so it reports no number for it. The proposed row's ssim is this gym's reference run on the held-out test (0.608), recorded because the file format requires a proposed value; it is not a paper number and not a target (an earlier iteration's estimate of 0.42 was replaced).",
       "weight": 0.25,
       "primary_metric": "ssim",
       "metrics": {
-        "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Structural similarity between the projected and the target letter, averaged over letters and output planes spanning the whole depth range."},
-        "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."},
-        "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.5, "description": "Letter SSIM at the worst output plane: the extended-depth constraint."},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 bars, line widths of 8-13.3 wavelengths, both orientations)."},
-        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "PSNR on the held-out grating probes."}
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Structural similarity between the projected and the target letter, averaged over letters and output planes spanning the whole depth range."
+        },
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."
+        },
+        "min_depth_ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Letter SSIM at the worst output plane: the extended-depth constraint."
+        },
+        "grating_ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 bars, line widths of 8-13.3 wavelengths, both orientations)."
+        },
+        "grating_psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "PSNR on the held-out grating probes."
+        }
       },
       "results": {
         "hybrid_edof_psr": {
           "type": "proposed",
-          "ssim": 0.42
+          "ssim": 0.61
         },
         "free_space_encoder": {
           "type": "baseline"
@@ -60,20 +107,40 @@
     },
     "emnist_edof_psr_k8_scaled": {
       "description": "The same compressed extended-depth projection at k = 8 (a 3 x 3 phase code per 24 x 24 image): the paper's strongest compression and the setting of its ~16-fold space-bandwidth-product claim (gratings of 10.6-wavelength line width from 21.35-wavelength modulator pixels).",
-      "notes": "Paper's configuration (k = 8, L = 3, 267-wavelength depth range) at the paper's optics grid and data split; the paper shows k = 8 only qualitatively (Fig. 2, Fig. 3). The proposed row's ssim is filled from this gym's reference run for the file format; it is not a paper number and not a target.",
+      "notes": "Paper's configuration (k = 8, L = 3, 267-wavelength depth range) at the paper's optics grid and data split; the paper shows k = 8 only qualitatively (Fig. 2, Fig. 3). The proposed row's ssim is this gym's reference run on the held-out test (0.334), recorded because the file format requires a proposed value; it is not a paper number and not a target.",
       "weight": 0.25,
       "primary_metric": "ssim",
       "metrics": {
-        "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Structural similarity between the projected and the target letter, averaged over letters and output planes spanning the whole depth range."},
-        "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."},
-        "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.5, "description": "Letter SSIM at the worst output plane: the extended-depth constraint."},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 bars, line widths of 8-13.3 wavelengths, both orientations)."},
-        "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "PSNR on the held-out grating probes."}
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Structural similarity between the projected and the target letter, averaged over letters and output planes spanning the whole depth range."
+        },
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."
+        },
+        "min_depth_ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Letter SSIM at the worst output plane: the extended-depth constraint."
+        },
+        "grating_ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 bars, line widths of 8-13.3 wavelengths, both orientations)."
+        },
+        "grating_psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "PSNR on the held-out grating probes."
+        }
       },
       "results": {
         "hybrid_edof_psr": {
           "type": "proposed",
-          "ssim": 0.30
+          "ssim": 0.33
         },
         "free_space_encoder": {
           "type": "baseline"

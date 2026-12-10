@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -28,3 +28,8 @@
 - At k = 6, the L = 3 diffractive decoder reached held-out EMNIST PSNR 12.63 dB and SSIM 0.368 versus the matched L = 0 free-space baseline at 9.66 dB and 0.165, while preserving 36x compression and multi-depth consistency.
 - At k = 4, the L = 3 diffractive decoder reached held-out EMNIST PSNR 13.77 dB and SSIM 0.447 versus the matched L = 0 free-space baseline at 10.76 dB and 0.266, while preserving 16x compression and multi-depth consistency.
 - Grating transfer remains mixed, so secondary claims and majority reproduction are not claimed.
+
+### [2026-12-10 12:00] - secondary_claims
+- Hardening iteration: the hidden test now runs each submitted projector itself (encoder program + at most 3 phase masks), simulates the optics at 12 hidden planes, and enforces the code size and a 50 MFLOP-per-image encoder budget. Every failure scores the worst value. See `HARDENING.md`.
+- Reference retrained at the paper's data scale (80,000 / 8,800), 30 epochs, best of 3 seeds by validation PSNR. Hidden-test letter SSIM 0.428 / 0.608 / 0.334 at k = 6 / 4 / 8, against 0.140 / 0.332 / 0.067 for the matched free-space (L = 0) baseline (paper: 0.14 for free space at k = 6).
+- Secondary claims reproduced in the paper's direction: generalization to unseen bar gratings (grating SSIM 0.328 / 0.542 / 0.234 against free space 0.131 / 0.263 / 0.034); scaling across k = 4, 6 and 8; L = 1 below L = 3 at every k; a single-plane decoder fails across the extended depth range (k = 6 worst-plane SSIM 0.12 against 0.39).
