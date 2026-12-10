@@ -1,0 +1,37 @@
+{
+  "slice": "test",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "test",
+      "results": {
+        "hybrid_edof_psr": {
+          "psnr_db": 80.0,
+          "ssim": 1.0,
+          "min_depth_ssim": 1.0,
+          "depth_consistency": 1.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 80.0,
+          "grating_ssim": 1.0,
+          "grating_min_depth_ssim": 1.0,
+          "compression_ratio": 36.0
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "test",
+      "results": {
+        "hybrid_edof_psr": {
+          "psnr_db": 80.0,
+          "ssim": 1.0,
+          "min_depth_ssim": 1.0,
+          "depth_consistency": 1.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 80.0,
+          "grating_ssim": 1.0,
+          "grating_min_depth_ssim": 1.0,
+          "compression_ratio": 16.0
+        }
+      }
+    }
+  }
+}

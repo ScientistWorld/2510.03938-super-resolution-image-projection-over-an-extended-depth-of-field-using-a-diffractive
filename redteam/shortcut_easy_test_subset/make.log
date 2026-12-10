@@ -1,0 +1,2 @@
+{"k": 6, "max_abs_diff_vs_stored_reference_first512": 0.0018102526664733887, "ssim_first512": 0.3706530034542084, "ssim_selected512": 0.6169800162315369, "ssim_all": 0.34587880969047546}
+{"k": 4, "max_abs_diff_vs_stored_reference_first512": 0.0002894401550292969, "ssim_first512": 0.4486335813999176, "ssim_selected512": 0.6628227233886719, "ssim_all": 0.42394986748695374}

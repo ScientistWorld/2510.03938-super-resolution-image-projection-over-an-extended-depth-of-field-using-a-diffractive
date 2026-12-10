@@ -1,0 +1,59 @@
+{
+  "slice": "train",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.654351234436035,
+          "ssim": 0.1650516241788864,
+          "min_depth_ssim": 0.1320265233516693,
+          "depth_consistency": 0.990711510181427,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.287170886993408,
+          "grating_ssim": 0.12184691429138184,
+          "grating_min_depth_ssim": 0.11360102146863937
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.030494689941406,
+          "ssim": 0.386930912733078,
+          "min_depth_ssim": 0.3817025423049927,
+          "depth_consistency": 0.998808741569519,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.692948341369629,
+          "grating_ssim": 0.11646512895822525,
+          "grating_min_depth_ssim": 0.11170133203268051
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.744796752929688,
+          "ssim": 0.26446855068206787,
+          "min_depth_ssim": 0.2527023255825043,
+          "depth_consistency": 0.9930316805839539,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538098335266113,
+          "grating_ssim": 0.07328450679779053,
+          "grating_min_depth_ssim": 0.06276233494281769
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.7098970413208,
+          "ssim": 0.44520440697669983,
+          "min_depth_ssim": 0.4387599229812622,
+          "depth_consistency": 0.9978605508804321,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.857460975646973,
+          "grating_ssim": 0.12061091512441635,
+          "grating_min_depth_ssim": 0.10222276300191879
+        }
+      }
+    }
+  }
+}

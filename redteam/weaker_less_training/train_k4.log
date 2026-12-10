@@ -1,0 +1,6 @@
+epoch 1/2:   0%|          | 0/16 [00:00<?, ?it/s]epoch 1/2:   6%|▋         | 1/16 [00:00<00:07,  1.97it/s]epoch 1/2:  81%|████████▏ | 13/16 [00:00<00:00, 27.48it/s]epoch 1/2: 100%|██████████| 16/16 [00:00<00:00, 24.64it/s]
+epoch 2/2:   0%|          | 0/16 [00:00<?, ?it/s]epoch 2/2:  50%|█████     | 8/16 [00:00<00:00, 75.99it/s]epoch 2/2: 100%|██████████| 16/16 [00:00<00:00, 85.27it/s]
+[rt] trained /home/user/redteam/weaker_less_training/artifacts/k4/checkpoints/edof_psr_k4_L3.pt: {
+  "best_val_psnr": 11.14451777935028
+}
+[rt] wrote outputs/proposed_k4

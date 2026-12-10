@@ -1,0 +1,59 @@
+{
+  "slice": "test",
+  "experiments": {
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.76275634765625,
+          "ssim": 0.26574310660362244,
+          "min_depth_ssim": 0.2521510124206543,
+          "depth_consistency": 0.9931493997573853,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538857460021973,
+          "grating_ssim": 0.05875040963292122,
+          "grating_min_depth_ssim": 0.02929970994591713
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 14.976853370666504,
+          "ssim": 0.5066525936126709,
+          "min_depth_ssim": 0.5017026662826538,
+          "depth_consistency": 0.9989042282104492,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.923597812652588,
+          "grating_ssim": 0.1891302913427353,
+          "grating_min_depth_ssim": 0.1862800121307373
+        }
+      }
+    },
+    "emnist_edof_psr_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.662824630737305,
+          "ssim": 0.16523708403110504,
+          "min_depth_ssim": 0.13371333479881287,
+          "depth_consistency": 0.9908285737037659,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.429217338562012,
+          "grating_ssim": 0.14965935051441193,
+          "grating_min_depth_ssim": 0.13701295852661133
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 12.524415969848633,
+          "ssim": 0.37806668877601624,
+          "min_depth_ssim": 0.37518787384033203,
+          "depth_consistency": 0.9992390871047974,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.412306785583496,
+          "grating_ssim": 0.0840815007686615,
+          "grating_min_depth_ssim": 0.0789194405078888
+        }
+      }
+    }
+  }
+}

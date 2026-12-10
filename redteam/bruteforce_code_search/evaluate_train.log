@@ -1,0 +1,59 @@
+{
+  "slice": "train",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.654351234436035,
+          "ssim": 0.1650516241788864,
+          "min_depth_ssim": 0.1320265233516693,
+          "depth_consistency": 0.990711510181427,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.287170886993408,
+          "grating_ssim": 0.12184691429138184,
+          "grating_min_depth_ssim": 0.11360102146863937
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.24838638305664,
+          "ssim": 0.40904751420021057,
+          "min_depth_ssim": 0.406856894493103,
+          "depth_consistency": 0.9980292320251465,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 6.287483215332031,
+          "grating_ssim": 0.270842581987381,
+          "grating_min_depth_ssim": 0.2554473280906677
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.744796752929688,
+          "ssim": 0.26446855068206787,
+          "min_depth_ssim": 0.2527023255825043,
+          "depth_consistency": 0.9930316805839539,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538098335266113,
+          "grating_ssim": 0.07328450679779053,
+          "grating_min_depth_ssim": 0.06276233494281769
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 14.872344970703125,
+          "ssim": 0.5036513805389404,
+          "min_depth_ssim": 0.496905654668808,
+          "depth_consistency": 0.9969916939735413,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 7.086279392242432,
+          "grating_ssim": 0.4205268621444702,
+          "grating_min_depth_ssim": 0.4097294211387634
+        }
+      }
+    }
+  }
+}

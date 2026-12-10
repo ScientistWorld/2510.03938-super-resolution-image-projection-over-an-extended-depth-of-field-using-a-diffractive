@@ -1,0 +1,8 @@
+{
+  "k": 6,
+  "encoder_mean_ssim": 0.3706530034542084,
+  "search_mean_ssim": 0.40648365020751953,
+  "encoder_objective": 0.9060317277908325,
+  "search_objective": 0.837201714515686,
+  "seconds": 116.13260054588318
+}

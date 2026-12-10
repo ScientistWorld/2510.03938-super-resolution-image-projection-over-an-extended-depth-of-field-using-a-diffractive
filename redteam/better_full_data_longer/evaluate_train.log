@@ -1,0 +1,59 @@
+{
+  "slice": "train",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.654351234436035,
+          "ssim": 0.1650516241788864,
+          "min_depth_ssim": 0.1320265233516693,
+          "depth_consistency": 0.990711510181427,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.287170886993408,
+          "grating_ssim": 0.12184691429138184,
+          "grating_min_depth_ssim": 0.11360102146863937
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.296533584594727,
+          "ssim": 0.4125644862651825,
+          "min_depth_ssim": 0.4089113771915436,
+          "depth_consistency": 0.9988430142402649,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.4733476638793945,
+          "grating_ssim": 0.08099594712257385,
+          "grating_min_depth_ssim": 0.07843086868524551
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.744796752929688,
+          "ssim": 0.26446855068206787,
+          "min_depth_ssim": 0.2527023255825043,
+          "depth_consistency": 0.9930316805839539,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538098335266113,
+          "grating_ssim": 0.07328450679779053,
+          "grating_min_depth_ssim": 0.06276233494281769
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 14.571648597717285,
+          "ssim": 0.48536813259124756,
+          "min_depth_ssim": 0.47800466418266296,
+          "depth_consistency": 0.9985173344612122,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.847062587738037,
+          "grating_ssim": 0.16545455157756805,
+          "grating_min_depth_ssim": 0.1582736372947693
+        }
+      }
+    }
+  }
+}
