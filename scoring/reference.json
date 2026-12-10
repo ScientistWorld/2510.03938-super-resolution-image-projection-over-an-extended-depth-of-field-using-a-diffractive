@@ -14,7 +14,7 @@
         "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Structural similarity (standard 11 x 11 Gaussian SSIM) between the projected and the target letter, averaged over letters and over output planes spanning the whole depth range."},
         "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."},
         "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.5, "description": "Letter SSIM at the worst output plane: the extended-depth constraint (quality must hold at every depth, not only on average)."},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out horizontal and vertical grating probes with random line widths of 6.7-13.3 wavelengths and random offsets (never seen in training), averaged over probes and planes."},
+        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 horizontal or vertical bars, line widths of 8-13.3 wavelengths, random length and position; never seen in training), averaged over probes and planes."},
         "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "PSNR on the held-out grating probes, averaged over probes and planes."}
       },
       "results": {
@@ -42,7 +42,7 @@
         "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Structural similarity between the projected and the target letter, averaged over letters and output planes spanning the whole depth range."},
         "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."},
         "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.5, "description": "Letter SSIM at the worst output plane: the extended-depth constraint."},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out grating probes (random line widths of 6.7-13.3 wavelengths, random offsets, both orientations)."},
+        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 bars, line widths of 8-13.3 wavelengths, both orientations)."},
         "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "PSNR on the held-out grating probes."}
       },
       "results": {
@@ -67,7 +67,7 @@
         "ssim": {"higher_is_better": true, "coefficient": 1.0, "description": "Structural similarity between the projected and the target letter, averaged over letters and output planes spanning the whole depth range."},
         "psnr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Peak signal-to-noise ratio of the projected letters, averaged over letters and output planes."},
         "min_depth_ssim": {"higher_is_better": true, "coefficient": 0.5, "description": "Letter SSIM at the worst output plane: the extended-depth constraint."},
-        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out grating probes (random line widths of 6.7-13.3 wavelengths, random offsets, both orientations)."},
+        "grating_ssim": {"higher_is_better": true, "coefficient": 0.4, "description": "SSIM on held-out bar-grating probes shaped like the paper's Fig. 3 (2-3 bars, line widths of 8-13.3 wavelengths, both orientations)."},
         "grating_psnr_db": {"higher_is_better": true, "coefficient": 0.2, "description": "PSNR on the held-out grating probes."}
       },
       "results": {

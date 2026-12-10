@@ -18,8 +18,9 @@ metric): the code size (24/k) x (24/k), at most 3 phase-only layers of the
 fixed hardware, and at most 50 MFLOP of encoder compute per image.
 
 ## Secondary: external generalization (super-resolved gratings)
-Unseen horizontal and vertical gratings with line widths of 6.7-13.3
-wavelengths, finer than the modulator's pixels.
+Unseen bar gratings (2-3 horizontal or vertical bars, line widths of 8-13.3
+wavelengths, as in the paper's Fig. 3), finer than the modulator's pixels
+(16, 24 and 32 samples = 10.7, 16 and 21.3 wavelengths for k = 4, 6, 8).
 - **Metrics**: `grating_ssim`, `grating_psnr_db` (higher is better)
 
 ## Comparisons

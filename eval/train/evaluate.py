@@ -7,9 +7,9 @@ encoder compute budget gets the worst value of every metric.
 
 The scorer builds its own inputs in memory: EMNIST Letters test-split images
 (even indices, sampled and mildly warped with a public seed; the hidden test
-uses other images, its own warps and its own grating probes) and anti-aliased
-grating probes with random line widths and offsets. The inputs are also the
-targets. Images are measured at N_PLANES output planes spread over the whole
+uses other images, its own warps and its own grating probes) and bar-grating
+probes shaped like the paper's (2-3 bars, random line width, length, position and
+orientation). The inputs are also the targets. Images are measured at N_PLANES output planes spread over the whole
 depth range; the hidden test measures at other planes in the same range.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ MEMBER_SHA256 = "50f0e93d75b99b463e9760b8345866f22587fa2c2fba472730a5ba09c693412
 SEED = 20251006
 PARITY = 0
 N_IMAGES = 1000
-N_GRATINGS = 32
+N_GRATINGS = 64
 N_PLANES = 9
 
 
@@ -67,15 +67,31 @@ def warp_resize(imgs28: torch.Tensor, gen: torch.Generator) -> torch.Tensor:
 
 
 def make_gratings(n: int, gen: torch.Generator) -> torch.Tensor:
+    """Bar-grating probes in the form of the paper's Fig. 3: 2 or 3 bright bars of equal line
+    width and equal gaps (50% duty) on a dark field, horizontal or vertical. Line width 3-5
+    output pixels (8-13.3 wavelengths; the paper uses 10.6), bar length 10-16 pixels, the
+    pattern placed at a random position near the centre; anti-aliased by 8 x 8 supersampling."""
     ss = 8
     u = (torch.arange(24 * ss, dtype=torch.float64) + 0.5) / ss
+
+    def rnd(lo: float, hi: float) -> float:
+        return lo + (hi - lo) * float(torch.rand(1, generator=gen, dtype=torch.float64))
+
     out = []
-    for i in range(n):
-        width = 2.5 + 2.5 * float(torch.rand(1, generator=gen, dtype=torch.float64))
-        offset = float(torch.rand(1, generator=gen, dtype=torch.float64)) * 2 * width
-        profile = (torch.floor((u - offset) / width).remainder(2) == 0).double().reshape(24, ss).mean(1)
-        img = profile[:, None].expand(24, 24) if i % 2 == 0 else profile[None, :].expand(24, 24)
-        out.append(img)
+    for _ in range(n):
+        bars = 2 if float(torch.rand(1, generator=gen)) < 0.5 else 3
+        width = rnd(3.0, min(5.0, 18.0 / (2 * bars - 1)))
+        extent = (2 * bars - 1) * width
+        length = rnd(10.0, 16.0)
+        a0 = 12.0 - extent / 2 + rnd(-2.0, 2.0)
+        b0 = 12.0 - length / 2 + rnd(-2.0, 2.0)
+        across = torch.zeros_like(u)
+        for j in range(bars):
+            s = a0 + 2 * j * width
+            across = torch.maximum(across, ((u >= s) & (u < s + width)).double())
+        along = ((u >= b0) & (u < b0 + length)).double()
+        img = (across[:, None] * along[None, :]).reshape(24, ss, 24, ss).mean(dim=(1, 3))
+        out.append(img if float(torch.rand(1, generator=gen)) < 0.5 else img.t())
     return torch.stack(out).float()[:, None].contiguous()
 
 

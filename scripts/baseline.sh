@@ -10,6 +10,6 @@ for K in 6 4 8; do
   if [ "$KIND" = "lowres_phase" ]; then
     python -m baseline.lowres_phase --k "$K"
   else
-    python -m baseline.free_space --k "$K" --epochs "${EPOCHS:-30}" "$@"
+    python -m baseline.free_space --k "$K" --epochs "${EPOCHS:-30}" "$@"   # seeds 11 12 13, best validation PSNR kept
   fi
 done

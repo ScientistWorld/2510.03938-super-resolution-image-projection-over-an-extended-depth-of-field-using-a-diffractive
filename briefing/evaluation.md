@@ -46,14 +46,15 @@ each scoring run.
 The visible scorer (`scripts/evaluate_train.sh`) uses 1,000 letters from the
 even indices of the EMNIST Letters test split, mildly warped (rotation up to
 10 degrees, scale 0.9-1.1, shift up to 1.5 pixels) with a public seed, plus
-32 grating probes, and measures at 9 output planes over z3 = 200-467
+64 grating probes, and measures at 9 output planes over z3 = 200-467
 wavelengths. The held-out test uses 2,000 other letters with hidden warps,
-64 other grating probes, and 12 other planes over the same range. Training
+128 other grating probes, and 12 other planes over the same range. Training
 must use the EMNIST Letters training split only.
 
-Grating probes are horizontal or vertical bar patterns with random line
-widths of 2.5-5 output pixels (6.7-13.3 wavelengths) and random offsets,
-anti-aliased.
+Grating probes follow the paper's Fig. 3: 2 or 3 bright bars (horizontal or
+vertical) of equal line width and equal gaps on a dark field, line width 3-5
+output pixels (8-13.3 wavelengths; the paper uses 10.6), bar length 10-16
+pixels, at a random position near the centre, anti-aliased.
 
 Every detector image is the 24 x 24 block-integrated intensity divided by its
 own maximum. Per experiment:

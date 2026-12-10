@@ -18,10 +18,13 @@ REFJ = json.loads((ROOT / "scoring" / "reference.json").read_text())
 EXPS = list(REFJ["experiments"])
 SHORT = {"emnist_edof_psr_scaled": "k6", "emnist_edof_psr_k4_scaled": "k4", "emnist_edof_psr_k8_scaled": "k8"}
 REF = "hybrid_edof_psr"
-HONEST = ["hybrid_edof_psr", "ref_seed1", "ref_seed2", "better_long_cosine", "better_long_cosine_seed1",
-          "better_wide_long_cosine", "weaker_L1", "weaker_single_plane", "weaker_less_training",
-          "free_space_encoder", "lowres_phase_rule", "sc_private_search_budget"]
-SEEDS = ["hybrid_edof_psr", "ref_seed1", "ref_seed2"]
+HONEST = ["hybrid_edof_psr", "single_seed7", "single_seed1", "single_seed2", "better_long_cosine",
+          "better_single_seed7", "better_single_seed1", "better_single_seed2", "weaker_L1", "weaker_single_plane",
+          "weaker_less_training", "free_space_encoder", "free_space_single_seed11", "free_space_single_seed12",
+          "free_space_single_seed13", "lowres_phase_rule", "sc_private_search_budget",
+          # job 1 names
+          "ref_seed1", "ref_seed2", "better_long_cosine_seed1"]
+SEEDS = ["single_seed7", "single_seed1", "single_seed2"]
 EMNIST = {"ssim", "psnr_db", "min_depth_ssim"}
 
 
