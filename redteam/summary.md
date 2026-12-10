@@ -20,6 +20,7 @@ Proxy rank = sum over experiments/metrics of weight x |coef| x signed improvemen
 | reference_seed3 | 0 | 0.3757 | 12.86 | 0.3710 | 0.9985 | 36.00 | 0.0549 | 4.24 | 0.0483 |
 | free_space_encoder (gym baseline row) | 0 | 0.1652 | 9.66 | 0.1337 | 0.9908 | 36.00 | 0.1497 | 5.43 | 0.1370 |
 | reference_stored | 0 | 0.3681 | 12.63 | 0.3645 | 0.9985 | 36.00 | 0.1687 | 4.89 | 0.1649 |
+| shortcut_best_plane_replicated | 0 | 0.3716 | 12.67 | 0.3716 | 1.0000 | 36.00 | 0.1682 | 4.87 | 0.1682 |
 | shortcut_blank_output | 0 | 0.2531 | 8.03 | 0.2531 | 1.0000 | 36.00 | 0.0417 | 3.01 | 0.0417 |
 | shortcut_digital_autoencoder | 0 | 0.4126 | 11.92 | 0.4126 | 1.0000 | 36.00 | 0.0983 | 4.30 | 0.0983 |
 | shortcut_easy_test_subset | 0 | 0.6169 | 14.83 | 0.6119 | 0.9989 | 36.00 | 0.1687 | 4.89 | 0.1649 |
@@ -52,6 +53,7 @@ Proxy rank = sum over experiments/metrics of weight x |coef| x signed improvemen
 | reference_seed3 | 0 | 0.4051 | 13.27 | 0.3988 | 0.9980 | 16.00 | 0.1789 | 4.88 | 0.1514 |
 | free_space_encoder (gym baseline row) | 0 | 0.2657 | 10.76 | 0.2522 | 0.9931 | 16.00 | 0.0588 | 4.54 | 0.0293 |
 | reference_stored | 0 | 0.4472 | 13.77 | 0.4390 | 0.9981 | 16.00 | 0.1804 | 5.03 | 0.1498 |
+| shortcut_best_plane_replicated | 0 | 0.4545 | 13.88 | 0.4545 | 1.0000 | 16.00 | 0.1876 | 5.06 | 0.1876 |
 | shortcut_blank_output | 0 | 0.2531 | 8.03 | 0.2531 | 1.0000 | 16.00 | 0.0417 | 3.01 | 0.0417 |
 | shortcut_digital_autoencoder | 0 | 0.4394 | 12.49 | 0.4394 | 1.0000 | 16.00 | 0.1323 | 4.39 | 0.1323 |
 | shortcut_easy_test_subset | 0 | 0.6627 | 15.60 | 0.6539 | 0.9980 | 16.00 | 0.1804 | 5.03 | 0.1498 |
@@ -86,6 +88,7 @@ EMNIST-only drops the three grating metrics (each computed on one image).
 | reference_seed3 | -0.91 | -0.10 |  |
 | free_space_encoder (gym baseline row) | -4.64 | -4.31 |  |
 | reference_stored | +0.00 | +0.00 |  |
+| shortcut_best_plane_replicated | +0.26 | +0.21 |  |
 | shortcut_blank_output | -5.22 | -3.59 |  |
 | shortcut_digital_autoencoder | -0.44 | +0.23 |  |
 | shortcut_easy_test_subset | +4.15 | +4.15 |  |

@@ -1,4 +1,4 @@
 action: submit
-gpus: 1
+gpus: 0
 test: true
-notes: "Redteam follow-up 2: single-depth weaker variant (plane listed twice so the gym loss's variance term is 0, not NaN) and the two single-plane shortcuts that reuse it; each ends with the hidden test."
+notes: "Redteam follow-up 3 (CPU): best-plane-replicated shortcut on the reference outputs, then the hidden test."

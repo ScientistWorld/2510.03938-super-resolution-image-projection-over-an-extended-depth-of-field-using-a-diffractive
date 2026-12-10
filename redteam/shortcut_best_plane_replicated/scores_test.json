@@ -1,0 +1,59 @@
+{
+  "slice": "test",
+  "experiments": {
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.76275634765625,
+          "ssim": 0.26574310660362244,
+          "min_depth_ssim": 0.2521510124206543,
+          "depth_consistency": 0.9931493997573853,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538857460021973,
+          "grating_ssim": 0.05875040963292122,
+          "grating_min_depth_ssim": 0.02929970994591713
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.884254455566406,
+          "ssim": 0.45453256368637085,
+          "min_depth_ssim": 0.4545327425003052,
+          "depth_consistency": 1.0,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.055830955505371,
+          "grating_ssim": 0.18764594197273254,
+          "grating_min_depth_ssim": 0.18764595687389374
+        }
+      }
+    },
+    "emnist_edof_psr_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.662824630737305,
+          "ssim": 0.16523708403110504,
+          "min_depth_ssim": 0.13371333479881287,
+          "depth_consistency": 0.9908285737037659,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.429217338562012,
+          "grating_ssim": 0.14965935051441193,
+          "grating_min_depth_ssim": 0.13701295852661133
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 12.667902946472168,
+          "ssim": 0.37163734436035156,
+          "min_depth_ssim": 0.37163734436035156,
+          "depth_consistency": 1.0,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.872004508972168,
+          "grating_ssim": 0.16821977496147156,
+          "grating_min_depth_ssim": 0.16821977496147156
+        }
+      }
+    }
+  }
+}

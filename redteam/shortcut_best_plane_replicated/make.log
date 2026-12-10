@@ -1,0 +1,2 @@
+{"run": "outputs/proposed", "train_slice_ssim_per_plane": [0.3737792372703552, 0.3761308789253235, 0.3696712851524353], "kept_plane": 1}
+{"run": "outputs/proposed_k4", "train_slice_ssim_per_plane": [0.449215292930603, 0.45825624465942383, 0.4425901472568512], "kept_plane": 1}
