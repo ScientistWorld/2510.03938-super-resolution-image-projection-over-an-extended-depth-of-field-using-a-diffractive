@@ -1,2 +1,8 @@
-action: done
-notes: "Redteam done (REDTEAM.md). Hidden test reads targets from agent files: oracle/targets-overwrite/self-written-scores/easy-subset/threshold/k4-in-k6/best-plane-copy shortcuts pay; shipped nearest baseline outranks reference via one-image grating metrics; better full-data variant (3 seeds) beats reference on EMNIST but not on the full rank (grating noise); weaker variants score lower; failed runs get no worst value."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: ""
