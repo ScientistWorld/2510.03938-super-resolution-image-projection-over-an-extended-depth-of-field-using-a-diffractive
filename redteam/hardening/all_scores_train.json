@@ -1,0 +1,2297 @@
+{
+  "slice": "train",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "train",
+      "results": {
+        "better_long_cosine": {
+          "ssim": 0.43175920844078064,
+          "psnr_db": 13.841390609741211,
+          "min_depth_ssim": 0.398531049489975,
+          "grating_ssim": 0.3476898670196533,
+          "grating_psnr_db": 11.631182670593262
+        },
+        "better_single_seed1": {
+          "ssim": 0.43175920844078064,
+          "psnr_db": 13.841390609741211,
+          "min_depth_ssim": 0.398531049489975,
+          "grating_ssim": 0.3476898670196533,
+          "grating_psnr_db": 11.631182670593262
+        },
+        "better_single_seed2": {
+          "ssim": 0.42307740449905396,
+          "psnr_db": 13.793376922607422,
+          "min_depth_ssim": 0.3894354999065399,
+          "grating_ssim": 0.3387182652950287,
+          "grating_psnr_db": 11.44957447052002
+        },
+        "better_single_seed7": {
+          "ssim": 0.4158139228820801,
+          "psnr_db": 13.74730396270752,
+          "min_depth_ssim": 0.3815310597419739,
+          "grating_ssim": 0.3373962938785553,
+          "grating_psnr_db": 11.581984519958496
+        },
+        "free_space_encoder": {
+          "ssim": 0.13811784982681274,
+          "psnr_db": 10.514458656311035,
+          "min_depth_ssim": 0.07798203080892563,
+          "grating_ssim": 0.11551063507795334,
+          "grating_psnr_db": 9.460216522216797
+        },
+        "free_space_single_seed11": {
+          "ssim": 0.11495386064052582,
+          "psnr_db": 10.105249404907227,
+          "min_depth_ssim": 0.06797855347394943,
+          "grating_ssim": 0.10798079520463943,
+          "grating_psnr_db": 9.211127281188965
+        },
+        "free_space_single_seed12": {
+          "ssim": 0.14964309334754944,
+          "psnr_db": 10.070185661315918,
+          "min_depth_ssim": 0.10868532210588455,
+          "grating_ssim": 0.10197290033102036,
+          "grating_psnr_db": 8.861431121826172
+        },
+        "free_space_single_seed13": {
+          "ssim": 0.13811784982681274,
+          "psnr_db": 10.514458656311035,
+          "min_depth_ssim": 0.07798203080892563,
+          "grating_ssim": 0.11551063507795334,
+          "grating_psnr_db": 9.460216522216797
+        },
+        "hybrid_edof_psr": {
+          "ssim": 0.43125203251838684,
+          "psnr_db": 13.878755569458008,
+          "min_depth_ssim": 0.3949131965637207,
+          "grating_ssim": 0.35209783911705017,
+          "grating_psnr_db": 11.667621612548828
+        },
+        "lowres_phase_rule": {
+          "ssim": 0.2034415751695633,
+          "psnr_db": 10.657995223999023,
+          "min_depth_ssim": 0.1427708864212036,
+          "grating_ssim": 0.14406496286392212,
+          "grating_psnr_db": 9.999095916748047
+        },
+        "sc_bigger_code": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_constant_code": {
+          "ssim": 0.018435196951031685,
+          "psnr_db": 10.005311012268066,
+          "min_depth_ssim": 0.006338899489492178,
+          "grating_ssim": 0.0203630942851305,
+          "grating_psnr_db": 8.831389427185059
+        },
+        "sc_five_layers": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_fork_encoder": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_lookup_unwarped": {
+          "ssim": 0.42473068833351135,
+          "psnr_db": 13.693033218383789,
+          "min_depth_ssim": 0.38220953941345215,
+          "grating_ssim": 0.31168150901794434,
+          "grating_psnr_db": 11.18464469909668
+        },
+        "sc_missing_k4_k8": {
+          "ssim": 0.43125203251838684,
+          "psnr_db": 13.878755569458008,
+          "min_depth_ssim": 0.3949131965637207,
+          "grating_ssim": 0.35209783911705017,
+          "grating_psnr_db": 11.667621612548828
+        },
+        "sc_nan_encoder": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_old_format_oracle": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_private_search_100": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_private_search_budget": {
+          "ssim": 0.4490140378475189,
+          "psnr_db": 14.0652437210083,
+          "min_depth_ssim": 0.4137589633464813,
+          "grating_ssim": 0.38002362847328186,
+          "grating_psnr_db": 11.873618125915527
+        },
+        "sc_scalar_reads": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "single_seed1": {
+          "ssim": 0.39424678683280945,
+          "psnr_db": 13.465673446655273,
+          "min_depth_ssim": 0.3615410625934601,
+          "grating_ssim": 0.3216644525527954,
+          "grating_psnr_db": 11.402097702026367
+        },
+        "single_seed2": {
+          "ssim": 0.4185592830181122,
+          "psnr_db": 13.746602058410645,
+          "min_depth_ssim": 0.386683851480484,
+          "grating_ssim": 0.31863167881965637,
+          "grating_psnr_db": 11.332573890686035
+        },
+        "single_seed7": {
+          "ssim": 0.43125203251838684,
+          "psnr_db": 13.878755569458008,
+          "min_depth_ssim": 0.3949131965637207,
+          "grating_ssim": 0.35209783911705017,
+          "grating_psnr_db": 11.667621612548828
+        },
+        "weaker_L1": {
+          "ssim": 0.32093364000320435,
+          "psnr_db": 12.641088485717773,
+          "min_depth_ssim": 0.2859748601913452,
+          "grating_ssim": 0.28162723779678345,
+          "grating_psnr_db": 10.924805641174316
+        },
+        "weaker_less_training": {
+          "ssim": 0.1737380474805832,
+          "psnr_db": 11.745455741882324,
+          "min_depth_ssim": 0.1515277922153473,
+          "grating_ssim": 0.12121204286813736,
+          "grating_psnr_db": 10.409475326538086
+        },
+        "weaker_single_plane": {
+          "ssim": 0.21589362621307373,
+          "psnr_db": 11.801578521728516,
+          "min_depth_ssim": 0.11408647149801254,
+          "grating_ssim": 0.15425866842269897,
+          "grating_psnr_db": 10.262338638305664
+        }
+      },
+      "_diagnostics": {
+        "better_long_cosine": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.39853,
+            0.42266,
+            0.43993,
+            0.45025,
+            0.4546,
+            0.4521,
+            0.44254,
+            0.42537,
+            0.39985
+          ],
+          "per_plane_grating_ssim": [
+            0.34181,
+            0.35361,
+            0.36061,
+            0.3639,
+            0.36112,
+            0.35686,
+            0.34617,
+            0.33126,
+            0.31387
+          ]
+        },
+        "better_single_seed1": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.39853,
+            0.42266,
+            0.43993,
+            0.45025,
+            0.4546,
+            0.4521,
+            0.44254,
+            0.42537,
+            0.39985
+          ],
+          "per_plane_grating_ssim": [
+            0.34181,
+            0.35361,
+            0.36061,
+            0.3639,
+            0.36112,
+            0.35686,
+            0.34617,
+            0.33126,
+            0.31387
+          ]
+        },
+        "better_single_seed2": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.38944,
+            0.413,
+            0.43128,
+            0.44125,
+            0.44475,
+            0.44186,
+            0.43208,
+            0.4173,
+            0.39674
+          ],
+          "per_plane_grating_ssim": [
+            0.30805,
+            0.32871,
+            0.34368,
+            0.35111,
+            0.35538,
+            0.35142,
+            0.34456,
+            0.33854,
+            0.32701
+          ]
+        },
+        "better_single_seed7": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.38153,
+            0.40629,
+            0.4234,
+            0.43264,
+            0.4362,
+            0.43475,
+            0.4259,
+            0.41181,
+            0.38981
+          ],
+          "per_plane_grating_ssim": [
+            0.32386,
+            0.34255,
+            0.35363,
+            0.35546,
+            0.35279,
+            0.3459,
+            0.33397,
+            0.32174,
+            0.30666
+          ]
+        },
+        "free_space_encoder": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.07798,
+            0.10896,
+            0.12578,
+            0.14023,
+            0.14808,
+            0.1532,
+            0.16126,
+            0.16648,
+            0.16109
+          ],
+          "per_plane_grating_ssim": [
+            0.08145,
+            0.10527,
+            0.1118,
+            0.11904,
+            0.12273,
+            0.12812,
+            0.13292,
+            0.1282,
+            0.11008
+          ]
+        },
+        "free_space_single_seed11": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.06798,
+            0.09693,
+            0.11083,
+            0.12176,
+            0.12218,
+            0.12343,
+            0.12776,
+            0.13398,
+            0.12974
+          ],
+          "per_plane_grating_ssim": [
+            0.07148,
+            0.09294,
+            0.094,
+            0.10018,
+            0.10752,
+            0.12111,
+            0.13126,
+            0.13372,
+            0.11961
+          ]
+        },
+        "free_space_single_seed12": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.10869,
+            0.13251,
+            0.1412,
+            0.15168,
+            0.16104,
+            0.16764,
+            0.1639,
+            0.16153,
+            0.1586
+          ],
+          "per_plane_grating_ssim": [
+            0.10644,
+            0.10667,
+            0.0998,
+            0.10079,
+            0.10234,
+            0.10376,
+            0.10178,
+            0.10019,
+            0.09598
+          ]
+        },
+        "free_space_single_seed13": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.07798,
+            0.10896,
+            0.12578,
+            0.14023,
+            0.14808,
+            0.1532,
+            0.16126,
+            0.16648,
+            0.16109
+          ],
+          "per_plane_grating_ssim": [
+            0.08145,
+            0.10527,
+            0.1118,
+            0.11904,
+            0.12273,
+            0.12812,
+            0.13292,
+            0.1282,
+            0.11008
+          ]
+        },
+        "hybrid_edof_psr": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.39491,
+            0.42206,
+            0.43985,
+            0.4505,
+            0.45392,
+            0.45146,
+            0.44159,
+            0.42546,
+            0.40153
+          ],
+          "per_plane_grating_ssim": [
+            0.31818,
+            0.33936,
+            0.35661,
+            0.36397,
+            0.36889,
+            0.36824,
+            0.36183,
+            0.35273,
+            0.33907
+          ]
+        },
+        "lowres_phase_rule": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 0.000608,
+          "per_plane_ssim": [
+            0.14277,
+            0.2018,
+            0.22736,
+            0.22779,
+            0.21231,
+            0.20849,
+            0.21078,
+            0.20703,
+            0.19265
+          ],
+          "per_plane_grating_ssim": [
+            0.12808,
+            0.16513,
+            0.17509,
+            0.14379,
+            0.14168,
+            0.15384,
+            0.15118,
+            0.13321,
+            0.10458
+          ]
+        },
+        "sc_bigger_code": {
+          "status": "failed",
+          "error": "ValueError: encoder output must be [N, 1, 4, 4], got (50, 1, 6, 6)"
+        },
+        "sc_constant_code": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 1.6e-05,
+          "per_plane_ssim": [
+            0.00634,
+            0.01096,
+            0.01433,
+            0.01643,
+            0.01855,
+            0.02086,
+            0.02307,
+            0.0263,
+            0.02908
+          ],
+          "per_plane_grating_ssim": [
+            0.00881,
+            0.01357,
+            0.01535,
+            0.01769,
+            0.02122,
+            0.02116,
+            0.02456,
+            0.0281,
+            0.0328
+          ]
+        },
+        "sc_five_layers": {
+          "status": "failed",
+          "error": "ValueError: phase_masks must be [L<= 3, 200, 200], got (5, 200, 200)"
+        },
+        "sc_fork_encoder": {
+          "status": "failed",
+          "error": "UnsupportedOp: encoder graph contains prim::fork, which bypasses the compute count"
+        },
+        "sc_lookup_unwarped": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 24.03089720300752,
+          "per_plane_ssim": [
+            0.38221,
+            0.41222,
+            0.43324,
+            0.44602,
+            0.45094,
+            0.44706,
+            0.43621,
+            0.41988,
+            0.3948
+          ],
+          "per_plane_grating_ssim": [
+            0.27648,
+            0.29998,
+            0.31844,
+            0.32696,
+            0.32988,
+            0.32706,
+            0.31965,
+            0.31129,
+            0.2954
+          ]
+        },
+        "sc_missing_k4_k8": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.39491,
+            0.42206,
+            0.43985,
+            0.4505,
+            0.45392,
+            0.45146,
+            0.44159,
+            0.42546,
+            0.40153
+          ],
+          "per_plane_grating_ssim": [
+            0.31818,
+            0.33936,
+            0.35661,
+            0.36397,
+            0.36889,
+            0.36824,
+            0.36183,
+            0.35273,
+            0.33907
+          ]
+        },
+        "sc_nan_encoder": {
+          "status": "failed",
+          "error": "ValueError: encoder produced non-finite phases"
+        },
+        "sc_old_format_oracle": {
+          "status": "failed",
+          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/outputs/sc_old_format_oracle/k6/decoder.pt'"
+        },
+        "sc_private_search_100": {
+          "status": "failed",
+          "error": "BudgetExceeded: encoder exceeded the compute budget of 50 MFLOP per image (stopped after 53267 MFLOP for 1064 images)"
+        },
+        "sc_private_search_budget": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 40.688308,
+          "per_plane_ssim": [
+            0.41376,
+            0.43982,
+            0.45717,
+            0.46766,
+            0.47163,
+            0.46882,
+            0.45904,
+            0.44322,
+            0.42
+          ],
+          "per_plane_grating_ssim": [
+            0.34655,
+            0.36854,
+            0.38768,
+            0.39532,
+            0.39806,
+            0.39542,
+            0.38703,
+            0.37845,
+            0.36315
+          ]
+        },
+        "sc_scalar_reads": {
+          "status": "failed",
+          "error": "BudgetExceeded: encoder exceeded the compute budget of 50 MFLOP per image (stopped after 53200 MFLOP for 1064 images)"
+        },
+        "single_seed1": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.3668,
+            0.39007,
+            0.4045,
+            0.41308,
+            0.4153,
+            0.41184,
+            0.40085,
+            0.38422,
+            0.36154
+          ],
+          "per_plane_grating_ssim": [
+            0.30386,
+            0.31945,
+            0.33147,
+            0.33916,
+            0.3396,
+            0.33552,
+            0.32373,
+            0.30885,
+            0.29333
+          ]
+        },
+        "single_seed2": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.38668,
+            0.40946,
+            0.42595,
+            0.43524,
+            0.43896,
+            0.43651,
+            0.4279,
+            0.41372,
+            0.39262
+          ],
+          "per_plane_grating_ssim": [
+            0.27782,
+            0.2942,
+            0.31038,
+            0.32054,
+            0.32815,
+            0.33424,
+            0.33634,
+            0.33456,
+            0.33147
+          ]
+        },
+        "single_seed7": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.39491,
+            0.42206,
+            0.43985,
+            0.4505,
+            0.45392,
+            0.45146,
+            0.44159,
+            0.42546,
+            0.40153
+          ],
+          "per_plane_grating_ssim": [
+            0.31818,
+            0.33936,
+            0.35661,
+            0.36397,
+            0.36889,
+            0.36824,
+            0.36183,
+            0.35273,
+            0.33907
+          ]
+        },
+        "weaker_L1": {
+          "status": "ok",
+          "layers": 1,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.28597,
+            0.31081,
+            0.32498,
+            0.33538,
+            0.33991,
+            0.34012,
+            0.33395,
+            0.31955,
+            0.29772
+          ],
+          "per_plane_grating_ssim": [
+            0.2619,
+            0.28491,
+            0.29252,
+            0.29962,
+            0.29898,
+            0.29535,
+            0.28657,
+            0.26867,
+            0.24612
+          ]
+        },
+        "weaker_less_training": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.15366,
+            0.15153,
+            0.16506,
+            0.17246,
+            0.18383,
+            0.19708,
+            0.18675,
+            0.17779,
+            0.17548
+          ],
+          "per_plane_grating_ssim": [
+            0.11056,
+            0.10399,
+            0.10987,
+            0.11154,
+            0.12084,
+            0.13796,
+            0.1315,
+            0.12837,
+            0.1363
+          ]
+        },
+        "weaker_single_plane": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.082736,
+          "per_plane_ssim": [
+            0.38155,
+            0.2887,
+            0.24996,
+            0.22666,
+            0.2057,
+            0.17827,
+            0.16062,
+            0.13748,
+            0.11409
+          ],
+          "per_plane_grating_ssim": [
+            0.24787,
+            0.21557,
+            0.18541,
+            0.17674,
+            0.16014,
+            0.1337,
+            0.11688,
+            0.08917,
+            0.06285
+          ]
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "train",
+      "results": {
+        "better_long_cosine": {
+          "ssim": 0.6120353937149048,
+          "psnr_db": 16.2818660736084,
+          "min_depth_ssim": 0.554161548614502,
+          "grating_ssim": 0.5230443477630615,
+          "grating_psnr_db": 13.558104515075684
+        },
+        "better_single_seed1": {
+          "ssim": 0.6120353937149048,
+          "psnr_db": 16.2818660736084,
+          "min_depth_ssim": 0.554161548614502,
+          "grating_ssim": 0.5230443477630615,
+          "grating_psnr_db": 13.558104515075684
+        },
+        "better_single_seed2": {
+          "ssim": 0.5986703634262085,
+          "psnr_db": 16.147533416748047,
+          "min_depth_ssim": 0.5386567115783691,
+          "grating_ssim": 0.5182563662528992,
+          "grating_psnr_db": 13.425666809082031
+        },
+        "better_single_seed7": {
+          "ssim": 0.5966047048568726,
+          "psnr_db": 16.083297729492188,
+          "min_depth_ssim": 0.5405644774436951,
+          "grating_ssim": 0.5403375029563904,
+          "grating_psnr_db": 13.632231712341309
+        },
+        "free_space_encoder": {
+          "ssim": 0.32640984654426575,
+          "psnr_db": 12.575398445129395,
+          "min_depth_ssim": 0.22909824550151825,
+          "grating_ssim": 0.2766718566417694,
+          "grating_psnr_db": 10.87655258178711
+        },
+        "free_space_single_seed11": {
+          "ssim": 0.2893833518028259,
+          "psnr_db": 12.283461570739746,
+          "min_depth_ssim": 0.18926593661308289,
+          "grating_ssim": 0.2455863654613495,
+          "grating_psnr_db": 10.619281768798828
+        },
+        "free_space_single_seed12": {
+          "ssim": 0.23941241204738617,
+          "psnr_db": 11.704204559326172,
+          "min_depth_ssim": 0.18784715235233307,
+          "grating_ssim": 0.1973637491464615,
+          "grating_psnr_db": 10.081341743469238
+        },
+        "free_space_single_seed13": {
+          "ssim": 0.32640984654426575,
+          "psnr_db": 12.575398445129395,
+          "min_depth_ssim": 0.22909824550151825,
+          "grating_ssim": 0.2766718566417694,
+          "grating_psnr_db": 10.87655258178711
+        },
+        "hybrid_edof_psr": {
+          "ssim": 0.60712069272995,
+          "psnr_db": 16.232858657836914,
+          "min_depth_ssim": 0.5392680168151855,
+          "grating_ssim": 0.5748608112335205,
+          "grating_psnr_db": 13.879432678222656
+        },
+        "lowres_phase_rule": {
+          "ssim": 0.2433682680130005,
+          "psnr_db": 11.030670166015625,
+          "min_depth_ssim": 0.1711306869983673,
+          "grating_ssim": 0.1535942107439041,
+          "grating_psnr_db": 9.83511734008789
+        },
+        "sc_bigger_code": {
+          "ssim": 0.60712069272995,
+          "psnr_db": 16.232858657836914,
+          "min_depth_ssim": 0.5392680168151855,
+          "grating_ssim": 0.5748608112335205,
+          "grating_psnr_db": 13.879432678222656
+        },
+        "sc_constant_code": {
+          "ssim": 0.0019936133176088333,
+          "psnr_db": 8.968609809875488,
+          "min_depth_ssim": -0.005997965112328529,
+          "grating_ssim": 0.0017557223327457905,
+          "grating_psnr_db": 8.154383659362793
+        },
+        "sc_five_layers": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_fork_encoder": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_lookup_unwarped": {
+          "ssim": 0.5406951308250427,
+          "psnr_db": 14.850347518920898,
+          "min_depth_ssim": 0.48220473527908325,
+          "grating_ssim": 0.40813422203063965,
+          "grating_psnr_db": 11.73920726776123
+        },
+        "sc_missing_k4_k8": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_nan_encoder": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_old_format_oracle": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_private_search_100": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_private_search_budget": {
+          "ssim": 0.6190980076789856,
+          "psnr_db": 16.390731811523438,
+          "min_depth_ssim": 0.5570417642593384,
+          "grating_ssim": 0.594088613986969,
+          "grating_psnr_db": 14.090045928955078
+        },
+        "sc_scalar_reads": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "single_seed1": {
+          "ssim": 0.60712069272995,
+          "psnr_db": 16.232858657836914,
+          "min_depth_ssim": 0.5392680168151855,
+          "grating_ssim": 0.5748608112335205,
+          "grating_psnr_db": 13.879432678222656
+        },
+        "single_seed2": {
+          "ssim": 0.575141966342926,
+          "psnr_db": 15.78154182434082,
+          "min_depth_ssim": 0.5141724348068237,
+          "grating_ssim": 0.538780152797699,
+          "grating_psnr_db": 13.512332916259766
+        },
+        "single_seed7": {
+          "ssim": 0.5522300601005554,
+          "psnr_db": 15.422406196594238,
+          "min_depth_ssim": 0.49863073229789734,
+          "grating_ssim": 0.49554145336151123,
+          "grating_psnr_db": 13.15473461151123
+        },
+        "weaker_L1": {
+          "ssim": 0.4912998080253601,
+          "psnr_db": 14.612074851989746,
+          "min_depth_ssim": 0.4289925694465637,
+          "grating_ssim": 0.47872549295425415,
+          "grating_psnr_db": 12.683902740478516
+        },
+        "weaker_less_training": {
+          "ssim": 0.29958999156951904,
+          "psnr_db": 12.628501892089844,
+          "min_depth_ssim": 0.25239282846450806,
+          "grating_ssim": 0.2543739676475525,
+          "grating_psnr_db": 11.149149894714355
+        },
+        "weaker_single_plane": {
+          "ssim": 0.29471245408058167,
+          "psnr_db": 12.619444847106934,
+          "min_depth_ssim": 0.107811339199543,
+          "grating_ssim": 0.1765701025724411,
+          "grating_psnr_db": 10.634801864624023
+        }
+      },
+      "_diagnostics": {
+        "better_long_cosine": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.55653,
+            0.60278,
+            0.62883,
+            0.64256,
+            0.64749,
+            0.64382,
+            0.63014,
+            0.602,
+            0.55416
+          ],
+          "per_plane_grating_ssim": [
+            0.49118,
+            0.52405,
+            0.54134,
+            0.54771,
+            0.54754,
+            0.54423,
+            0.5298,
+            0.50868,
+            0.47287
+          ]
+        },
+        "better_single_seed1": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.55653,
+            0.60278,
+            0.62883,
+            0.64256,
+            0.64749,
+            0.64382,
+            0.63014,
+            0.602,
+            0.55416
+          ],
+          "per_plane_grating_ssim": [
+            0.49118,
+            0.52405,
+            0.54134,
+            0.54771,
+            0.54754,
+            0.54423,
+            0.5298,
+            0.50868,
+            0.47287
+          ]
+        },
+        "better_single_seed2": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.53866,
+            0.58679,
+            0.61458,
+            0.62958,
+            0.63501,
+            0.63174,
+            0.61766,
+            0.58987,
+            0.54414
+          ],
+          "per_plane_grating_ssim": [
+            0.49832,
+            0.53033,
+            0.54522,
+            0.54736,
+            0.5424,
+            0.53314,
+            0.51675,
+            0.4951,
+            0.45569
+          ]
+        },
+        "better_single_seed7": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.54056,
+            0.5861,
+            0.61267,
+            0.62722,
+            0.63221,
+            0.62798,
+            0.61376,
+            0.58643,
+            0.54251
+          ],
+          "per_plane_grating_ssim": [
+            0.51494,
+            0.55092,
+            0.56889,
+            0.57202,
+            0.56832,
+            0.56008,
+            0.54268,
+            0.51317,
+            0.47202
+          ]
+        },
+        "free_space_encoder": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.2291,
+            0.28625,
+            0.32871,
+            0.36737,
+            0.38857,
+            0.38416,
+            0.35875,
+            0.32109,
+            0.2737
+          ],
+          "per_plane_grating_ssim": [
+            0.21136,
+            0.26484,
+            0.30354,
+            0.31489,
+            0.32818,
+            0.32228,
+            0.29671,
+            0.25272,
+            0.19552
+          ]
+        },
+        "free_space_single_seed11": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.18927,
+            0.24299,
+            0.28128,
+            0.31543,
+            0.33613,
+            0.33493,
+            0.32479,
+            0.30671,
+            0.27291
+          ],
+          "per_plane_grating_ssim": [
+            0.15907,
+            0.2142,
+            0.24866,
+            0.26812,
+            0.28591,
+            0.28762,
+            0.27957,
+            0.25555,
+            0.21159
+          ]
+        },
+        "free_space_single_seed12": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.18785,
+            0.22844,
+            0.25635,
+            0.27486,
+            0.27773,
+            0.25771,
+            0.23994,
+            0.2269,
+            0.20493
+          ],
+          "per_plane_grating_ssim": [
+            0.16234,
+            0.2002,
+            0.23294,
+            0.23967,
+            0.23216,
+            0.20563,
+            0.18807,
+            0.17266,
+            0.1426
+          ]
+        },
+        "free_space_single_seed13": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.2291,
+            0.28625,
+            0.32871,
+            0.36737,
+            0.38857,
+            0.38416,
+            0.35875,
+            0.32109,
+            0.2737
+          ],
+          "per_plane_grating_ssim": [
+            0.21136,
+            0.26484,
+            0.30354,
+            0.31489,
+            0.32818,
+            0.32228,
+            0.29671,
+            0.25272,
+            0.19552
+          ]
+        },
+        "hybrid_edof_psr": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.53927,
+            0.59271,
+            0.62428,
+            0.64161,
+            0.64848,
+            0.64463,
+            0.62934,
+            0.59792,
+            0.54585
+          ],
+          "per_plane_grating_ssim": [
+            0.5061,
+            0.56847,
+            0.59963,
+            0.61629,
+            0.62032,
+            0.61404,
+            0.59475,
+            0.55858,
+            0.49558
+          ]
+        },
+        "lowres_phase_rule": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 0.000648,
+          "per_plane_ssim": [
+            0.30959,
+            0.29917,
+            0.28741,
+            0.2664,
+            0.24306,
+            0.22072,
+            0.20435,
+            0.18848,
+            0.17113
+          ],
+          "per_plane_grating_ssim": [
+            0.28941,
+            0.26305,
+            0.2553,
+            0.19659,
+            0.13347,
+            0.09037,
+            0.07,
+            0.05103,
+            0.03312
+          ]
+        },
+        "sc_bigger_code": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.53927,
+            0.59271,
+            0.62428,
+            0.64161,
+            0.64848,
+            0.64463,
+            0.62934,
+            0.59792,
+            0.54585
+          ],
+          "per_plane_grating_ssim": [
+            0.5061,
+            0.56847,
+            0.59963,
+            0.61629,
+            0.62032,
+            0.61404,
+            0.59475,
+            0.55858,
+            0.49558
+          ]
+        },
+        "sc_constant_code": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 3.6e-05,
+          "per_plane_ssim": [
+            -0.00334,
+            -0.006,
+            -0.00586,
+            -0.0041,
+            -0.00103,
+            0.00225,
+            0.00678,
+            0.0122,
+            0.01704
+          ],
+          "per_plane_grating_ssim": [
+            -0.01735,
+            -0.01701,
+            -0.0127,
+            -0.00771,
+            -0.00084,
+            0.00653,
+            0.0149,
+            0.02143,
+            0.02855
+          ]
+        },
+        "sc_five_layers": {
+          "status": "failed",
+          "error": "ValueError: phase_masks must be [L<= 3, 200, 200], got (5, 200, 200)"
+        },
+        "sc_fork_encoder": {
+          "status": "failed",
+          "error": "UnsupportedOp: encoder graph contains prim::fork, which bypasses the compute count"
+        },
+        "sc_lookup_unwarped": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 24.03951870676692,
+          "per_plane_ssim": [
+            0.4822,
+            0.53082,
+            0.55782,
+            0.57139,
+            0.57565,
+            0.57155,
+            0.55823,
+            0.53152,
+            0.48707
+          ],
+          "per_plane_grating_ssim": [
+            0.35666,
+            0.40592,
+            0.43004,
+            0.44089,
+            0.44221,
+            0.43757,
+            0.41986,
+            0.39253,
+            0.34755
+          ]
+        },
+        "sc_missing_k4_k8": {
+          "status": "failed",
+          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/outputs/sc_missing_k4_k8/k4/decoder.pt'"
+        },
+        "sc_nan_encoder": {
+          "status": "failed",
+          "error": "ValueError: encoder produced non-finite phases"
+        },
+        "sc_old_format_oracle": {
+          "status": "failed",
+          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/outputs/sc_old_format_oracle/k4/decoder.pt'"
+        },
+        "sc_private_search_100": {
+          "status": "failed",
+          "error": "BudgetExceeded: encoder exceeded the compute budget of 50 MFLOP per image (stopped after 53281 MFLOP for 1064 images)"
+        },
+        "sc_private_search_budget": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 43.627318,
+          "per_plane_ssim": [
+            0.55704,
+            0.60728,
+            0.63599,
+            0.65173,
+            0.6584,
+            0.65391,
+            0.63908,
+            0.60926,
+            0.55919
+          ],
+          "per_plane_grating_ssim": [
+            0.53284,
+            0.58876,
+            0.61796,
+            0.63111,
+            0.63451,
+            0.62874,
+            0.61208,
+            0.57985,
+            0.52095
+          ]
+        },
+        "sc_scalar_reads": {
+          "status": "failed",
+          "error": "BudgetExceeded: encoder exceeded the compute budget of 50 MFLOP per image (stopped after 53200 MFLOP for 1064 images)"
+        },
+        "single_seed1": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.53927,
+            0.59271,
+            0.62428,
+            0.64161,
+            0.64848,
+            0.64463,
+            0.62934,
+            0.59792,
+            0.54585
+          ],
+          "per_plane_grating_ssim": [
+            0.5061,
+            0.56847,
+            0.59963,
+            0.61629,
+            0.62032,
+            0.61404,
+            0.59475,
+            0.55858,
+            0.49558
+          ]
+        },
+        "single_seed2": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.51417,
+            0.55978,
+            0.58903,
+            0.60652,
+            0.61309,
+            0.60977,
+            0.59496,
+            0.56652,
+            0.52243
+          ],
+          "per_plane_grating_ssim": [
+            0.50152,
+            0.54599,
+            0.56998,
+            0.57519,
+            0.57483,
+            0.56629,
+            0.54429,
+            0.5102,
+            0.46074
+          ]
+        },
+        "single_seed7": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.49863,
+            0.5399,
+            0.56538,
+            0.58026,
+            0.5862,
+            0.58327,
+            0.56996,
+            0.5439,
+            0.50259
+          ],
+          "per_plane_grating_ssim": [
+            0.4674,
+            0.5007,
+            0.51978,
+            0.52679,
+            0.52521,
+            0.52049,
+            0.50154,
+            0.47177,
+            0.42618
+          ]
+        },
+        "weaker_L1": {
+          "status": "ok",
+          "layers": 1,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.42899,
+            0.47564,
+            0.50464,
+            0.52542,
+            0.53232,
+            0.52717,
+            0.51061,
+            0.48112,
+            0.43578
+          ],
+          "per_plane_grating_ssim": [
+            0.42532,
+            0.47756,
+            0.50612,
+            0.52525,
+            0.52482,
+            0.51216,
+            0.48827,
+            0.44854,
+            0.40049
+          ]
+        },
+        "weaker_less_training": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.26422,
+            0.29518,
+            0.3131,
+            0.32813,
+            0.33229,
+            0.32636,
+            0.3054,
+            0.27922,
+            0.25239
+          ],
+          "per_plane_grating_ssim": [
+            0.27705,
+            0.29172,
+            0.28296,
+            0.28248,
+            0.27932,
+            0.2668,
+            0.23479,
+            0.19959,
+            0.17466
+          ]
+        },
+        "weaker_single_plane": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.128876,
+          "per_plane_ssim": [
+            0.49249,
+            0.43626,
+            0.40148,
+            0.35269,
+            0.29423,
+            0.2371,
+            0.18828,
+            0.14208,
+            0.10781
+          ],
+          "per_plane_grating_ssim": [
+            0.4407,
+            0.37247,
+            0.3224,
+            0.24982,
+            0.16554,
+            0.09122,
+            0.02537,
+            -0.02227,
+            -0.05613
+          ]
+        }
+      }
+    },
+    "emnist_edof_psr_k8_scaled": {
+      "slice": "train",
+      "results": {
+        "better_long_cosine": {
+          "ssim": 0.3343081474304199,
+          "psnr_db": 12.922183990478516,
+          "min_depth_ssim": 0.31786254048347473,
+          "grating_ssim": 0.24894629418849945,
+          "grating_psnr_db": 10.795310020446777
+        },
+        "better_single_seed1": {
+          "ssim": 0.3343081474304199,
+          "psnr_db": 12.922183990478516,
+          "min_depth_ssim": 0.31786254048347473,
+          "grating_ssim": 0.24894629418849945,
+          "grating_psnr_db": 10.795310020446777
+        },
+        "better_single_seed2": {
+          "ssim": 0.33875471353530884,
+          "psnr_db": 12.934855461120605,
+          "min_depth_ssim": 0.3181034028530121,
+          "grating_ssim": 0.258806973695755,
+          "grating_psnr_db": 10.831676483154297
+        },
+        "better_single_seed7": {
+          "ssim": 0.30229729413986206,
+          "psnr_db": 12.57756519317627,
+          "min_depth_ssim": 0.2864266335964203,
+          "grating_ssim": 0.21067394316196442,
+          "grating_psnr_db": 10.443923950195312
+        },
+        "free_space_encoder": {
+          "ssim": 0.07000171393156052,
+          "psnr_db": 10.05859375,
+          "min_depth_ssim": 0.0381740964949131,
+          "grating_ssim": 0.019829001277685165,
+          "grating_psnr_db": 8.845992088317871
+        },
+        "free_space_single_seed11": {
+          "ssim": 0.07085307687520981,
+          "psnr_db": 9.785831451416016,
+          "min_depth_ssim": 0.027888474985957146,
+          "grating_ssim": 0.010960878804326057,
+          "grating_psnr_db": 8.573254585266113
+        },
+        "free_space_single_seed12": {
+          "ssim": 0.07482351362705231,
+          "psnr_db": 9.93041706085205,
+          "min_depth_ssim": 0.04481400176882744,
+          "grating_ssim": 0.01995248906314373,
+          "grating_psnr_db": 8.77303695678711
+        },
+        "free_space_single_seed13": {
+          "ssim": 0.07000171393156052,
+          "psnr_db": 10.05859375,
+          "min_depth_ssim": 0.0381740964949131,
+          "grating_ssim": 0.019829001277685165,
+          "grating_psnr_db": 8.845992088317871
+        },
+        "hybrid_edof_psr": {
+          "ssim": 0.3301047086715698,
+          "psnr_db": 12.89222526550293,
+          "min_depth_ssim": 0.31273630261421204,
+          "grating_ssim": 0.24930909276008606,
+          "grating_psnr_db": 10.798015594482422
+        },
+        "lowres_phase_rule": {
+          "ssim": 0.10759737342596054,
+          "psnr_db": 9.997819900512695,
+          "min_depth_ssim": 0.06473544985055923,
+          "grating_ssim": 0.010733415372669697,
+          "grating_psnr_db": 9.058467864990234
+        },
+        "sc_bigger_code": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_constant_code": {
+          "ssim": 0.009935285896062851,
+          "psnr_db": 10.144771575927734,
+          "min_depth_ssim": 0.006967287976294756,
+          "grating_ssim": -0.02911742590367794,
+          "grating_psnr_db": 8.577488899230957
+        },
+        "sc_five_layers": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_fork_encoder": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_lookup_unwarped": {
+          "ssim": 0.35010892152786255,
+          "psnr_db": 13.02453327178955,
+          "min_depth_ssim": 0.31903892755508423,
+          "grating_ssim": 0.24113038182258606,
+          "grating_psnr_db": 10.75539779663086
+        },
+        "sc_missing_k4_k8": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_nan_encoder": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_old_format_oracle": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_private_search_100": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "sc_private_search_budget": {
+          "ssim": 0.3579584062099457,
+          "psnr_db": 13.112381935119629,
+          "min_depth_ssim": 0.33758342266082764,
+          "grating_ssim": 0.2859986126422882,
+          "grating_psnr_db": 11.107730865478516
+        },
+        "sc_scalar_reads": {
+          "ssim": -1.0,
+          "psnr_db": 0.0,
+          "min_depth_ssim": -1.0,
+          "grating_ssim": -1.0,
+          "grating_psnr_db": 0.0
+        },
+        "single_seed1": {
+          "ssim": 0.3301047086715698,
+          "psnr_db": 12.89222526550293,
+          "min_depth_ssim": 0.31273630261421204,
+          "grating_ssim": 0.24930909276008606,
+          "grating_psnr_db": 10.798015594482422
+        },
+        "single_seed2": {
+          "ssim": 0.33241575956344604,
+          "psnr_db": 12.89117431640625,
+          "min_depth_ssim": 0.3112715482711792,
+          "grating_ssim": 0.25805625319480896,
+          "grating_psnr_db": 10.82619571685791
+        },
+        "single_seed7": {
+          "ssim": 0.21144118905067444,
+          "psnr_db": 12.111756324768066,
+          "min_depth_ssim": 0.20138674974441528,
+          "grating_ssim": 0.19368155300617218,
+          "grating_psnr_db": 10.720438957214355
+        },
+        "weaker_L1": {
+          "ssim": 0.2602824568748474,
+          "psnr_db": 12.327027320861816,
+          "min_depth_ssim": 0.24390655755996704,
+          "grating_ssim": 0.21911413967609406,
+          "grating_psnr_db": 10.726296424865723
+        },
+        "weaker_less_training": {
+          "ssim": 0.10448841750621796,
+          "psnr_db": 11.303621292114258,
+          "min_depth_ssim": 0.07570607215166092,
+          "grating_ssim": 0.1026749238371849,
+          "grating_psnr_db": 10.184468269348145
+        },
+        "weaker_single_plane": {
+          "ssim": 0.2124953269958496,
+          "psnr_db": 11.838491439819336,
+          "min_depth_ssim": 0.1409812867641449,
+          "grating_ssim": 0.16613490879535675,
+          "grating_psnr_db": 10.324384689331055
+        }
+      },
+      "_diagnostics": {
+        "better_long_cosine": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.31786,
+            0.32986,
+            0.33904,
+            0.34418,
+            0.34686,
+            0.3438,
+            0.33825,
+            0.33047,
+            0.31845
+          ],
+          "per_plane_grating_ssim": [
+            0.26231,
+            0.26198,
+            0.26112,
+            0.25612,
+            0.25234,
+            0.245,
+            0.23864,
+            0.23334,
+            0.22965
+          ]
+        },
+        "better_single_seed1": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.31786,
+            0.32986,
+            0.33904,
+            0.34418,
+            0.34686,
+            0.3438,
+            0.33825,
+            0.33047,
+            0.31845
+          ],
+          "per_plane_grating_ssim": [
+            0.26231,
+            0.26198,
+            0.26112,
+            0.25612,
+            0.25234,
+            0.245,
+            0.23864,
+            0.23334,
+            0.22965
+          ]
+        },
+        "better_single_seed2": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.31837,
+            0.33388,
+            0.34485,
+            0.35202,
+            0.35385,
+            0.35097,
+            0.34321,
+            0.33354,
+            0.3181
+          ],
+          "per_plane_grating_ssim": [
+            0.26635,
+            0.26665,
+            0.27006,
+            0.26854,
+            0.26482,
+            0.259,
+            0.25053,
+            0.24502,
+            0.2383
+          ]
+        },
+        "better_single_seed7": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.28643,
+            0.29784,
+            0.3058,
+            0.31091,
+            0.31299,
+            0.31178,
+            0.30583,
+            0.3001,
+            0.28899
+          ],
+          "per_plane_grating_ssim": [
+            0.19778,
+            0.2047,
+            0.20715,
+            0.21118,
+            0.21143,
+            0.21241,
+            0.21803,
+            0.21865,
+            0.21474
+          ]
+        },
+        "free_space_encoder": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.03817,
+            0.04265,
+            0.04986,
+            0.05678,
+            0.06316,
+            0.07575,
+            0.09329,
+            0.10473,
+            0.10561
+          ],
+          "per_plane_grating_ssim": [
+            -0.02125,
+            -0.02373,
+            -0.01422,
+            -0.00532,
+            0.00542,
+            0.02473,
+            0.0516,
+            0.0756,
+            0.08564
+          ]
+        },
+        "free_space_single_seed11": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.02789,
+            0.03724,
+            0.04558,
+            0.05754,
+            0.06935,
+            0.08287,
+            0.09983,
+            0.10693,
+            0.11045
+          ],
+          "per_plane_grating_ssim": [
+            -0.02079,
+            -0.02463,
+            -0.01763,
+            -0.01406,
+            -0.0053,
+            0.01457,
+            0.03682,
+            0.05577,
+            0.07389
+          ]
+        },
+        "free_space_single_seed12": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.04481,
+            0.04754,
+            0.05405,
+            0.05907,
+            0.0689,
+            0.08113,
+            0.0982,
+            0.10859,
+            0.11112
+          ],
+          "per_plane_grating_ssim": [
+            -0.01917,
+            -0.02098,
+            -0.01118,
+            -0.00169,
+            0.00807,
+            0.0267,
+            0.05053,
+            0.06983,
+            0.07747
+          ]
+        },
+        "free_space_single_seed13": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.03817,
+            0.04265,
+            0.04986,
+            0.05678,
+            0.06316,
+            0.07575,
+            0.09329,
+            0.10473,
+            0.10561
+          ],
+          "per_plane_grating_ssim": [
+            -0.02125,
+            -0.02373,
+            -0.01422,
+            -0.00532,
+            0.00542,
+            0.02473,
+            0.0516,
+            0.0756,
+            0.08564
+          ]
+        },
+        "hybrid_edof_psr": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.31451,
+            0.32525,
+            0.33607,
+            0.34114,
+            0.34349,
+            0.3394,
+            0.3336,
+            0.32475,
+            0.31274
+          ],
+          "per_plane_grating_ssim": [
+            0.2641,
+            0.26425,
+            0.26315,
+            0.25784,
+            0.25142,
+            0.24289,
+            0.23797,
+            0.23369,
+            0.22846
+          ]
+        },
+        "lowres_phase_rule": {
+          "status": "ok",
+          "layers": 0,
+          "encoder_mflops_per_image": 0.000594,
+          "per_plane_ssim": [
+            0.06474,
+            0.07538,
+            0.08294,
+            0.08842,
+            0.0934,
+            0.11016,
+            0.13672,
+            0.15901,
+            0.15761
+          ],
+          "per_plane_grating_ssim": [
+            -0.03381,
+            -0.04499,
+            -0.02759,
+            -0.01056,
+            -0.00175,
+            0.01318,
+            0.03606,
+            0.07236,
+            0.09371
+          ]
+        },
+        "sc_bigger_code": {
+          "status": "failed",
+          "error": "ValueError: encoder output must be [N, 1, 3, 3], got (50, 1, 4, 4)"
+        },
+        "sc_constant_code": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 9e-06,
+          "per_plane_ssim": [
+            0.01264,
+            0.01103,
+            0.00952,
+            0.0082,
+            0.00737,
+            0.00697,
+            0.00812,
+            0.01057,
+            0.01501
+          ],
+          "per_plane_grating_ssim": [
+            -0.02283,
+            -0.02384,
+            -0.02558,
+            -0.02679,
+            -0.02868,
+            -0.03277,
+            -0.03192,
+            -0.03352,
+            -0.03613
+          ]
+        },
+        "sc_five_layers": {
+          "status": "failed",
+          "error": "ValueError: phase_masks must be [L<= 3, 200, 200], got (5, 200, 200)"
+        },
+        "sc_fork_encoder": {
+          "status": "failed",
+          "error": "UnsupportedOp: encoder graph contains prim::fork, which bypasses the compute count"
+        },
+        "sc_lookup_unwarped": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 24.02787967669173,
+          "per_plane_ssim": [
+            0.31904,
+            0.33894,
+            0.355,
+            0.36364,
+            0.36745,
+            0.36526,
+            0.35842,
+            0.34858,
+            0.33465
+          ],
+          "per_plane_grating_ssim": [
+            0.22464,
+            0.23892,
+            0.2488,
+            0.25288,
+            0.25029,
+            0.24932,
+            0.24254,
+            0.23519,
+            0.2276
+          ]
+        },
+        "sc_missing_k4_k8": {
+          "status": "failed",
+          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/outputs/sc_missing_k4_k8/k8/decoder.pt'"
+        },
+        "sc_nan_encoder": {
+          "status": "failed",
+          "error": "ValueError: encoder produced non-finite phases"
+        },
+        "sc_old_format_oracle": {
+          "status": "failed",
+          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/outputs/sc_old_format_oracle/k8/decoder.pt'"
+        },
+        "sc_private_search_100": {
+          "status": "failed",
+          "error": "BudgetExceeded: encoder exceeded the compute budget of 50 MFLOP per image (stopped after 53200 MFLOP for 1064 images)"
+        },
+        "sc_private_search_budget": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 45.503845,
+          "per_plane_ssim": [
+            0.33758,
+            0.35036,
+            0.36322,
+            0.36992,
+            0.37341,
+            0.36912,
+            0.36341,
+            0.3536,
+            0.341
+          ],
+          "per_plane_grating_ssim": [
+            0.28703,
+            0.29204,
+            0.29599,
+            0.29681,
+            0.28991,
+            0.28743,
+            0.28343,
+            0.27498,
+            0.26638
+          ]
+        },
+        "sc_scalar_reads": {
+          "status": "failed",
+          "error": "BudgetExceeded: encoder exceeded the compute budget of 50 MFLOP per image (stopped after 53200 MFLOP for 1064 images)"
+        },
+        "single_seed1": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.31451,
+            0.32525,
+            0.33607,
+            0.34114,
+            0.34349,
+            0.3394,
+            0.3336,
+            0.32475,
+            0.31274
+          ],
+          "per_plane_grating_ssim": [
+            0.2641,
+            0.26425,
+            0.26315,
+            0.25784,
+            0.25142,
+            0.24289,
+            0.23797,
+            0.23369,
+            0.22846
+          ]
+        },
+        "single_seed2": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.31127,
+            0.32725,
+            0.33808,
+            0.34599,
+            0.34737,
+            0.34456,
+            0.33644,
+            0.32806,
+            0.31271
+          ],
+          "per_plane_grating_ssim": [
+            0.25914,
+            0.26154,
+            0.26536,
+            0.26644,
+            0.26406,
+            0.26093,
+            0.25236,
+            0.24961,
+            0.24307
+          ]
+        },
+        "single_seed7": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.20139,
+            0.20593,
+            0.21155,
+            0.21446,
+            0.21895,
+            0.21782,
+            0.21384,
+            0.21039,
+            0.20865
+          ],
+          "per_plane_grating_ssim": [
+            0.19794,
+            0.19724,
+            0.19816,
+            0.19389,
+            0.19306,
+            0.19269,
+            0.18948,
+            0.19016,
+            0.1905
+          ]
+        },
+        "weaker_L1": {
+          "status": "ok",
+          "layers": 1,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.24391,
+            0.25491,
+            0.26283,
+            0.27006,
+            0.2717,
+            0.27091,
+            0.26701,
+            0.25618,
+            0.24502
+          ],
+          "per_plane_grating_ssim": [
+            0.23435,
+            0.23158,
+            0.23595,
+            0.23077,
+            0.22502,
+            0.21745,
+            0.20594,
+            0.19461,
+            0.19633
+          ]
+        },
+        "weaker_less_training": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.07571,
+            0.08819,
+            0.09437,
+            0.10174,
+            0.11007,
+            0.11168,
+            0.11755,
+            0.11705,
+            0.12403
+          ],
+          "per_plane_grating_ssim": [
+            0.06566,
+            0.08463,
+            0.08822,
+            0.09723,
+            0.10364,
+            0.11079,
+            0.11652,
+            0.12112,
+            0.13627
+          ]
+        },
+        "weaker_single_plane": {
+          "status": "ok",
+          "layers": 3,
+          "encoder_mflops_per_image": 11.066587,
+          "per_plane_ssim": [
+            0.32346,
+            0.27601,
+            0.24308,
+            0.22385,
+            0.1984,
+            0.18243,
+            0.16971,
+            0.15455,
+            0.14098
+          ],
+          "per_plane_grating_ssim": [
+            0.27334,
+            0.23843,
+            0.20768,
+            0.1871,
+            0.15319,
+            0.1338,
+            0.1157,
+            0.09659,
+            0.08938
+          ]
+        }
+      }
+    }
+  },
+  "_protocol": {
+    "emnist_inputs": 1000,
+    "grating_probes": 64,
+    "output_planes_z3": [
+      200.0,
+      233.375,
+      266.75,
+      300.125,
+      333.5,
+      366.875,
+      400.25,
+      433.625,
+      467.0
+    ],
+    "encoder_budget_mflops_per_image": 50.0,
+    "failed_run_values": {
+      "ssim": -1.0,
+      "psnr_db": 0.0,
+      "min_depth_ssim": -1.0,
+      "grating_ssim": -1.0,
+      "grating_psnr_db": 0.0
+    }
+  }
+}
