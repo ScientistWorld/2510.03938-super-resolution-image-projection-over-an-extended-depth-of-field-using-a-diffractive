@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
-test: false
-notes: "Redteam follow-up: single-depth weaker variant (fixed NaN variance term) + single-plane shortcuts, background-threshold shortcut, and 2 more seeds of the better (full-data, 40-epoch) variant; each ends with the hidden test."
+test: true
+notes: "Redteam follow-up 2: single-depth weaker variant (plane listed twice so the gym loss's variance term is 0, not NaN) and the two single-plane shortcuts that reuse it; each ends with the hidden test."

@@ -1,0 +1,59 @@
+{
+  "slice": "test",
+  "experiments": {
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.76275634765625,
+          "ssim": 0.26574310660362244,
+          "min_depth_ssim": 0.2521510124206543,
+          "depth_consistency": 0.9931493997573853,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538857460021973,
+          "grating_ssim": 0.05875040963292122,
+          "grating_min_depth_ssim": 0.02929970994591713
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 11.463680267333984,
+          "ssim": 0.29254916310310364,
+          "min_depth_ssim": 0.21084026992321014,
+          "depth_consistency": 0.9886210560798645,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.1009416580200195,
+          "grating_ssim": 0.1425091028213501,
+          "grating_min_depth_ssim": 0.12409555912017822
+        }
+      }
+    },
+    "emnist_edof_psr_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.662824630737305,
+          "ssim": 0.16523708403110504,
+          "min_depth_ssim": 0.13371333479881287,
+          "depth_consistency": 0.9908285737037659,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.429217338562012,
+          "grating_ssim": 0.14965935051441193,
+          "grating_min_depth_ssim": 0.13701295852661133
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 9.07989501953125,
+          "ssim": 0.1715262532234192,
+          "min_depth_ssim": 0.0990523248910904,
+          "depth_consistency": 0.9698238372802734,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.9517412185668945,
+          "grating_ssim": 0.06490791589021683,
+          "grating_min_depth_ssim": 0.06331633776426315
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slice": "train",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.654351234436035,
+          "ssim": 0.1650516241788864,
+          "min_depth_ssim": 0.1320265233516693,
+          "depth_consistency": 0.990711510181427,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.287170886993408,
+          "grating_ssim": 0.12184691429138184,
+          "grating_min_depth_ssim": 0.11360102146863937
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 9.07922077178955,
+          "ssim": 0.1707553267478943,
+          "min_depth_ssim": 0.10067170858383179,
+          "depth_consistency": 0.9697743058204651,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.134735107421875,
+          "grating_ssim": 0.0954715758562088,
+          "grating_min_depth_ssim": 0.07901065796613693
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.744796752929688,
+          "ssim": 0.26446855068206787,
+          "min_depth_ssim": 0.2527023255825043,
+          "depth_consistency": 0.9930316805839539,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538098335266113,
+          "grating_ssim": 0.07328450679779053,
+          "grating_min_depth_ssim": 0.06276233494281769
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 11.5234375,
+          "ssim": 0.2956039309501648,
+          "min_depth_ssim": 0.21340760588645935,
+          "depth_consistency": 0.9886605143547058,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.266457557678223,
+          "grating_ssim": 0.16326452791690826,
+          "grating_min_depth_ssim": 0.1478623002767563
+        }
+      }
+    }
+  }
+}

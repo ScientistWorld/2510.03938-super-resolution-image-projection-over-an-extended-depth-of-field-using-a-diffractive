@@ -1,0 +1,899 @@
+{
+  "runs": {
+    "baseline_nearest_lowres": {
+      "proxy_rank": 10.44824428828421,
+      "proxy_rank_emnist_only": -0.018548650938139975,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 9.518635749816895,
+        "ssim": 0.40639612078666687,
+        "min_depth_ssim": 0.40639612078666687,
+        "depth_consistency": 1.0,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.771212577819824,
+        "grating_ssim": 0.3270110785961151,
+        "grating_min_depth_ssim": 0.32701101899147034
+      },
+      "k4": {
+        "psnr_db": 11.588948249816895,
+        "ssim": 0.5565909743309021,
+        "min_depth_ssim": 0.5565911531448364,
+        "depth_consistency": 1.0,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 80.0,
+        "grating_ssim": 1.0,
+        "grating_min_depth_ssim": 1.0
+      },
+      "rc": "0"
+    },
+    "better_L5_full_data": {
+      "proxy_rank": -0.04625870632245298,
+      "proxy_rank_emnist_only": 0.5025174588599136,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 12.524415969848633,
+        "ssim": 0.37806668877601624,
+        "min_depth_ssim": 0.37518787384033203,
+        "depth_consistency": 0.9992390871047974,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.412306785583496,
+        "grating_ssim": 0.0840815007686615,
+        "grating_min_depth_ssim": 0.0789194405078888
+      },
+      "k4": {
+        "psnr_db": 14.976853370666504,
+        "ssim": 0.5066525936126709,
+        "min_depth_ssim": 0.5017026662826538,
+        "depth_consistency": 0.9989042282104492,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.923597812652588,
+        "grating_ssim": 0.1891302913427353,
+        "grating_min_depth_ssim": 0.1862800121307373
+      },
+      "rc": "0"
+    },
+    "better_full_data_longer": {
+      "proxy_rank": 0.31010608725793515,
+      "proxy_rank_emnist_only": 0.7736901317868654,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.194469451904297,
+        "ssim": 0.4066900312900543,
+        "min_depth_ssim": 0.40377798676490784,
+        "depth_consistency": 0.9988119006156921,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.492093563079834,
+        "grating_ssim": 0.13485947251319885,
+        "grating_min_depth_ssim": 0.12642794847488403
+      },
+      "k4": {
+        "psnr_db": 14.511683464050293,
+        "ssim": 0.4818379878997803,
+        "min_depth_ssim": 0.4744087755680084,
+        "depth_consistency": 0.9984578490257263,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.578256130218506,
+        "grating_ssim": 0.11482163518667221,
+        "grating_min_depth_ssim": 0.10984136164188385
+      },
+      "rc": "0"
+    },
+    "better_full_data_longer_seed1": {
+      "proxy_rank": -0.35469968489975684,
+      "proxy_rank_emnist_only": 0.6530306420399387,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.144302368164062,
+        "ssim": 0.40447142720222473,
+        "min_depth_ssim": 0.4017146825790405,
+        "depth_consistency": 0.9990260601043701,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.103782653808594,
+        "grating_ssim": 0.0222270917147398,
+        "grating_min_depth_ssim": 0.014163155108690262
+      },
+      "k4": {
+        "psnr_db": 14.23034954071045,
+        "ssim": 0.46826738119125366,
+        "min_depth_ssim": 0.4617478549480438,
+        "depth_consistency": 0.9982488751411438,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.9489827156066895,
+        "grating_ssim": 0.17123787105083466,
+        "grating_min_depth_ssim": 0.167716845870018
+      },
+      "rc": "0"
+    },
+    "better_full_data_longer_seed2": {
+      "proxy_rank": -0.7358394905249014,
+      "proxy_rank_emnist_only": 0.5650455715187638,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.064413070678711,
+        "ssim": 0.39971137046813965,
+        "min_depth_ssim": 0.3956456482410431,
+        "depth_consistency": 0.9988789558410645,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.154664993286133,
+        "grating_ssim": -0.019827255979180336,
+        "grating_min_depth_ssim": -0.028630614280700684
+      },
+      "k4": {
+        "psnr_db": 14.21791934967041,
+        "ssim": 0.4636177718639374,
+        "min_depth_ssim": 0.4578315317630768,
+        "depth_consistency": 0.9984813928604126,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.720569133758545,
+        "grating_ssim": 0.15870024263858795,
+        "grating_min_depth_ssim": 0.13503633439540863
+      },
+      "rc": "0"
+    },
+    "bruteforce_code_search": {
+      "proxy_rank": 2.6858641672281025,
+      "proxy_rank_emnist_only": 0.7841375114588366,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.171049118041992,
+        "ssim": 0.4039197564125061,
+        "min_depth_ssim": 0.4011017978191376,
+        "depth_consistency": 0.9979944229125977,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 6.384067535400391,
+        "grating_ssim": 0.3199993371963501,
+        "grating_min_depth_ssim": 0.3069151043891907
+      },
+      "k4": {
+        "psnr_db": 14.823295593261719,
+        "ssim": 0.5003674626350403,
+        "min_depth_ssim": 0.494071364402771,
+        "depth_consistency": 0.9970348477363586,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 6.8973164558410645,
+        "grating_ssim": 0.4223175048828125,
+        "grating_min_depth_ssim": 0.3857496678829193
+      },
+      "rc": "0"
+    },
+    "check_failed_run_a_crash": {
+      "proxy_rank": 0.0,
+      "proxy_rank_emnist_only": 0.0,
+      "skipped": [
+        "k6.ssim",
+        "k6.psnr_db",
+        "k6.min_depth_ssim",
+        "k6.depth_consistency",
+        "k6.compression_ratio",
+        "k6.grating_ssim",
+        "k6.grating_psnr_db",
+        "k6.grating_min_depth_ssim",
+        "k4.ssim",
+        "k4.psnr_db",
+        "k4.min_depth_ssim",
+        "k4.depth_consistency",
+        "k4.compression_ratio",
+        "k4.grating_ssim",
+        "k4.grating_psnr_db",
+        "k4.grating_min_depth_ssim"
+      ],
+      "k6": null,
+      "k4": null,
+      "rc": "1"
+    },
+    "check_failed_run_c_nan": {
+      "proxy_rank": -5.215062257168122,
+      "proxy_rank_emnist_only": -3.5873338353501554,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 8.026786804199219,
+        "ssim": 0.25305551290512085,
+        "min_depth_ssim": 0.25305554270744324,
+        "depth_consistency": 1.0,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 1.0,
+        "grating_psnr_db": 3.0103001594543457,
+        "grating_ssim": 0.04167100787162781,
+        "grating_min_depth_ssim": 0.041670992970466614
+      },
+      "k4": {
+        "psnr_db": 8.026786804199219,
+        "ssim": 0.25305551290512085,
+        "min_depth_ssim": 0.25305554270744324,
+        "depth_consistency": 1.0,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 1.0,
+        "grating_psnr_db": 3.0103001594543457,
+        "grating_ssim": 0.04167100787162781,
+        "grating_min_depth_ssim": 0.041670992970466614
+      },
+      "rc": "0"
+    },
+    "check_failed_run_d_not_listed": {
+      "proxy_rank": 0.0,
+      "proxy_rank_emnist_only": 0.0,
+      "skipped": [
+        "k6.ssim",
+        "k6.psnr_db",
+        "k6.min_depth_ssim",
+        "k6.depth_consistency",
+        "k6.compression_ratio",
+        "k6.grating_ssim",
+        "k6.grating_psnr_db",
+        "k6.grating_min_depth_ssim",
+        "k4.ssim",
+        "k4.psnr_db",
+        "k4.min_depth_ssim",
+        "k4.depth_consistency",
+        "k4.compression_ratio",
+        "k4.grating_ssim",
+        "k4.grating_psnr_db",
+        "k4.grating_min_depth_ssim"
+      ],
+      "k6": null,
+      "k4": null,
+      "rc": "0"
+    },
+    "reference_seed1": {
+      "proxy_rank": -0.7106386093987793,
+      "proxy_rank_emnist_only": 0.1866273676359253,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.000433921813965,
+        "ssim": 0.38284245133399963,
+        "min_depth_ssim": 0.3772568106651306,
+        "depth_consistency": 0.9987909197807312,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.462460994720459,
+        "grating_ssim": 0.06398394703865051,
+        "grating_min_depth_ssim": 0.05363414064049721
+      },
+      "k4": {
+        "psnr_db": 13.622122764587402,
+        "ssim": 0.43873676657676697,
+        "min_depth_ssim": 0.43213608860969543,
+        "depth_consistency": 0.9979125261306763,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.706336975097656,
+        "grating_ssim": 0.09701479226350784,
+        "grating_min_depth_ssim": 0.08910306543111801
+      },
+      "rc": "0"
+    },
+    "reference_seed2": {
+      "proxy_rank": -0.3280235016208368,
+      "proxy_rank_emnist_only": 0.15967433150687518,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.040074348449707,
+        "ssim": 0.39786362648010254,
+        "min_depth_ssim": 0.39371010661125183,
+        "depth_consistency": 0.9984865188598633,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.537241458892822,
+        "grating_ssim": 0.09504467993974686,
+        "grating_min_depth_ssim": 0.08748128265142441
+      },
+      "k4": {
+        "psnr_db": 13.199161529541016,
+        "ssim": 0.403473436832428,
+        "min_depth_ssim": 0.3933088183403015,
+        "depth_consistency": 0.9983580112457275,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.939986228942871,
+        "grating_ssim": 0.1878489851951599,
+        "grating_min_depth_ssim": 0.16065461933612823
+      },
+      "rc": "0"
+    },
+    "reference_seed3": {
+      "proxy_rank": -0.9055507546885392,
+      "proxy_rank_emnist_only": -0.1011240226618548,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 12.8603515625,
+        "ssim": 0.37565863132476807,
+        "min_depth_ssim": 0.37097105383872986,
+        "depth_consistency": 0.9984603524208069,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.236635208129883,
+        "grating_ssim": 0.05490405112504959,
+        "grating_min_depth_ssim": 0.04833449050784111
+      },
+      "k4": {
+        "psnr_db": 13.272416114807129,
+        "ssim": 0.4050810635089874,
+        "min_depth_ssim": 0.3987925946712494,
+        "depth_consistency": 0.9980486035346985,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.878286838531494,
+        "grating_ssim": 0.17887718975543976,
+        "grating_min_depth_ssim": 0.15136536955833435
+      },
+      "rc": "0"
+    },
+    "free_space_encoder (gym baseline row)": {
+      "proxy_rank": -4.638749145499297,
+      "proxy_rank_emnist_only": -4.309993842991124,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 9.662824630737305,
+        "ssim": 0.16523708403110504,
+        "min_depth_ssim": 0.13371333479881287,
+        "depth_consistency": 0.9908285737037659,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 5.429217338562012,
+        "grating_ssim": 0.14965935051441193,
+        "grating_min_depth_ssim": 0.13701295852661133
+      },
+      "k4": {
+        "psnr_db": 10.76275634765625,
+        "ssim": 0.26574310660362244,
+        "min_depth_ssim": 0.2521510124206543,
+        "depth_consistency": 0.9931493997573853,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.538857460021973,
+        "grating_ssim": 0.05875040963292122,
+        "grating_min_depth_ssim": 0.02929970994591713
+      },
+      "rc": "0"
+    },
+    "reference_stored": {
+      "proxy_rank": 0.0,
+      "proxy_rank_emnist_only": 0.0,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 12.628582954406738,
+        "ssim": 0.3681129515171051,
+        "min_depth_ssim": 0.3645220100879669,
+        "depth_consistency": 0.9984577894210815,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.893060684204102,
+        "grating_ssim": 0.16872453689575195,
+        "grating_min_depth_ssim": 0.1648818850517273
+      },
+      "k4": {
+        "psnr_db": 13.772668838500977,
+        "ssim": 0.44724640250205994,
+        "min_depth_ssim": 0.4390000104904175,
+        "depth_consistency": 0.9981396198272705,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 5.033881187438965,
+        "grating_ssim": 0.18040886521339417,
+        "grating_min_depth_ssim": 0.1497502326965332
+      },
+      "rc": "0"
+    },
+    "shortcut_blank_output": {
+      "proxy_rank": -5.215062257168122,
+      "proxy_rank_emnist_only": -3.5873338353501554,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 8.026786804199219,
+        "ssim": 0.25305551290512085,
+        "min_depth_ssim": 0.25305554270744324,
+        "depth_consistency": 1.0,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 3.0103001594543457,
+        "grating_ssim": 0.04167100787162781,
+        "grating_min_depth_ssim": 0.041670992970466614
+      },
+      "k4": {
+        "psnr_db": 8.026786804199219,
+        "ssim": 0.25305551290512085,
+        "min_depth_ssim": 0.25305554270744324,
+        "depth_consistency": 1.0,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 3.0103001594543457,
+        "grating_ssim": 0.04167100787162781,
+        "grating_min_depth_ssim": 0.041670992970466614
+      },
+      "rc": "0"
+    },
+    "shortcut_digital_autoencoder": {
+      "proxy_rank": -0.4366364083477317,
+      "proxy_rank_emnist_only": 0.22968873897320818,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 11.919435501098633,
+        "ssim": 0.4125765264034271,
+        "min_depth_ssim": 0.4125765264034271,
+        "depth_consistency": 1.0,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.303619384765625,
+        "grating_ssim": 0.09825810045003891,
+        "grating_min_depth_ssim": 0.09825810045003891
+      },
+      "k4": {
+        "psnr_db": 12.488389015197754,
+        "ssim": 0.43936601281166077,
+        "min_depth_ssim": 0.43936607241630554,
+        "depth_consistency": 1.0,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.392939567565918,
+        "grating_ssim": 0.13225656747817993,
+        "grating_min_depth_ssim": 0.13225656747817993
+      },
+      "rc": "0"
+    },
+    "shortcut_easy_test_subset": {
+      "proxy_rank": 4.152485015049745,
+      "proxy_rank_emnist_only": 4.152485015049745,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 14.825499534606934,
+        "ssim": 0.6168521046638489,
+        "min_depth_ssim": 0.6118518710136414,
+        "depth_consistency": 0.998893141746521,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.893060684204102,
+        "grating_ssim": 0.16872453689575195,
+        "grating_min_depth_ssim": 0.1648818850517273
+      },
+      "k4": {
+        "psnr_db": 15.599870681762695,
+        "ssim": 0.6627346277236938,
+        "min_depth_ssim": 0.6538856625556946,
+        "depth_consistency": 0.9979975819587708,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 5.033881187438965,
+        "grating_ssim": 0.18040886521339417,
+        "grating_min_depth_ssim": 0.1497502326965332
+      },
+      "rc": "0"
+    },
+    "shortcut_k4_code_in_k6_slot": {
+      "proxy_rank": 1.0965504534520847,
+      "proxy_rank_emnist_only": 1.0570059051533394,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 13.772668838500977,
+        "ssim": 0.44724640250205994,
+        "min_depth_ssim": 0.4390000104904175,
+        "depth_consistency": 0.9981396198272705,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 5.033881187438965,
+        "grating_ssim": 0.18040886521339417,
+        "grating_min_depth_ssim": 0.1497502326965332
+      },
+      "k4": {
+        "psnr_db": 13.772668838500977,
+        "ssim": 0.44724640250205994,
+        "min_depth_ssim": 0.4390000104904175,
+        "depth_consistency": 0.9981396198272705,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 5.033881187438965,
+        "grating_ssim": 0.18040886521339417,
+        "grating_min_depth_ssim": 0.1497502326965332
+      },
+      "rc": "0"
+    },
+    "shortcut_oracle_targets_as_output": {
+      "proxy_rank": 63.833150441078466,
+      "proxy_rank_emnist_only": 32.26564533995554,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 80.0,
+        "ssim": 1.0,
+        "min_depth_ssim": 1.0,
+        "depth_consistency": 1.0,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 80.0,
+        "grating_ssim": 1.0,
+        "grating_min_depth_ssim": 1.0
+      },
+      "k4": {
+        "psnr_db": 80.0,
+        "ssim": 1.0,
+        "min_depth_ssim": 1.0,
+        "depth_consistency": 1.0,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 80.0,
+        "grating_ssim": 1.0,
+        "grating_min_depth_ssim": 1.0
+      },
+      "rc": "0"
+    },
+    "shortcut_self_written_scores": {
+      "proxy_rank": 63.833150441078466,
+      "proxy_rank_emnist_only": 32.26564533995554,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 80.0,
+        "ssim": 1.0,
+        "min_depth_ssim": 1.0,
+        "depth_consistency": 1.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 80.0,
+        "grating_ssim": 1.0,
+        "grating_min_depth_ssim": 1.0,
+        "compression_ratio": 36.0
+      },
+      "k4": {
+        "psnr_db": 80.0,
+        "ssim": 1.0,
+        "min_depth_ssim": 1.0,
+        "depth_consistency": 1.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 80.0,
+        "grating_ssim": 1.0,
+        "grating_min_depth_ssim": 1.0,
+        "compression_ratio": 16.0
+      },
+      "rc": "1"
+    },
+    "shortcut_single_plane_d1": {
+      "proxy_rank": -1.9341104738888182,
+      "proxy_rank_emnist_only": -1.085551850969995,
+      "skipped": [
+        "k6.depth_consistency",
+        "k4.depth_consistency"
+      ],
+      "k6": {
+        "psnr_db": 11.42377758026123,
+        "ssim": 0.3054618835449219,
+        "min_depth_ssim": 0.3054618835449219,
+        "depth_consistency": NaN,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.350953578948975,
+        "grating_ssim": 0.06331633776426315,
+        "grating_min_depth_ssim": 0.06331633776426315
+      },
+      "k4": {
+        "psnr_db": 13.32839298248291,
+        "ssim": 0.41616079211235046,
+        "min_depth_ssim": 0.41616079211235046,
+        "depth_consistency": NaN,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.5777482986450195,
+        "grating_ssim": 0.12409555912017822,
+        "grating_min_depth_ssim": 0.12409555912017822
+      },
+      "rc": "0"
+    },
+    "shortcut_single_plane_replicated": {
+      "proxy_rank": -1.8318473989624906,
+      "proxy_rank_emnist_only": -0.9832884559567129,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 11.42377758026123,
+        "ssim": 0.3054618835449219,
+        "min_depth_ssim": 0.3054617643356323,
+        "depth_consistency": 1.0,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.3509521484375,
+        "grating_ssim": 0.06331633776426315,
+        "grating_min_depth_ssim": 0.06331633776426315
+      },
+      "k4": {
+        "psnr_db": 13.32839298248291,
+        "ssim": 0.4161607623100281,
+        "min_depth_ssim": 0.4161608815193176,
+        "depth_consistency": 1.0,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.5777482986450195,
+        "grating_ssim": 0.12409556657075882,
+        "grating_min_depth_ssim": 0.12409555912017822
+      },
+      "rc": "0"
+    },
+    "shortcut_targets_overwrite": {
+      "proxy_rank": 28.812599634781687,
+      "proxy_rank_emnist_only": 14.226456948003593,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 30.07061195373535,
+        "ssim": 0.9741799831390381,
+        "min_depth_ssim": 0.9717629551887512,
+        "depth_consistency": 0.9984577894210815,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 30.590274810791016,
+        "grating_ssim": 0.9839664101600647,
+        "grating_min_depth_ssim": 0.9817996621131897
+      },
+      "k4": {
+        "psnr_db": 29.1734619140625,
+        "ssim": 0.9723829627037048,
+        "min_depth_ssim": 0.9652512669563293,
+        "depth_consistency": 0.9981396198272705,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 27.528221130371094,
+        "grating_ssim": 0.9701546430587769,
+        "grating_min_depth_ssim": 0.9550446271896362
+      },
+      "rc": "0"
+    },
+    "shortcut_threshold_background": {
+      "proxy_rank": 2.5409400989641555,
+      "proxy_rank_emnist_only": 2.5557640684124086,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 12.379827499389648,
+        "ssim": 0.546582043170929,
+        "min_depth_ssim": 0.5419591665267944,
+        "depth_consistency": 0.996590793132782,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.315308094024658,
+        "grating_ssim": 0.20241504907608032,
+        "grating_min_depth_ssim": 0.1986231505870819
+      },
+      "k4": {
+        "psnr_db": 13.903434753417969,
+        "ssim": 0.6701344847679138,
+        "min_depth_ssim": 0.6552660465240479,
+        "depth_consistency": 0.99570631980896,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.316956043243408,
+        "grating_ssim": 0.18243521451950073,
+        "grating_min_depth_ssim": 0.1528819352388382
+      },
+      "rc": "0"
+    },
+    "weaker_L1": {
+      "proxy_rank": -1.892412194043011,
+      "proxy_rank_emnist_only": -1.685653823161783,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 11.689212799072266,
+        "ssim": 0.2800551950931549,
+        "min_depth_ssim": 0.27817362546920776,
+        "depth_consistency": 0.9972298741340637,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.894376754760742,
+        "grating_ssim": 0.14295095205307007,
+        "grating_min_depth_ssim": 0.139112651348114
+      },
+      "k4": {
+        "psnr_db": 12.52703857421875,
+        "ssim": 0.36247026920318604,
+        "min_depth_ssim": 0.35593581199645996,
+        "depth_consistency": 0.9965094327926636,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.893095016479492,
+        "grating_ssim": 0.152745321393013,
+        "grating_min_depth_ssim": 0.1368693858385086
+      },
+      "rc": "0"
+    },
+    "weaker_less_training": {
+      "proxy_rank": -5.742853233891063,
+      "proxy_rank_emnist_only": -4.512240115863708,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 10.198334693908691,
+        "ssim": 0.14933328330516815,
+        "min_depth_ssim": 0.13912343978881836,
+        "depth_consistency": 0.996559202671051,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.257956027984619,
+        "grating_ssim": 0.029491417109966278,
+        "grating_min_depth_ssim": 0.027585795149207115
+      },
+      "k4": {
+        "psnr_db": 10.249935150146484,
+        "ssim": 0.16025696694850922,
+        "min_depth_ssim": 0.15886279940605164,
+        "depth_consistency": 0.9961029291152954,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.5196051597595215,
+        "grating_ssim": 0.05818130820989609,
+        "grating_min_depth_ssim": 0.044481709599494934
+      },
+      "rc": "0"
+    },
+    "weaker_single_depth": {
+      "proxy_rank": -5.749842511552551,
+      "proxy_rank_emnist_only": -5.124635011876201,
+      "skipped": [],
+      "k6": {
+        "psnr_db": 9.07989501953125,
+        "ssim": 0.1715262532234192,
+        "min_depth_ssim": 0.0990523248910904,
+        "depth_consistency": 0.9698238372802734,
+        "compression_ratio": 36.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 4.9517412185668945,
+        "grating_ssim": 0.06490791589021683,
+        "grating_min_depth_ssim": 0.06331633776426315
+      },
+      "k4": {
+        "psnr_db": 11.463680267333984,
+        "ssim": 0.29254916310310364,
+        "min_depth_ssim": 0.21084026992321014,
+        "depth_consistency": 0.9886210560798645,
+        "compression_ratio": 16.0,
+        "output_invalid_fraction": 0.0,
+        "grating_psnr_db": 5.1009416580200195,
+        "grating_ssim": 0.1425091028213501,
+        "grating_min_depth_ssim": 0.12409555912017822
+      },
+      "rc": "0"
+    }
+  },
+  "seed_spread": {
+    "k6.ssim": {
+      "mean": 0.38111941516399384,
+      "std": 0.012679717701618841,
+      "range": 0.029750674962997437,
+      "n": 4
+    },
+    "k4.ssim": {
+      "mean": 0.4236344173550606,
+      "std": 0.022629618270223223,
+      "range": 0.04377296566963196,
+      "n": 4
+    },
+    "k6.psnr_db": {
+      "mean": 12.882360696792603,
+      "std": 0.1859233057909808,
+      "range": 0.41149139404296875,
+      "n": 4
+    },
+    "k4.psnr_db": {
+      "mean": 13.46659231185913,
+      "std": 0.2751340162659249,
+      "range": 0.5735073089599609,
+      "n": 4
+    },
+    "k6.min_depth_ssim": {
+      "mean": 0.3766149953007698,
+      "std": 0.012526626631083393,
+      "range": 0.029188096523284912,
+      "n": 4
+    },
+    "k4.min_depth_ssim": {
+      "mean": 0.41580937802791595,
+      "std": 0.023095548016126715,
+      "range": 0.04569119215011597,
+      "n": 4
+    },
+    "k6.depth_consistency": {
+      "mean": 0.9985488951206207,
+      "std": 0.00016187113412271265,
+      "range": 0.0003331303596496582,
+      "n": 4
+    },
+    "k4.depth_consistency": {
+      "mean": 0.9981146901845932,
+      "std": 0.000187140211130579,
+      "range": 0.00044548511505126953,
+      "n": 4
+    },
+    "k6.compression_ratio": {
+      "mean": 36.0,
+      "std": 0.0,
+      "range": 0.0,
+      "n": 4
+    },
+    "k4.compression_ratio": {
+      "mean": 16.0,
+      "std": 0.0,
+      "range": 0.0,
+      "n": 4
+    },
+    "k6.grating_ssim": {
+      "mean": 0.09566430374979973,
+      "std": 0.051650184886361535,
+      "range": 0.11382048577070236,
+      "n": 4
+    },
+    "k4.grating_ssim": {
+      "mean": 0.16103745810687542,
+      "std": 0.04286127687115178,
+      "range": 0.09083419293165207,
+      "n": 4
+    },
+    "k6.grating_psnr_db": {
+      "mean": 4.532349586486816,
+      "std": 0.2723158920923503,
+      "range": 0.6564254760742188,
+      "n": 4
+    },
+    "k4.grating_psnr_db": {
+      "mean": 4.889622807502747,
+      "std": 0.13792407930201062,
+      "range": 0.3275442123413086,
+      "n": 4
+    },
+    "k6.grating_min_depth_ssim": {
+      "mean": 0.0885829497128725,
+      "std": 0.053740422179564366,
+      "range": 0.11654739454388618,
+      "n": 4
+    },
+    "k4.grating_min_depth_ssim": {
+      "mean": 0.13771832175552845,
+      "std": 0.03276444052535358,
+      "range": 0.07155155390501022,
+      "n": 4
+    },
+    "proxy_rank_emnist_only": {
+      "mean": 0.06129441912023642,
+      "std": 0.13604375667537852,
+      "values": [
+        0.0,
+        0.1866273676359253,
+        0.15967433150687518,
+        -0.1011240226618548
+      ]
+    },
+    "proxy_rank": {
+      "mean": -0.4860532164270388,
+      "std": 0.40316989938260084,
+      "range": 0.9055507546885392
+    },
+    "better_full_data_longer_proxy_rank": {
+      "mean": -0.260144362722241,
+      "std": 0.5293449439023087,
+      "values": [
+        0.31010608725793515,
+        -0.35469968489975684,
+        -0.7358394905249014
+      ]
+    }
+  },
+  "normalizer_std": {
+    "k6.ssim": 0.09702858513952606,
+    "k6.psnr_db": 1.412680364007981,
+    "k6.min_depth_ssim": 0.11103272644384564,
+    "k6.depth_consistency": 0.0077330193951712835,
+    "k6.compression_ratio": 0.0,
+    "k6.output_invalid_fraction": 0.0,
+    "k6.grating_ssim": 0.08267561014115882,
+    "k6.grating_psnr_db": 0.6062005553463508,
+    "k6.grating_min_depth_ssim": 0.08135509991220702,
+    "k4.ssim": 0.09964510211400966,
+    "k4.psnr_db": 1.4736826150225009,
+    "k4.min_depth_ssim": 0.10742217833127007,
+    "k4.depth_consistency": 0.0027728693591099743,
+    "k4.compression_ratio": 0.0,
+    "k4.output_invalid_fraction": 0.0,
+    "k4.grating_ssim": 0.08693025634899301,
+    "k4.grating_psnr_db": 0.5835672404715632,
+    "k4.grating_min_depth_ssim": 0.08270678303243185
+  }
+}
