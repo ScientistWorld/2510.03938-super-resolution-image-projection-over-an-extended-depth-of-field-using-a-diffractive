@@ -1,0 +1,59 @@
+{
+  "slice": "test",
+  "experiments": {
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.76275634765625,
+          "ssim": 0.26574310660362244,
+          "min_depth_ssim": 0.2521510124206543,
+          "depth_consistency": 0.9931493997573853,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538857460021973,
+          "grating_ssim": 0.05875040963292122,
+          "grating_min_depth_ssim": 0.02929970994591713
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 14.21791934967041,
+          "ssim": 0.4636177718639374,
+          "min_depth_ssim": 0.4578315317630768,
+          "depth_consistency": 0.9984813928604126,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.720569133758545,
+          "grating_ssim": 0.15870024263858795,
+          "grating_min_depth_ssim": 0.13503633439540863
+        }
+      }
+    },
+    "emnist_edof_psr_scaled": {
+      "slice": "test",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.662824630737305,
+          "ssim": 0.16523706912994385,
+          "min_depth_ssim": 0.13371333479881287,
+          "depth_consistency": 0.9908285737037659,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.429217338562012,
+          "grating_ssim": 0.14965935051441193,
+          "grating_min_depth_ssim": 0.13701295852661133
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.064413070678711,
+          "ssim": 0.39971137046813965,
+          "min_depth_ssim": 0.3956456482410431,
+          "depth_consistency": 0.9988789558410645,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.154664993286133,
+          "grating_ssim": -0.019827255979180336,
+          "grating_min_depth_ssim": -0.028630614280700684
+        }
+      }
+    }
+  }
+}

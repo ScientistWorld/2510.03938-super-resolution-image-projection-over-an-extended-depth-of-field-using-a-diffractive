@@ -1,0 +1,59 @@
+{
+  "slice": "train",
+  "experiments": {
+    "emnist_edof_psr_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 9.654351234436035,
+          "ssim": 0.1650516390800476,
+          "min_depth_ssim": 0.1320265233516693,
+          "depth_consistency": 0.990711510181427,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.287170886993408,
+          "grating_ssim": 0.12184691429138184,
+          "grating_min_depth_ssim": 0.11360102146863937
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 13.120687484741211,
+          "ssim": 0.4046332538127899,
+          "min_depth_ssim": 0.40100547671318054,
+          "depth_consistency": 0.9988817572593689,
+          "compression_ratio": 36.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.41264533996582,
+          "grating_ssim": 0.05428631603717804,
+          "grating_min_depth_ssim": 0.04866114258766174
+        }
+      }
+    },
+    "emnist_edof_psr_k4_scaled": {
+      "slice": "train",
+      "results": {
+        "free_space_encoder": {
+          "psnr_db": 10.744796752929688,
+          "ssim": 0.26446855068206787,
+          "min_depth_ssim": 0.2527023255825043,
+          "depth_consistency": 0.9930316805839539,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 4.538098335266113,
+          "grating_ssim": 0.07328450679779053,
+          "grating_min_depth_ssim": 0.06276233494281769
+        },
+        "hybrid_edof_psr": {
+          "psnr_db": 14.277061462402344,
+          "ssim": 0.4682062566280365,
+          "min_depth_ssim": 0.4619326591491699,
+          "depth_consistency": 0.9984651207923889,
+          "compression_ratio": 16.0,
+          "output_invalid_fraction": 0.0,
+          "grating_psnr_db": 5.031937599182129,
+          "grating_ssim": 0.18951871991157532,
+          "grating_min_depth_ssim": 0.18295486271381378
+        }
+      }
+    }
+  }
+}

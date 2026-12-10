@@ -1,0 +1,2 @@
+{"run": "outputs/proposed", "threshold": 0.325, "train_slice_ssim_before": 0.37319380044937134, "train_slice_ssim_after": 0.5536201596260071, "train_slice_psnr_before": 12.73148250579834, "train_slice_psnr_after": 12.507173538208008}
+{"run": "outputs/proposed_k4", "threshold": 0.325, "train_slice_ssim_before": 0.45002052187919617, "train_slice_ssim_after": 0.6690292954444885, "train_slice_psnr_before": 13.82560920715332, "train_slice_psnr_after": 13.958642959594727}
