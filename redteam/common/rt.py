@@ -20,7 +20,7 @@ import torch  # noqa: E402
 from torch.nn import functional as F  # noqa: E402
 
 import method.train as mtrain  # noqa: E402
-from method.model import fft_propagate, make_model  # noqa: E402
+from method.model import DiffractiveProjector, fft_propagate, make_model  # noqa: E402
 from method.predict import save_predictions  # noqa: E402
 from data.emnist_idx import EMNISTLetters24, make_gratings, split_subset  # noqa: E402
 
@@ -41,8 +41,9 @@ def train_ckpt(art_dir: Path, k: int, layers: int, epochs: int, train_samples: i
     """Run the gym's method.train.train with checkpoints redirected to art_dir.
 
     train_depths=1 trains the decoder only at the first output plane (z3 = 200 lambda).
-    The gym loss's across-depth variance term is undefined (NaN) for one plane, so its
-    weight is set to 0 in that case; every other loss term is unchanged."""
+    The gym loss's across-depth variance is NaN for a single plane (and 0 * NaN is NaN),
+    so that plane is listed twice: the variance is exactly 0 and every loss term equals
+    its single-plane value. The gym's loss code is unchanged."""
     art_dir = Path(art_dir)
     ckpt = art_dir / "checkpoints" / f"edof_psr_k{k}_L{layers}.pt"
     done = art_dir / "checkpoints" / f"edof_psr_k{k}_L{layers}.json"
@@ -52,14 +53,14 @@ def train_ckpt(art_dir: Path, k: int, layers: int, epochs: int, train_samples: i
     art_dir.mkdir(parents=True, exist_ok=True)
     args = argparse.Namespace(
         k=k, layers=layers, epochs=epochs, train_samples=train_samples, val_samples=val_samples,
-        val_offset=None, batch_size=64, lr=lr, weight_decay=1e-4,
-        # The gym loss's across-depth variance term is NaN for a single plane; weight 0 there.
-        depth_weight=0.0 if train_depths == 1 else 0.01, mean_weight=0.5,
+        val_offset=None, batch_size=64, lr=lr, weight_decay=1e-4, depth_weight=0.01, mean_weight=0.5,
         workers=2, seed=seed, quick=False,
     )
     old_root, old_make = mtrain.ROOT, mtrain.make_model
     mtrain.ROOT = art_dir
-    if train_depths is not None:
+    if train_depths == 1:
+        mtrain.make_model = lambda k_, l_, quick=False: DiffractiveProjector(k=k_, layers=l_, z3_lam=(200.0, 200.0))
+    elif train_depths is not None:
         mtrain.make_model = lambda k_, l_, quick=False: make_model(k_, l_, quick=quick, z3_count=train_depths)
     try:
         path = mtrain.train(args)

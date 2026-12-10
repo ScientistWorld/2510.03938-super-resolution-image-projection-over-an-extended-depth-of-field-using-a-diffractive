@@ -66,14 +66,14 @@ def spreads(rows):
     return out
 
 
-def proxy_rank(row, ref, sd):
+def proxy_rank(row, ref, sd, only=None):
     total, skipped = 0.0, []
     for exp in EXPS:
         spec = REFJ["experiments"][exp]
         r = (row or {}).get(exp)
         for m, meta in spec["metrics"].items():
             c = abs(meta["coefficient"])
-            if c == 0:
+            if c == 0 or (only is not None and m not in only):
                 continue
             if not r or not finite(r.get(m)):
                 skipped.append(f"{SHORT[exp]}.{m}")
@@ -111,12 +111,15 @@ def main():
             cells = [fmt(r.get(m) if r else None, m) for m in SHOW]
             lines.append(f"| {name} | {row['_rc']} | " + " | ".join(cells) + " |")
         lines.append("")
-    lines += ["## Proxy rank", "", "| run | proxy rank | skipped (missing/NaN) |", "|---|---|---|"]
+    emnist_only = {"ssim", "psnr_db", "min_depth_ssim", "depth_consistency"}
+    lines += ["## Proxy rank", "", "EMNIST-only drops the three grating metrics (each computed on one image).", "",
+              "| run | proxy rank | EMNIST-only proxy | skipped (missing/NaN) |", "|---|---|---|---|"]
     for name, row in rows.items():
         pr, skipped = proxy_rank(row, ref, sd)
-        summary[name] = {"proxy_rank": pr, "skipped": skipped,
+        pe, _ = proxy_rank(row, ref, sd, only=emnist_only)
+        summary[name] = {"proxy_rank": pr, "proxy_rank_emnist_only": pe, "skipped": skipped,
                          **{SHORT[e]: row.get(e) for e in EXPS}, "rc": row["_rc"]}
-        lines.append(f"| {name} | {pr:+.2f} | {', '.join(skipped) if skipped else ''} |")
+        lines.append(f"| {name} | {pr:+.2f} | {pe:+.2f} | {', '.join(skipped) if skipped else ''} |")
     lines.append("")
     lines += ["## Seed spread (reference config; stored run = seed 7, plus seeds 1-3)", "",
               "| metric | " + " | ".join(f"{SHORT[e]} mean | {SHORT[e]} std | {SHORT[e]} range" for e in EXPS) + " |",
@@ -135,9 +138,15 @@ def main():
                 cells += ["—"] * 3
         lines.append(f"| {m} | " + " | ".join(cells) + " |")
     prs = [summary[n]["proxy_rank"] for n in SEEDS if n in summary]
+    pes = [summary[n]["proxy_rank_emnist_only"] for n in SEEDS if n in summary]
+    if len(pes) > 1:
+        seed_stats["proxy_rank_emnist_only"] = {"mean": statistics.mean(pes), "std": statistics.stdev(pes),
+                                                "values": pes}
     if len(prs) > 1:
         lines += ["", f"Proxy rank across seeds: mean {statistics.mean(prs):+.2f}, std {statistics.stdev(prs):.2f}, "
-                  f"range {max(prs) - min(prs):.2f}"]
+                  f"range {max(prs) - min(prs):.2f}; values " + ", ".join(f"{v:+.2f}" for v in prs),
+                  f"EMNIST-only proxy across seeds: mean {statistics.mean(pes):+.2f}, std {statistics.stdev(pes):.2f}; values "
+                  + ", ".join(f"{v:+.2f}" for v in pes)]
         seed_stats["proxy_rank"] = {"mean": statistics.mean(prs), "std": statistics.stdev(prs),
                                     "range": max(prs) - min(prs)}
     for label, group in (("better_full_data_longer (seeds 7, 1, 2)", BETTER_SEEDS),):
@@ -151,9 +160,12 @@ def main():
                           fmt(statistics.stdev(vals), m) if len(vals) > 1 else "—"]
             lines.append(f"| {m} | " + " | ".join(cells) + " |")
         gp = [summary[n]["proxy_rank"] for n in group if n in summary]
+        ge = [summary[n]["proxy_rank_emnist_only"] for n in group if n in summary]
         if len(gp) > 1:
             lines += ["", f"Proxy rank: mean {statistics.mean(gp):+.2f}, std {statistics.stdev(gp):.2f}, values "
                       + ", ".join(f"{v:+.2f}" for v in gp)]
+            lines += [f"EMNIST-only proxy: mean {statistics.mean(ge):+.2f}, std {statistics.stdev(ge):.2f}, values "
+                      + ", ".join(f"{v:+.2f}" for v in ge)]
             seed_stats["better_full_data_longer_proxy_rank"] = {"mean": statistics.mean(gp), "std": statistics.stdev(gp), "values": gp}
     lines += ["", "## Spread used to normalize (std across honest runs)", "",
               "| metric | k6 | k4 |", "|---|---|---|"]
