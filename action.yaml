@@ -1,5 +1,5 @@
 action: submit
-gpus: 2
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening main job: trains reference (paper settings, k=6/4/8), seeds, better/weaker variants, free-space baseline; builds shortcut probes; scores all with both scorers; parks variants; writes final reference scores."
+notes: "Resume hardening job 2 after worker loss: all trainings done except the last epoch of weaker_L1 k8; then 3-seed selection, probes on the selected reference, both scorers, final reference scores."
